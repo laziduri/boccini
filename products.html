@@ -6,8 +6,8 @@
 <title>Boccini — Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=48">
-<link rel="stylesheet" href="assets/motion.css?v=48">
+<link rel="stylesheet" href="assets/site.css?v=49">
+<link rel="stylesheet" href="assets/motion.css?v=49">
 <link rel="prefetch" href="product.html">
 </head>
 <body data-page="products" data-nav-manual="1">
@@ -79,8 +79,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=48"></script>
-<script src="assets/layout.js?v=48"></script>
+<script src="assets/products.js?v=49"></script>
+<script src="assets/layout.js?v=49"></script>
 <script>
 const ALL=BOCCINI.products, PRODUCTS=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];   // the four peels, then the PDRN booster
 // label band metrics measured on the 1400x2200 source PNGs
@@ -260,7 +260,7 @@ const endDrag=e=>{ if(!dragging) return; dragging=false; shelf.classList.remove(
 shelf.addEventListener('pointerup',endDrag); shelf.addEventListener('pointercancel',endDrag);
 requestAnimationFrame(frame);
 
-// four peels on the first row; Lumina PDRN and the two masks share the second
+// four peels on the first row; Lumina PDRN and the two masks below, all tiles the same size
 const ORDER=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf), ...ALL.filter(p=>p.kind==='jar')];
 $('rangeGrid').innerHTML=ORDER.map((pr,i)=>BOCCINI.card(pr,i)).join('');
 BOCCINI.reveal();
