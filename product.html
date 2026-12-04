@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boccini — Product</title>
+<script>if(new URLSearchParams(location.search).has('from')) document.documentElement.classList.add('from-hero');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=42">
+</head>
+<body data-page="product">
+
+<!-- ============ HERO: the bottle peeks over the fold ============ -->
+<section class="peek" id="peek">
+
+  <div class="pbg" id="pbg" aria-hidden="true"></div>
+
+  <div class="hexes" aria-hidden="true">
+    <svg viewBox="0 0 600 600" stroke-linejoin="round">
+      <polygon points="540,300 420,507.8 180,507.8 60,300 180,92.2 420,92.2"/>
+      <polygon class="a" points="600,110 545,205.3 435,205.3 380,110 435,14.7 545,14.7"/>
+      <polygon class="f" points="175,500 137.5,565 62.5,565 25,500 62.5,435 137.5,435"/>
+    </svg>
+  </div>
+
+  <a class="back" href="products.html">← All products</a>
+  <div class="ptitle">
+    <div class="series" id="series"></div>
+    <h1 class="name" id="name"></h1>
+  </div>
+
+  <img class="bottle" id="bottle" src="" alt="">
+
+  <div class="pblurb">
+    <p id="short"></p>
+    <a class="btn solid" id="enq1" href="contact.html">Enquire <span>→</span></a>
+  </div>
+  <div class="pspecs">
+    <div class="spec"><div class="k">Suited to</div><div class="v" id="s1"></div></div>
+    <div class="spec"><div class="k">Key active</div><div class="v" id="s2"></div></div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="section tight" id="benefits" style="padding-top:70px">
+  <div class="wrap">
+    <div class="benefits" id="benefitRow"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT THE FORMULA ============ -->
+<section class="phero sub" id="about">
+  <div>
+    <h2 class="feel rv d1" id="feel"></h2>
+    <p class="long rv d2" id="long"></p>
+    <div class="specgrid three rv d3">
+      <div class="spec"><div class="k">Suited to</div><div class="v" id="suited"></div></div>
+      <div class="spec"><div class="k">Core ingredients</div><div class="v" id="ingr"></div></div>
+      <div class="spec"><div class="k">Size</div><div class="v" id="size"></div></div>
+    </div>
+    <div class="actions rv d4">
+      <a class="btn solid" id="enq2" href="contact.html">Enquire about stock <span>→</span></a>
+      <a class="btn" href="#detail">Application</a>
+    </div>
+  </div>
+  <div class="pic rv d2">
+    <svg viewBox="0 0 600 600" stroke-linejoin="round">
+      <polygon points="540,300 420,507.8 180,507.8 60,300 180,92.2 420,92.2"/>
+      <polygon class="a" points="600,110 545,205.3 435,205.3 380,110 435,14.7 545,14.7"/>
+      <polygon class="f" points="175,500 137.5,565 62.5,565 25,500 62.5,435 137.5,435"/>
+    </svg>
+    <canvas id="img" role="img"></canvas>
+  </div>
+</section>
+
+<!-- ============ THE STORY: big photos running off the edge, each with one thing to say ============ -->
+<section class="story" id="detail">
+  <div class="srow">
+    <figure class="spic rv"><img id="st1" src="" alt="" loading="lazy"></figure>
+    <div class="stext rv d1">
+      <h3>Who it is for</h3>
+      <ul class="sbig" id="whoList"></ul>
+      <p id="whoNote"></p>
+    </div>
+  </div>
+  <div class="srow flip">
+    <figure class="spic rv"><img id="st2" src="" alt="" loading="lazy"></figure>
+    <div class="stext rv d1">
+      <h3>How to use it</h3>
+      <p id="apply"></p>
+    </div>
+  </div>
+  <div class="srow">
+    <figure class="spic rv"><img id="st3" src="assets/story/drops.jpg" alt="A drop of clear serum falling into a glass dish" loading="lazy"></figure>
+    <div class="stext rv d1">
+      <h3>What is inside</h3>
+      <ul class="sbig" id="ilist"></ul>
+    </div>
+  </div>
+  <p class="fnote">Models are shown for illustration.</p>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="rv">
+        <h2 class="h2">Use it with</h2>
+      </div>
+    </div>
+    <div class="pairs" id="pairs"></div>
+    <div class="pnav" style="margin-top:60px">
+      <a id="prevP" href="#">← <span></span></a>
+      <a href="products.html#range">All products</a>
+      <a id="nextP" href="#"><span></span> →</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="assets/products.js?v=42"></script>
+<script src="assets/turn.js?v=42"></script>
+<script src="assets/layout.js?v=42"></script>
+<script>
+const ALL=BOCCINI.products;
+const id=new URLSearchParams(location.search).get('id')||'am';
+const pr=BOCCINI.byId(id)||ALL[0];
+const idx=ALL.indexOf(pr);
+document.title=`Boccini — ${pr.title}`;
+document.documentElement.style.setProperty('--accent',pr.accent);
+document.getElementById('pbg').style.backgroundImage=`url(assets/bg/${pr.id}.jpg?v=1)`;   // each product has its own glass-molecule background in its colour
+const $=s=>document.querySelector(s);
+
+/* hero */
+$('#series').textContent=pr.series; if(pr.kind==='jar') $('#series').style.display='none';   // the mask names already say Mask
+$('#name').textContent=pr.name; $('#name').classList.toggle('long', pr.name.length>12);
+$('#short').textContent=pr.short;
+$('#s1').textContent=pr.spec1; $('#s2').textContent=pr.spec2;
+if(pr.tag) document.querySelector('.pspecs').insertAdjacentHTML('afterbegin','<div class="spec"><div class="k">Downtime</div><div class="v">None</div></div>');
+const bottle=$('#bottle'); bottle.src=BOCCINI.image(pr); bottle.alt=pr.title;
+// the bottle rises a little as the page scrolls
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED){ let tick=false; addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{ bottle.style.transform=`translateY(${-Math.min(scrollY,innerHeight)*0.18}px)`; tick=false; }); },{passive:true}); }
+
+/* benefits */
+const HEXPTS='60,32 46,56.2 18,56.2 4,32 18,7.8 46,7.8';
+$('#benefitRow').innerHTML=(pr.benefits||[]).map(([ic,label],i)=>`
+  <div class="benefit rv d${i}">
+    <div class="ico"><svg class="hx" viewBox="0 0 64 64"><polygon points="${HEXPTS}"/></svg><span class="ic">${BOCCINI.icon(ic)}</span></div>
+    <div><div class="t">${label}</div></div>
+  </div>`).join('');
+
+/* about */
+$('#feel').textContent=pr.feel+'.';
+$('#long').textContent=pr.long;
+$('#suited').textContent=pr.suited.join(' · ');
+$('#ingr').textContent=pr.ingredients.length>2 ? pr.ingredients.slice(0,2).join(' · ')+' +'+(pr.ingredients.length-2) : pr.ingredients.join(' · ');
+if(pr.size){ $('#size').textContent=pr.size; } else { $('#size').closest('.spec').style.display='none'; }
+$('#img').setAttribute('aria-label',pr.title);
+// the bottle turns as the section scrolls past, label facing front when it is centred
+(function(){ const turn=BOCCINI.turner($('#img'),pr,0.6), sec=$('#about'); let cur=0;
+  (function spin(){ const r=sec.getBoundingClientRect(), vh=innerHeight;
+    if(r.bottom>-120&&r.top<vh+120){ const k=(r.top+r.height/2-vh/2)/vh, kk=Math.sign(k)*Math.max(0,Math.abs(k)-0.05), tg=-kk*Math.PI*1.7;
+      cur+=(tg-cur)*0.14; if(Math.abs(tg-cur)<0.002) cur=tg; turn(cur); }
+    requestAnimationFrame(spin); })(); })();
+$('#apply').textContent=pr.apply;
+/* story photos: a face, the treatment, the formula */
+// the first photo is a campaign shot of a model with this product where there is one, otherwise a close-up of skin
+const PIC={ pdrn:['campaign/pdrn',35,1,'A woman holding Lumina PDRN against her cheek'], am:['campaign/am',40,1,'A woman holding Dewy Peel AM Pro beside her jaw'], sb:['campaign/sb',30,1,'A woman holding Dewy Peel SB Pro beside her temple'],
+  el:['campaign/el',45,1,'A woman holding Dewy Peel EL Pro in both hands'], or:['campaign/or',45,1,'A woman balancing Dewy Peel OR Pro on her palm'],
+  spirulina:['people/glow-1',24,0,'Close-up of a woman with healthy, dewy skin'], hyocean:['people/glow-2',24,0,'Close-up of a woman with healthy, dewy skin'] }[pr.id];
+$('#st1').src=`assets/${PIC[0]}.jpg?v=3`; $('#st1').style.objectPosition=`50% ${PIC[1]}%`; $('#st1').alt=PIC[3];
+$('#st1').closest('.srow').classList.toggle('tall',!!PIC[2]);
+$('#st2').src=pr.kind==='jar'?'assets/story/mask.jpg':'assets/story/treat.jpg'; $('#st2').alt=pr.kind==='jar'?'A therapist smoothing a gel mask over a client\'s face':'A therapist applying a clear solution to a client\'s cheek with a brush';
+$('#whoList').innerHTML=pr.suited.map(x=>`<li>${x}</li>`).join('');
+$('#whoNote').textContent='It leaves skin '+pr.feel.charAt(0).toLowerCase()+pr.feel.slice(1)+'.';
+if(!REDUCED){ const pics=[...document.querySelectorAll('.spic img')]; addEventListener('scroll',()=>{ pics.forEach(im=>{ const r=im.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  im.style.transform=`translateY(${((r.top+r.height/2-innerHeight/2)/innerHeight)*-26}px) scale(1.09)`; }); },{passive:true}); }
+$('#ilist').innerHTML=pr.ingredients.map((x,i)=>`<li>${x}</li>`).join('');
+
+$('#pairs').innerHTML=pr.pairs.map(BOCCINI.byId.bind(BOCCINI)).filter(Boolean).map((q,i)=>BOCCINI.card(q,i)).join('');
+document.querySelectorAll('#enq1,#enq2').forEach(a=>a.href='contact.html?product='+pr.id);
+
+const prev=ALL[(idx-1+ALL.length)%ALL.length], next=ALL[(idx+1)%ALL.length];
+$('#prevP').href=`product.html?id=${prev.id}`; $('#prevP span').textContent=prev.name;
+$('#nextP').href=`product.html?id=${next.id}`; $('#nextP span').textContent=next.name;
+
+BOCCINI.reveal();
+</script>
+</body>
+</html>

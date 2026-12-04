@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boccini — Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=42">
+<link rel="stylesheet" href="assets/motion.css?v=42">
+<link rel="prefetch" href="product.html">
+</head>
+<body data-page="products" data-nav-manual="1">
+
+<!-- ============ THE PEELS: pinned shelf, scroll walks the four peels and the booster ============ -->
+<section class="peels" id="peels">
+  <div class="pin">
+    <div class="shelf" id="shelf">
+      <div class="light"></div>
+      <div class="hex" id="hex" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none" stroke-width="1.2" stroke-linejoin="round">
+          <polygon class="h1" points="540,300 420,507.8 180,507.8 60,300 180,92.2 420,92.2"/>
+          <polygon class="h2" points="600,110 545,205.3 435,205.3 380,110 435,14.7 545,14.7"/>
+          <polygon class="h3 fill" points="175,500 137.5,565 62.5,565 25,500 62.5,435 137.5,435"/>
+        </svg>
+      </div>
+
+      <div class="head fx" id="head">
+        <div class="series" id="series"></div>
+        <div class="name" id="name"></div>
+      </div>
+
+      <div class="orbit" id="ring" aria-hidden="true"></div>
+      <div class="stage" id="stage"></div>
+
+      <div class="blurb fx" id="blurb">
+        <p id="desc"></p>
+        <a class="go" id="go" href="#" aria-label="View product">→</a>
+      </div>
+
+      <div class="specs fx" id="specs">
+        <div class="spec dt"><div class="k">Downtime</div><div class="v">None</div></div>
+        <div class="spec"><div class="k">Suited to</div><div class="v" id="s1"></div></div>
+        <div class="spec"><div class="k">Key active</div><div class="v" id="s2"></div></div>
+      </div>
+
+      <div class="ctrl">
+        <button class="arrow" id="prev" aria-label="Previous">←</button>
+        <button class="view" id="view">View product <span>→</span></button>
+        <button class="arrow" id="next" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE RANGE ============ -->
+<section class="section shop" id="range">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="rv">
+        <h2 class="h2">The full range.</h2>
+      </div>
+      <p class="lead rv d1">One booster, four peels and two masks. Choose a product to read what it does, who it suits and how it is used.</p>
+    </div>
+    <div class="range" id="rangeGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CALL TO ACTION ============ -->
+<section class="pcta">
+  <figure class="pcpic rv"><img src="assets/campaign/peels.jpg?v=3" alt="A woman with the four Dewy Peels standing on marble" loading="lazy"></figure>
+  <div class="pctext">
+    <h2 class="rv">Bring Boccini into your treatment room.</h2>
+    <p class="rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
+    <a class="btn solid rv d2" href="contact.html">Enquire <span>→</span></a>
+    <p class="fnote rv d2">Models are shown for illustration.</p>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="assets/products.js?v=42"></script>
+<script src="assets/layout.js?v=42"></script>
+<script>
+const ALL=BOCCINI.products, PRODUCTS=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];   // the four peels, then the PDRN booster
+// label band metrics measured on the 1400x2200 source PNGs
+const METRICS = {
+  pdrn:{y0:862,y1:1914,lx0:297,lx1:1104,bx0:260,bx1:1140},
+  am:  {y0:862,y1:1917,lx0:294,lx1:1106,bx0:259,bx1:1140},
+  sb:  {y0:867,y1:1893,lx0:318,lx1:1085,bx0:283,bx1:1116},
+  el:  {y0:844,y1:1908,lx0:304,lx1:1097,bx0:271,bx1:1128},
+  or:  {y0:850,y1:1925,lx0:291,lx1:1111,bx0:259,bx1:1141},
+};
+const SRC_W=1400, SRC_H=2200, K=0.5, CW=SRC_W*K, CH=SRC_H*K;
+const N=PRODUCTS.length, MAXP=N-1;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const ease=x=>x*x*(3-2*x), easeIn=x=>x*x*x, lerp=(a,b,x)=>a+(b-a)*x;
+const peelsEl=$('peels'), pin=peelsEl.querySelector('.pin'), shelf=$('shelf'), stage=$('stage'), hex=$('hex'), nav=$('topnav');
+/* the shelf moves on its own every few seconds, or by dragging and the arrows; scrolling just scrolls the page */
+let VH=innerHeight, PTOP=0, cur=0;                       // cur: the bottle the shelf is heading for (it keeps counting, the shelf goes round)
+function measure(){ VH=pin.offsetHeight; PTOP=peelsEl.offsetTop; }
+measure(); addEventListener('resize',measure); addEventListener('load',measure);
+
+/* ---------- benefit chips ---------- */
+const items=[], ring=$('ring');
+const HEXPTS='60,32 46,56.2 18,56.2 4,32 18,7.8 46,7.8';
+const chips=[0,120,240].map(a=>{
+  const c=document.createElement('div'); c.className='chip'; c.dataset.a=a;
+  c.innerHTML=`<div class="in"><div class="box"><div class="ico"><svg class="hx" viewBox="0 0 64 64"><polygon points="${HEXPTS}"/></svg><span class="ic"></span></div><div class="lbl"></div></div></div>`;
+  ring.appendChild(c); return c;
+});
+function setChips(pr){ (pr.benefits||[]).forEach(([ic,label],i)=>{ const c=chips[i]; if(!c) return; c.querySelector('.ic').innerHTML=BOCCINI.icon(ic); c.querySelector('.lbl').textContent=label; }); }
+
+/* ---------- bottles ---------- */
+PRODUCTS.forEach((pr,i)=>{
+  const el=document.createElement('div'); el.className='item';
+  const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH; el.appendChild(cv); stage.appendChild(el);
+  const img=new Image(); img.src=BOCCINI.image(pr);
+  const it={el,cv,ctx:cv.getContext('2d'),img,src:null,m:null,lastTheta:NaN};
+  img.onload=()=>{
+    const s=document.createElement('canvas'); s.width=CW; s.height=CH; s.getContext('2d').drawImage(img,0,0,CW,CH);
+    const m=METRICS[pr.id]; it.m={y0:m.y0*K,y1:m.y1*K,lx0:m.lx0*K,lx1:m.lx1*K,bx0:m.bx0*K,bx1:m.bx1*K};
+    it.src=s; it.lastTheta=NaN;
+  };
+  items.push(it);
+});
+function drawBottle(it,theta){
+  if(!it.src) return;
+  if(Math.abs(theta-it.lastTheta)<0.003) return;
+  it.lastTheta=theta;
+  const {ctx,src,m}=it;
+  ctx.clearRect(0,0,CW,CH); ctx.drawImage(src,0,0);
+  if(REDUCED||theta===0) return;
+  const cx=(m.bx0+m.bx1)/2, r=(m.bx1-m.bx0)/2, bh=m.y1-m.y0;
+  const half=Math.asin(Math.min(1,(m.lx1-cx)/r));
+  ctx.clearRect(m.lx0,m.y0,m.lx1-m.lx0,bh);
+  for(let x=Math.floor(m.lx0); x<m.lx1; x++){
+    const phi=Math.asin(Math.max(-1,Math.min(1,(x+0.5-cx)/r)));
+    const u=phi+theta; let sx, back=0;
+    if(Math.abs(u)<=half) sx=cx+r*Math.sin(u);
+    else { sx = u>0 ? m.lx1-1 : m.lx0; back=Math.min(1,(Math.abs(u)-half)/0.7); }
+    sx=Math.max(m.lx0,Math.min(m.lx1-1,Math.round(sx)));
+    ctx.drawImage(src,sx,m.y0,1,bh,x,m.y0,1,bh);
+    if(back>0){ ctx.globalCompositeOperation='source-atop'; ctx.fillStyle=`rgba(70,45,20,${0.16*back})`; ctx.fillRect(x,m.y0,1,bh); ctx.globalCompositeOperation='source-over'; }
+  }
+}
+
+/* ---------- shelf layout ---------- */
+let p=0, active=-1, dragging=false, dragX0=0, pStart=0, downTarget=null;
+const wrap=d=>{ d=((d%N)+N)%N; if(d>N/2) d-=N; return d; };
+const spacing=()=>Math.min(innerWidth*0.55, 900);
+function layout(){
+  const sp=spacing();
+  items.forEach((it,i)=>{
+    const d=wrap(i-p), ad=Math.abs(d), t=clamp(ad,0,1), mid=ad<0.5;
+    const s=1-0.35*t, x=d*sp, y=VH*0.06*t, rot=(i%2?6:-6)*t;
+    const op=1-clamp((ad-0.08)/0.9,0,1);
+    it.el.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${s})`;
+    it.el.style.opacity=op; it.el.style.zIndex=String(10-Math.round(ad*3));
+    it.el.classList.toggle('is-active', mid);
+    drawBottle(it, d*1.2);
+  });
+  const frac=p-Math.round(p);
+  hex.style.transform=`translate(calc(-50% + ${-frac*90}px),-50%) rotate(${p*6}deg)`;
+  const a=((Math.round(p)%N)+N)%N;
+  if(a!==active){ active=a; setText(a); }
+}
+const fx=[...document.querySelectorAll('.fx')];
+let textTimer=null;
+function setText(a){
+  const pr=PRODUCTS[a], first=textTimer===null;
+  fx.forEach(e=>e.classList.add('out')); shelf.classList.add('swap');
+  clearTimeout(textTimer);
+  textTimer=setTimeout(()=>{
+    document.documentElement.style.setProperty('--accent',pr.accent);
+    $('series').textContent=pr.series; $('name').textContent=pr.name; $('desc').textContent=pr.short;
+    $('s1').textContent=pr.spec1; $('s2').textContent=pr.spec2;
+    document.querySelector('#specs .dt').style.display=pr.tag?'':'none';      // only the peels carry the no-downtime line
+    $('go').href=`product.html?id=${pr.id}`;
+    setChips(pr);
+    fx.forEach(e=>e.classList.remove('out')); shelf.classList.remove('swap');
+  }, first?60:260);
+}
+let orbitPhase=0, lastFrame=performance.now();
+function orbit(now){
+  const dt=Math.min(50, now-lastFrame); lastFrame=now;
+  if(!REDUCED) orbitPhase+=dt/60000*Math.PI*2;
+  const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, bh=r.height;
+  const Rx=Math.min(bh*0.62, innerWidth*0.33), Ry=bh*0.36;
+  chips.forEach(c=>{
+    const a=orbitPhase + (+c.dataset.a)*Math.PI/180, depth=(Math.sin(a)+1)/2;
+    c.style.transform=`translate(${cx+Rx*Math.cos(a)}px,${cy+Ry*Math.sin(a)}px) scale(${0.82+0.18*depth})`;
+    c.style.opacity=(0.7+0.3*depth).toFixed(3);
+  });
+}
+/* ---------- open a product: bottle drops down and grows, then its page loads in the same pose ---------- */
+let opening=false;
+const EASE='cubic-bezier(.7,0,.2,1)', OPEN_MS=950;
+function peekPose(){                    // must mirror --peek-h / --peek-top in site.css
+  const mobile=innerWidth<=760, H=(mobile?0.95:1.35)*innerHeight;
+  return {H, top:(mobile?0.46:0.40)*innerHeight - H*100/SRC_H};
+}
+function openProduct(){
+  if(opening) return; opening=true;
+  p=cur=Math.round(p); layout();
+  const a=active, pr=PRODUCTS[a], it=items[a], r=stage.getBoundingClientRect(), pz=peekPose();
+  shelf.classList.add('opening'); nav.classList.add('hide'); fx.forEach(e=>e.classList.add('out'));
+  items.forEach((o,i)=>{ if(i!==a){ o.el.style.transition='opacity .3s ease'; o.el.style.opacity=0; } });
+  it.el.style.transformOrigin='50% 0'; it.el.style.zIndex=30;
+  hex.style.transition=`transform ${OPEN_MS}ms ${EASE}`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    it.el.style.transition=`transform ${OPEN_MS}ms ${EASE}`;
+    it.el.style.transform=`translate(0px,${pz.top-r.top}px) scale(${pz.H/r.height})`;
+    hex.style.transform='translate(-50%,-50%) translateY(7vh) scale(1.2)';
+  }));
+  const go=()=>{ location.href=`product.html?id=${pr.id}&from=hero`; };
+  if(REDUCED) go(); else setTimeout(go, OPEN_MS+40);
+}
+function resetOpening(){
+  opening=false; shelf.classList.remove('opening'); nav.classList.remove('hide'); fx.forEach(e=>e.classList.remove('out'));
+  items.forEach(o=>{ o.el.style.transition=''; o.el.style.transformOrigin=''; }); hex.style.transition='';
+}
+addEventListener('pageshow',e=>{ if(e.persisted||opening) resetOpening(); });
+$('go').addEventListener('click',e=>{ e.preventDefault(); openProduct(); });
+$('view').addEventListener('click',openProduct);
+
+/* ---------- main loop ---------- */
+const AUTO_MS=3600; let lastTouch=performance.now(), hovering=false;
+const inView=()=>{ const r=peelsEl.getBoundingClientRect(); return r.bottom>VH*0.35&&r.top<VH*0.65; };
+function frame(now){
+  const r=peelsEl.getBoundingClientRect();
+  if(!opening && r.bottom>0 && r.top<innerHeight){
+    if(!dragging){
+      if(!REDUCED && !hovering && inView() && !document.hidden && now-lastTouch>AUTO_MS){ cur++; lastTouch=now; }     // walk on by itself
+      p+=(cur-p)*0.09; if(Math.abs(cur-p)<0.0005) p=cur;
+    }
+    orbit(now); layout();
+  }
+  nav.classList.toggle('solid', scrollY>PTOP+peelsEl.offsetHeight-VH*0.5);
+  requestAnimationFrame(frame);
+}
+const step=n=>{ cur=Math.round(p)+n; lastTouch=performance.now()+2400; };          // after a nudge, wait a little longer before moving on
+$('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{ if(opening||!inView()) return; if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1); });
+shelf.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hovering=true; }); shelf.addEventListener('pointerleave',()=>{ hovering=false; lastTouch=performance.now(); });
+// drag sideways to walk the bottles; a tap on the centre bottle opens it
+shelf.addEventListener('pointerdown',e=>{ if(opening||e.target.closest('button,a')) return; downTarget=e.target; dragging=true; shelf.classList.add('dragging'); dragX0=e.clientX; pStart=p; shelf.setPointerCapture(e.pointerId); });
+shelf.addEventListener('pointermove',e=>{ if(!dragging) return; p=pStart-(e.clientX-dragX0)/spacing(); });
+const endDrag=e=>{ if(!dragging) return; dragging=false; shelf.classList.remove('dragging'); lastTouch=performance.now()+2400;
+  const tap=e&&e.type==='pointerup'&&Math.abs(e.clientX-dragX0)<6&&items[active]&&items[active].el.contains(downTarget);
+  if(tap){ openProduct(); return; }
+  const dx=e&&e.clientX!==undefined?e.clientX-dragX0:0; cur=Math.abs(dx)>40&&Math.round(p)===Math.round(pStart)?Math.round(pStart)-Math.sign(dx):Math.round(p); };   // a short flick still moves one along
+shelf.addEventListener('pointerup',endDrag); shelf.addEventListener('pointercancel',endDrag);
+requestAnimationFrame(frame);
+
+// the four peels, the two masks, then Lumina PDRN as a wide pink tile that fills the row
+const ORDER=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='jar'), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];
+$('rangeGrid').innerHTML=ORDER.map((pr,i)=>BOCCINI.card(pr,i, pr.kind==='vial'&&!pr.shelf?'feat':'')).join('');
+BOCCINI.reveal();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# system and editor files
+.DS_Store
+.claude/
+
+# source material from the client: kept local, not published
+*.pdf
+
+# working files that the site does not use
+assets/video/dna-raw.mp4
+assets/preview-*
+assets/reference-sites.png

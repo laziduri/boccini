@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boccini — Enquire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=42">
+
+</head>
+<body data-page="contact">
+
+<section class="enq">
+  <div>
+    <h1 class="rv">Enquire.</h1>
+    <p class="intro rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
+    <div class="facts rv d2">
+      <div><span>Email</span><a href="mailto:hello@boccini.example">hello@boccini.example</a></div>
+      <div><span>For</span><b style="font-weight:400">Clinics, studios and skin professionals</b></div>
+      <div><span>We reply with</span><b style="font-weight:400">Protocols, pricing and samples</b></div>
+    </div>
+    <figure class="enqpic rv d2"><img src="assets/campaign/el.jpg?v=3" alt="A woman holding Dewy Peel EL Pro in both hands" loading="lazy"><figcaption>Models are shown for illustration.</figcaption></figure>
+  </div>
+  <form id="enq" class="rv d1" novalidate>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Clinic or business<input name="clinic" autocomplete="organization"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="full">Interested in<select name="product" id="interest"></select></label>
+    <label class="full">Message<textarea name="message" placeholder="Treatments you run, quantities, questions"></textarea></label>
+    <div class="send"><button class="btn" type="submit">Send enquiry <span>→</span></button><small id="note">Opens your email app with the details filled in.</small></div>
+  </form>
+</section>
+
+<div id="footer"></div>
+
+<script src="assets/products.js?v=42"></script>
+<script src="assets/layout.js?v=42"></script>
+<script>
+const sel=document.getElementById('interest'), want=new URLSearchParams(location.search).get('product');
+sel.innerHTML=['The full range','The Dewy Peel series'].concat(BOCCINI.products.map(p=>BOCCINI.fullName(p))).map(n=>`<option>${n}</option>`).join('');
+const chosen=BOCCINI.byId(want); if(chosen) sel.value=BOCCINI.fullName(chosen);
+document.getElementById('enq').addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(e.target), note=document.getElementById('note');
+  if(!f.get('name')||!f.get('email')){ note.textContent='Please add your name and email.'; return; }
+  const body=`Name: ${f.get('name')}\nClinic: ${f.get('clinic')||'-'}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')||'-'}\nInterested in: ${f.get('product')}\n\n${f.get('message')||''}`;
+  location.href='mailto:hello@boccini.example?subject='+encodeURIComponent('Enquiry: '+f.get('product'))+'&body='+encodeURIComponent(body);
+});
+BOCCINI.reveal();
+</script>
+</body>
+</html>
