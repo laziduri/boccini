@@ -6,8 +6,8 @@
 <title>Boccini — Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=45">
-<link rel="stylesheet" href="assets/motion.css?v=45">
+<link rel="stylesheet" href="assets/site.css?v=48">
+<link rel="stylesheet" href="assets/motion.css?v=48">
 <link rel="prefetch" href="product.html">
 </head>
 <body data-page="products" data-nav-manual="1">
@@ -79,8 +79,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=45"></script>
-<script src="assets/layout.js?v=45"></script>
+<script src="assets/products.js?v=48"></script>
+<script src="assets/layout.js?v=48"></script>
 <script>
 const ALL=BOCCINI.products, PRODUCTS=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];   // the four peels, then the PDRN booster
 // label band metrics measured on the 1400x2200 source PNGs
@@ -190,10 +190,14 @@ function orbit(now){
   if(!REDUCED) orbitPhase+=dt/60000*Math.PI*2;
   const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, bh=r.height;
   const Rx=Math.min(bh*0.62, innerWidth*0.33), Ry=bh*0.36;
+  // an icon fades out while it would sit on top of the words or the specs, and comes back once it is clear of them
+  const blocks=innerWidth>760?[$('head'),$('blurb'),$('specs')].map(e=>e.getBoundingClientRect()):[], hw=chips[0].offsetWidth/2+10, hh=chips[0].offsetHeight/2+8;
   chips.forEach(c=>{
-    const a=orbitPhase + (+c.dataset.a)*Math.PI/180, depth=(Math.sin(a)+1)/2;
-    c.style.transform=`translate(${cx+Rx*Math.cos(a)}px,${cy+Ry*Math.sin(a)}px) scale(${0.82+0.18*depth})`;
-    c.style.opacity=(0.7+0.3*depth).toFixed(3);
+    const a=orbitPhase + (+c.dataset.a)*Math.PI/180, depth=(Math.sin(a)+1)/2, x=cx+Rx*Math.cos(a), y=cy+Ry*Math.sin(a);
+    const hit=blocks.some(r=>x+hw>r.left&&x-hw<r.right&&y+hh>r.top&&y-hh<r.bottom);
+    c._f=(c._f===undefined?1:c._f)+((hit?0:1)-(c._f===undefined?1:c._f))*0.12;
+    c.style.transform=`translate(${x}px,${y}px) scale(${0.82+0.18*depth})`;
+    c.style.opacity=((0.7+0.3*depth)*c._f).toFixed(3);
   });
 }
 /* ---------- open a product: bottle drops down and grows, then its page loads in the same pose ---------- */
@@ -256,9 +260,9 @@ const endDrag=e=>{ if(!dragging) return; dragging=false; shelf.classList.remove(
 shelf.addEventListener('pointerup',endDrag); shelf.addEventListener('pointercancel',endDrag);
 requestAnimationFrame(frame);
 
-// the four peels, the two masks, then Lumina PDRN as a wide pink tile that fills the row
-const ORDER=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='jar'), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];
-$('rangeGrid').innerHTML=ORDER.map((pr,i)=>BOCCINI.card(pr,i, pr.kind==='vial'&&!pr.shelf?'feat':'')).join('');
+// four peels on the first row; Lumina PDRN and the two masks share the second
+const ORDER=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf), ...ALL.filter(p=>p.kind==='jar')];
+$('rangeGrid').innerHTML=ORDER.map((pr,i)=>BOCCINI.card(pr,i)).join('');
 BOCCINI.reveal();
 </script>
 </body>

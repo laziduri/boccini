@@ -7,7 +7,7 @@
 <script>if(new URLSearchParams(location.search).has('from')) document.documentElement.classList.add('from-hero');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/site.css?v=48">
 </head>
 <body data-page="product">
 
@@ -119,9 +119,9 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=45"></script>
-<script src="assets/turn.js?v=45"></script>
-<script src="assets/layout.js?v=45"></script>
+<script src="assets/products.js?v=48"></script>
+<script src="assets/turn.js?v=48"></script>
+<script src="assets/layout.js?v=48"></script>
 <script>
 const ALL=BOCCINI.products;
 const id=new URLSearchParams(location.search).get('id')||'am';
@@ -158,10 +158,11 @@ $('#suited').textContent=pr.suited.join(' · ');
 $('#ingr').textContent=pr.ingredients.length>2 ? pr.ingredients.slice(0,2).join(' · ')+' +'+(pr.ingredients.length-2) : pr.ingredients.join(' · ');
 if(pr.size){ $('#size').textContent=pr.size; } else { $('#size').closest('.spec').style.display='none'; }
 $('#img').setAttribute('aria-label',pr.title);
-// the bottle turns as the section scrolls past, label facing front when it is centred
-(function(){ const turn=BOCCINI.turner($('#img'),pr,0.6), sec=$('#about'); let cur=0;
-  (function spin(){ const r=sec.getBoundingClientRect(), vh=innerHeight;
-    if(r.bottom>-120&&r.top<vh+120){ const k=(r.top+r.height/2-vh/2)/vh, kk=Math.sign(k)*Math.max(0,Math.abs(k)-0.05), tg=-kk*Math.PI*1.7;
+// The bottle swings round as it comes onto the screen and away again as it leaves, but never so far that the label
+// is lost: through the middle of the screen it faces front. Measured on the bottle itself, not the section.
+(function(){ const cvs=$('#img'), turn=BOCCINI.turner(cvs,pr,0.6); let cur=0;
+  (function spin(){ const r=cvs.getBoundingClientRect(), vh=innerHeight;
+    if(r.bottom>-120&&r.top<vh+120){ const k=(r.top+r.height/2-vh/2)/vh, x=Math.min(1,Math.max(0,(Math.abs(k)-0.24)/0.5)), e=x*x*(3-2*x), tg=-Math.sign(k)*1.15*e;
       cur+=(tg-cur)*0.14; if(Math.abs(tg-cur)<0.002) cur=tg; turn(cur); }
     requestAnimationFrame(spin); })(); })();
 $('#apply').textContent=pr.apply;
