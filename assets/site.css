@@ -16,8 +16,10 @@ button{font:inherit}
 .nav.static{position:relative;padding:26px var(--gutter);border-bottom:1px solid var(--line)}
 .links{display:flex;gap:34px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--ink-2)}
 .links.r{justify-content:flex-end}
-.brand{font-family:var(--serif);font-weight:420;font-size:24px;letter-spacing:.3em;color:var(--ink);text-align:center;padding-left:.3em}
-.brand i{color:#c0392b;font-style:normal}
+.brand{font-family:var(--serif);font-weight:420;font-size:24px;--ls:.3em;letter-spacing:var(--ls);color:var(--ink);text-align:center;padding-left:.3em}
+/* the logo is navy all through; only the dot over the last I is red, as on the bottle label */
+.brand i,.plogo i{color:inherit;font-style:normal;position:relative}
+.brand i::before,.plogo i::before{content:"";position:absolute;width:.17em;height:.17em;border-radius:50%;background:#c8102e;left:calc((100% - var(--ls,.3em)) / 2);top:-.11em;transform:translateX(-50%)}
 
 /* layout helpers */
 .wrap{padding:0 var(--gutter)}
@@ -248,7 +250,7 @@ html.from-hero .peek .bottle{animation:none}
   .topnav.solid{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .topnav.hide{opacity:0;pointer-events:none}
   .topnav .brand{font-size:24px;color:inherit;text-align:left;padding:0}
-  .topnav.dark .brand i{color:#ff8f7d}
+  .topnav.dark .brand i::before{background:#ff5a4e}
   .pills{display:flex;gap:6px;align-items:center}
   .pills a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:10px 16px;border-radius:999px;color:inherit;background:rgba(28,42,74,.06);transition:background .3s}
   .pills a:hover{background:rgba(28,42,74,.12)}
@@ -258,7 +260,7 @@ html.from-hero .peek .bottle{animation:none}
 
   .pills a.on{background:var(--ink);color:#fff}
   .pills a{letter-spacing:0;text-transform:none;font-size:14px;font-weight:500}
-  @media (max-width:760px){ .topnav{padding:14px var(--gutter)} .topnav .brand{font-size:17px;letter-spacing:.2em} .pills{gap:4px} .pills a{padding:8px 10px;font-size:12.5px} }
+  @media (max-width:760px){ .topnav{padding:14px var(--gutter)} .topnav .brand{font-size:17px;--ls:.2em} .pills{gap:4px} .pills a{padding:8px 10px;font-size:12.5px} }
 
 /* ---------- page header for inner pages ---------- */
 .phead{padding:190px var(--gutter) 70px}
@@ -293,7 +295,7 @@ html.from-hero .peek .bottle{animation:none}
 .foot-brand .btn{margin-top:30px;border-color:rgba(255,255,255,.5);color:#fff}
 .foot-brand .btn:hover{background:#fff;color:var(--ink)}
 .foot-cols .brand{font-size:26px;text-align:left;padding:0;color:#fff;display:inline-block}
-.foot-cols .brand i{color:#ff8f7d}
+.foot-cols .brand i::before{background:#ff5a4e}
 .foot-cols p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.66);max-width:300px;margin-top:16px}
 .foot-cols h4{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);margin-bottom:16px}
 .foot-cols li{list-style:none;margin:0 0 11px}

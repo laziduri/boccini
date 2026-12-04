@@ -6,10 +6,14 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=43">
-<link rel="stylesheet" href="assets/motion.css?v=43">
+<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/motion.css?v=45">
 </head>
 <body data-page="home" data-nav-manual="1">
+<div class="preload" id="preload" aria-hidden="true"><div class="plogo">BOCCIN<i>I</i></div><div class="pbar"><i></i></div></div>
+<script>(function(){ const t0=Date.now(), done=()=>setTimeout(()=>document.documentElement.classList.add('loaded'),Math.max(0,900-(Date.now()-t0)));
+  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(()=>document.documentElement.classList.add('loaded'),5000);
+  addEventListener('pageshow',e=>{ if(e.persisted) document.documentElement.classList.add('loaded'); }); })();</script>
 
 <!-- ============ TOP: lens intro, opening onto the peel shelf ============ -->
 <section class="top" id="top">
@@ -117,8 +121,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=43"></script>
-<script src="assets/layout.js?v=43"></script>
+<script src="assets/products.js?v=45"></script>
+<script src="assets/layout.js?v=45"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -208,17 +212,6 @@ const fade=(el,o)=>{ el.style.opacity=o; el.style.visibility=o<0.01?'hidden':'vi
 const setB=(it,x,y,h,blur,o,sh)=>{ const s=h/1000, st=it.cv.style;
   st.transform=`translate(${x-318}px,${y-500}px) scale(${s})`; st.opacity=o;
   st.filter=(sh>0.01?`drop-shadow(0 55px 50px rgba(8,14,36,${sh.toFixed(3)}))`:'')+(blur>0.4?` blur(${blur/s}px)`:'')||'none'; };
-// The opening: the page starts pressed right up against the label, shows it off as it turns, then pulls back to the hero and the words arrive.
-const OPEN_MS=3000; let openT0=0, openDone=REDUCED||scrollY>8;
-function openQ(now){
-  if(openDone) return 1;
-  if(scrollY>8){ openDone=true; return 1; }                 // scrolling skips it
-  if(!HB[0].src) return 0;                                   // wait for the bottle
-  if(!openT0) openT0=now;
-  const q=(now-openT0)/OPEN_MS; if(q>=1){ openDone=true; return 1; }
-  return q;
-}
-addEventListener('pageshow',e=>{ if(e.persisted) openDone=true; });
 function intro(t,now){
   const Wd=innerWidth, H=VH, mob=Wd<=760, T=now/1000;
   // poses: floating in the hero (smaller), then on the disc of the Why page
@@ -242,7 +235,6 @@ function intro(t,now){
   const blur=20*a*(1-ease(seg(t,.44,.52)));
   const dx=(mob?.19:.076)*Wd, shift=(mob?.285:.07)*Wd, grp=1-(mob?0:.16)*f;
   const pr=pin.getBoundingClientRect();
-  const q=openQ(now);
   HB.forEach((it,i)=>{
     // fanned out behind the lead bottle
     const sc=(1-(mob?.05:.08)*i*f)*grp, fh=bh*sc, fx=bx-shift*f+i*dx*f, fy=by+bh/2-fh/2-(bh-fh)*0.04;
@@ -253,18 +245,12 @@ function intro(t,now){
     let th = i===0 ? Math.PI*2*a+sway : (1-f)*1.5;            // turn while travelling; the others swing round as they emerge
     th += Math.sin(Math.PI*o)*1.15*(i%2?1:-1);                // and each turns away and back as it walks to its column
     let X=lerp(fx,wx,o), Y=lerp(fy,wy,o), Hh=lerp(fh,wh,o), BL=i?0:blur, SH=0.30*(1-o);
-    if(i===0&&q<1){                                           // opening close-up on the label, then the pull back
-      const hZ=Math.min(3.6*H,3.3*Wd), s1=seg(q,0,.46), z=ease(seg(q,.46,.86)), hS=hZ*(1-0.14*s1), foc=lerp(.74,.60,ease(s1));
-      Hh=hS*Math.pow(Hh/hS,z); X=lerp(.5*Wd,X,z); Y=lerp(.5*H-(foc-.5)*hS,Y,z);
-      th=lerp(-1.25,-.2,ease(s1))*(1-z); BL=7*(1-seg(q,0,.22)); SH*=z;
-    }
     drawBottle(it,th);
     setB(it, X, Y, Hh, BL, i?seg(t,.62,.66):1, SH);
   });
   // copy
   const o0=1-seg(t,.03,.12);
-  [t0,t0b].forEach((e,n)=>{ const w=ease(seg(q,.72+n*.09,.90+n*.09)), op=o0*w; e.style.opacity=op; e.style.transform=`translateY(${-40*(1-o0)+38*(1-w)}px)`; e.style.visibility=op<0.01?'hidden':'visible'; });
-  $('mols').style.opacity=q<1?seg(q,.50,.88):''; nav.style.opacity=q<1?seg(q,.74,.94):'';
+  [t0,t0b].forEach(e=>{ e.style.opacity=o0; e.style.transform=`translateY(${-40*(1-o0)}px)`; e.style.visibility=o0<0.01?'hidden':'visible'; });
   fade(W[0],seg(t,.27,.32)*(1-seg(t,.41,.45)));
   fade(W[1],seg(t,.49,.54)*(1-seg(t,.59,.62)));
   fade(W[2],seg(t,.69,.74)*(1-seg(t,.79,.83)));
