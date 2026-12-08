@@ -1,6 +1,11 @@
 /* Boccini — shared nav and footer for every page, plus reveal-on-scroll. Load after products.js. */
 (function(){
   const page=document.body.dataset.page||'', P=BOCCINI.products;
+  // contact details (Astera Skin Ventures), used by the footer, the Enquire page and the WhatsApp button
+  const C=BOCCINI.CONTACT={ email:'Asteraskinventures@gmail.com', phone:'+65 8877 8133', tel:'+6588778133', wa:'6588778133',
+    address:'2 Jurong East Street 21, #04-13A, IMM Building, Singapore 609601',
+    waText:'Hi, I would like to enquire about Boccini.' };
+  C.waUrl=`https://wa.me/${C.wa}?text=${encodeURIComponent(C.waText)}`;
   const on=k=>page===k?' on':'';
   document.body.insertAdjacentHTML('afterbegin',`
 <header class="topnav${page==='home'?' dark':''}" id="topnav">
@@ -12,13 +17,17 @@
   if(slot) slot.outerHTML=`
 <footer class="foot">
   <div class="foot-cols">
-    <div class="foot-brand"><a class="brand" href="index.html">BOCCIN<i>I</i></a><p>A bottle of choice. Precision skincare, designed for the right moment.</p><a class="btn" href="contact.html">Enquire <span>→</span></a></div>
+    <div class="foot-brand"><a class="brand" href="index.html">BOCCIN<i>I</i></a><p>A bottle of choice. Precision skincare, designed for the right moment.</p>
+      <address class="foot-contact"><a href="tel:${C.tel}">${C.phone}</a><a href="mailto:${C.email}">${C.email}</a><span>${C.address}</span></address>
+      <a class="btn" href="contact.html">Enquire <span>→</span></a></div>
     <div><h4>Dewy Peel</h4><ul>${P.filter(p=>p.shelf).map(link).join('')}</ul></div>
     <div><h4>More products</h4><ul>${P.filter(p=>!p.shelf).map(link).join('')}<li><a href="products.html#range">All products</a></li></ul></div>
     <div><h4>Boccini</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Enquire</a></li></ul></div>
   </div>
   <div class="foot-base"><span>© 2026 Boccini. All rights reserved.</span><span>A bottle of choice</span></div>
 </footer>`;
+  // WhatsApp, always at the bottom right
+  document.body.insertAdjacentHTML('beforeend',`<a class="wa" href="${C.waUrl}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4Z"/></svg></a>`);
   // inner pages: the nav gains a soft white backing once the page scrolls (the home and products pages manage their own)
   const nav=document.getElementById('topnav');
   if(!document.body.dataset.navManual){ const f=()=>nav.classList.toggle('solid',scrollY>30); addEventListener('scroll',f,{passive:true}); f(); }

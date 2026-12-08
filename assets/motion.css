@@ -16,9 +16,9 @@
   .mol.pane .ml path{stroke:rgba(255,255,255,.22);stroke-width:1.6}
 
   .it{position:absolute;z-index:6;color:#fff;will-change:opacity,transform}
-  .t0{left:var(--gutter);top:25vh;max-width:min(820px,88vw)}
+  .t0{left:var(--gutter);top:21vh;max-width:min(640px,88vw)}
   .t0 .eb{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:500}
-  .t0 h1{font-family:var(--serif);font-weight:340;font-size:clamp(39px,5.5vw,91px);line-height:.98;letter-spacing:-.015em;margin-top:18px}
+  .t0 h1{font-family:var(--serif);font-weight:340;font-size:clamp(36px,4.3vw,70px);line-height:1;letter-spacing:-.015em;margin-top:18px}
   .t0b{left:var(--gutter);bottom:8vh;max-width:330px}
   .t0b p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.82)}
   .round{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;margin-top:26px;font-size:20px;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,color .3s}
@@ -49,6 +49,18 @@
   /* ---------- the shelf (revealed through the lens) ---------- */
   .shelf{position:absolute;inset:0;overflow:hidden;user-select:none;touch-action:pan-y;cursor:grab;z-index:4}
   .shelf.dragging{cursor:grabbing}
+  /* the product's own background, with a white veil behind the words so the molecules never sit under them */
+  .sbgs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .sbg{position:absolute;inset:-4%;background:#fff center/cover no-repeat;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 1.6s cubic-bezier(.22,1,.36,1)}
+  .sbg.on{opacity:1;transform:none}
+  .sveil{position:absolute;inset:0;background:
+    radial-gradient(34vw 30vh at 16% 46%,rgba(255,255,255,.9) 45%,rgba(255,255,255,0) 100%),
+    radial-gradient(28vw 22vh at 15% 78%,rgba(255,255,255,.9) 45%,rgba(255,255,255,0) 100%),
+    radial-gradient(26vw 40vh at 86% 70%,rgba(255,255,255,.9) 45%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 14%)}
+  .peels .hex{display:none}
+  @media (max-width:760px){ .sbg{background-position:left center} .sveil{background:linear-gradient(180deg,rgba(255,255,255,.85) 0,rgba(255,255,255,.6) 20%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.8) 66%,rgba(255,255,255,.8) 86%,rgba(255,255,255,.2) 100%)} }
+  .peels .light{background:radial-gradient(36vw 8vh at 50% 88%, rgba(28,42,74,.10), rgba(28,42,74,0) 70%)}   /* keep the floor shadow, drop the flat fill so the background shows */
   .light{position:absolute;inset:0;pointer-events:none;
     background:
       radial-gradient(60vw 60vh at 50% 18%, rgba(255,255,255,1), rgba(255,255,255,0) 70%),
@@ -124,8 +136,7 @@
   @media (max-width:1100px){ :root{--bh:62vh} .head .series{font-size:clamp(26px,4.6vw,60px)} .head .name{font-size:clamp(37px,6.4vw,84px)} }
   @media (max-width:760px){
     :root{--bh:36vh;--stage-top:25vh}
-    .t0{top:13vh} .t0 h1{font-size:37px}
-    .t0b{top:calc(13vh + 150px);bottom:auto;max-width:none;right:var(--gutter)} .t0b p{font-size:14px} .t0b .round{display:none}
+    .t0{top:12vh;right:var(--gutter)} .t0 h1{font-size:34px} .t0 .tsub{font-size:14px;margin-top:14px} .tcta{margin-top:20px;gap:10px} .tcta .btn{padding:11px 18px;font-size:13.5px} .trust{font-size:12.5px}
     .t0s{display:none}
     .ll{width:150px;margin-left:-75px} .ll b{font-size:16px} .ll small{font-size:8px;letter-spacing:.2em}
     .say{bottom:12vh;font-size:25px}
@@ -191,12 +202,12 @@
 .pd{--pk:#ec8a84;--pk-soft:#fbe4e1}                           /* PDRN's salmon pink */
 .pdbg{position:absolute;inset:-3%;opacity:0;pointer-events:none;will-change:transform,opacity;background:#fff url(shoot/pdrn-bg.jpg?v=1) center/cover no-repeat}
 .pdbg::after{content:"";position:absolute;inset:0;background:radial-gradient(40vh 46vh at 50% 47%,#fff 38%,rgba(255,255,255,0) 100%)}      /* clean white under the bottle */
-.pi svg{display:block;width:100%;height:100%;overflow:visible}
-.pi{position:absolute;top:-10px;width:62px;height:62px;transform:translateX(calc((1 - var(--a,0))*var(--ix))) scale(calc(.25 + .75*var(--a,0)))}
-.pi .hx{fill:var(--pk-soft);stroke:var(--pk);stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.pi .ic{fill:none;stroke:var(--ink);stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
-.pf.l .pi{left:calc(100% + 16px);--ix:120px}
-.pf.r .pi{right:calc(100% + 16px);--ix:-120px}
+/* the feature icons are little 3D glass objects on white video; multiply drops the white so they float on the page with no card */
+.pi{position:absolute;top:-36px;width:112px;height:112px;transform:translateX(calc((1 - var(--a,0))*var(--ix))) scale(calc(.25 + .75*var(--a,0)))}
+.pi video{display:block;width:100%;height:100%;object-fit:cover}
+.pf{mix-blend-mode:multiply}          /* on the whole feature, since its own transform would isolate a blend set on the video */
+.pf.l .pi{left:calc(100% + 6px);--ix:120px}
+.pf.r .pi{right:calc(100% + 6px);--ix:-120px}
 .pdframe{position:absolute;z-index:2;box-shadow:inset 0 0 0 1px rgba(28,42,74,.16);pointer-events:none}
 /* the photo's white backdrop is multiplied into the page, and its outer edges are feathered so no seam shows */
 .pdimg{position:absolute;left:0;top:0;max-width:none;will-change:transform,width,height;mix-blend-mode:multiply;--fb:100%;
@@ -209,9 +220,9 @@
 .pf.r{left:calc(50% + var(--gap));--dx:-80px}
 .pf b{display:block;font-family:var(--serif);font-weight:340;font-size:clamp(20px,1.9vw,31px);line-height:1.1}
 .pf span{display:block;font-size:14.5px;line-height:1.5;color:var(--ink-2);margin-top:8px}
-.pf::after{content:"";position:absolute;top:.62em;font-size:clamp(20px,1.9vw,31px);width:56px;height:1px;background:var(--pk);transform:scaleX(var(--a,0))}
-.pf.l::after{left:calc(100% + 88px);transform-origin:100% 50%}
-.pf.r::after{right:calc(100% + 88px);transform-origin:0 50%}
+.pf::after{content:"";position:absolute;top:.62em;font-size:clamp(20px,1.9vw,31px);width:36px;height:1px;background:var(--pk);transform:scaleX(var(--a,0))}
+.pf.l::after{left:calc(100% + 124px);transform-origin:100% 50%}
+.pf.r::after{right:calc(100% + 124px);transform-origin:0 50%}
 .pdgo{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);opacity:0;white-space:nowrap}
 @media (max-width:760px){
   .pdbg{background-image:url(shoot/pdrn-bg-m.jpg?v=1)}
@@ -224,12 +235,100 @@
   .pf,.pf.l,.pf.r{position:static;width:auto;text-align:left;transform:translateY(calc((1 - var(--a,0))*22px))}
   .pf b{font-size:17px}.pf span{font-size:12.5px;margin-top:4px}
   .pf::after{display:none}
-  .pi,.pf.l .pi,.pf.r .pi{position:static;display:block;width:44px;height:44px;margin:0 0 8px -3px;transform:scale(calc(.25 + .75*var(--a,0)));transform-origin:20% 50%}
+  .pi,.pf.l .pi,.pf.r .pi{position:static;display:block;width:68px;height:68px;margin:-8px 0 0 -12px;transform:scale(calc(.25 + .75*var(--a,0)));transform-origin:20% 50%}
   .pdgo{bottom:3.5vh}
 }
 
-/* ---------- preloader (home): just the logo, which fades away once the page has loaded ---------- */
-.preload{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s ease .1s,visibility 0s linear .8s}
+/* ---------- preloader (home): a small faded logo that fills in from left to right as the page loads ---------- */
+.preload{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease .1s,visibility 0s linear .8s}
 html.loaded .preload{opacity:0;visibility:hidden;pointer-events:none}
-.preload .plogo{animation:plogoIn .8s ease both;font-family:var(--serif);font-weight:420;font-size:clamp(26px,3vw,40px);letter-spacing:.3em;padding-left:.3em;color:var(--ink);--ls:.3em}
+.preload .plogo{position:relative;animation:plogoIn .5s ease both;font-family:var(--logo);font-weight:420;font-size:clamp(17px,1.55vw,23px);letter-spacing:.3em;color:var(--ink);--ls:.3em;white-space:nowrap}
+.preload .plogo span{display:block;padding-left:.3em}
+.preload .pl-dim{opacity:.16}
+.preload .pl-fill{position:absolute;inset:0;clip-path:inset(-40% calc((100% - .3em) * (1 - var(--p,0))) -40% 0)}
 @keyframes plogoIn{from{opacity:0}to{opacity:1}}
+
+/* hero copy: trust line, headline, subheading and buttons as one group */
+.trust{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.86)}
+.faces3{display:flex}
+.faces3 img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #1d3263;background:#fff}
+.faces3 img+img{margin-left:-10px}
+.t0 .tsub{margin-top:20px;max-width:440px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.82)}
+.tcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.tcta .btn{border:0}
+.tcta .btn.tc-main{background:#fff;color:var(--ink)}
+.tcta .btn.tc-main:hover{background:#e9eef8}
+.tcta .btn.tc-alt{color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tcta .btn.tc-alt:hover{background:rgba(255,255,255,.26)}
+@media (max-width:760px){ .t0 .tsub{font-size:14px;margin-top:14px} .tcta{margin-top:20px} .faces3 img{width:30px;height:30px} }
+
+/* hero background: navy glass molecules, a looping video of them drifting (the still is its poster) */
+.sky{background:#16275a url(hero/bg-1.jpg?v=3) center/cover no-repeat}
+.sky::before{display:none}
+.skyvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mols{display:none}
+@media (max-width:760px){ .sky,.skyvid{background-position:72% center;object-position:72% center} }
+@media (max-width:760px){ .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,44,.6) 0,rgba(8,16,44,.35) 30%,rgba(8,16,44,0) 52%);pointer-events:none} }
+/* hero copy: centred beside the bottle, even rhythm between trust line, headline, subheading and buttons */
+.t0{top:calc(50vh - 190px)}
+.t0 h1{line-height:1.08;margin-top:22px}
+.t0 .tsub{margin-top:22px}
+.tcta{margin-top:32px}
+.trust{gap:14px}
+.faces3 img{width:36px;height:36px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.faces3 img+img{margin-left:-9px}
+@media (max-width:760px){ .t0{top:13vh} .t0 h1{margin-top:16px;line-height:1.08} .t0 .tsub{margin-top:14px} .tcta{margin-top:22px} .faces3 img{width:30px;height:30px} .faces3 img+img{margin-left:-8px} }
+
+/* ---------- products shelf (desktop): bottle on the right, everything else in one column on the left ---------- */
+@media (min-width:761px){
+  .lcol{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(500px,38vw);z-index:8;display:flex;flex-direction:column;pointer-events:none}
+  .lcol>.head,.lcol>.blurb,.lcol>.specs,.lcol>.ctrl{position:static;transform:none;left:auto;right:auto;top:auto;bottom:auto;max-width:none;min-width:0}
+  .stage{left:67%}
+  .head .series{font-size:clamp(18px,1.7vw,26px);letter-spacing:.16em}
+  .head .name{font-size:clamp(40px,4.3vw,66px);line-height:1;margin-top:.12em}
+  .blurb{margin-top:22px}
+  .blurb p{font-size:16px;line-height:1.6;max-width:420px}
+  .blurb .go{display:none}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0;margin-top:30px;border-top:1px solid rgba(28,42,74,.18);border-bottom:1px solid rgba(28,42,74,.18)}
+  .specs .spec,.specs .spec+.spec{padding:16px 18px 16px 0;border:0}
+  .specs .spec+.spec{border-left:1px solid rgba(28,42,74,.18);padding-left:18px}
+  .specs .spec .k{font-size:13px}
+  .specs .spec .v{font-size:clamp(17px,1.4vw,21px);line-height:1.2}
+  .lcol>.ctrl{margin-top:30px;pointer-events:auto;justify-content:flex-start}
+  .lcol>.ctrl .view{order:-1;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;height:48px;padding:0 24px}
+  .lcol>.ctrl .arrow{width:48px;height:48px}
+}
+@media (max-width:760px){ .lcol{display:contents} }
+@media (min-width:761px){ .specs .spec.dt[style*="none"]+.spec{border-left:0;padding-left:0} }
+@media (min-width:761px){ .peels .light{background:radial-gradient(30vw 8vh at 67% 88%, rgba(28,42,74,.10), rgba(28,42,74,0) 70%)} }
+
+/* the shield is flat, so it turns like a coin: the still spun a full circle in 3D */
+.pi{perspective:420px}
+.pi .coin{display:block;width:100%;height:100%;object-fit:cover;animation:coin 5s linear infinite;backface-visibility:visible}
+@keyframes coin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){ .pi .coin{animation:none} }
+
+/* PDRN opened page: title closer to the bottle, button just under the stand, each feature on one line so its icon lines up */
+@media (min-width:761px){
+  .pdname{top:14vh}
+  .pdgo{bottom:15vh}
+  .pf{width:min(350px,27vw)}
+}
+/* hero main button in the Enquire red */
+.tcta .btn.tc-main{background:#c0392b;color:#fff}
+.tcta .btn.tc-main:hover{background:#a93226}
+/* products shelf: a smaller, more life-size bottle, centred in the height */
+@media (min-width:761px){
+  body[data-page="products"]{--bh:54vh;--stage-top:21vh}
+  .peels .light{background:radial-gradient(22vw 6vh at 67% 77%, rgba(28,42,74,.11), rgba(28,42,74,0) 70%)}
+}
+@media (min-width:761px) and (max-width:1100px){ body[data-page="products"]{--bh:48vh;--stage-top:24vh} }
+/* shelf icons: no white box behind the label or inside the hexagon, so they sit straight on the background */
+.chip .lbl{background:none;padding:2px 0}
+.chip .ico .hx polygon{fill:none}
+/* the smaller shelf bottle keeps its true shape: width follows the new height */
+@media (min-width:761px){ body[data-page="products"]{--bw:calc(54vh * 0.6364)} }
+@media (min-width:761px) and (max-width:1100px){ body[data-page="products"]{--bw:calc(48vh * 0.6364)} }
+/* hero video moves only on the right: on the left, behind the words, the still dark frame shows instead */
+@media (min-width:761px){ .skyvid{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 54%);mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 54%)}
+  .sky::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,15,42,.5) 0,rgba(8,15,42,.28) 28%,rgba(8,15,42,0) 50%)} }

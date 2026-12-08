@@ -2,7 +2,7 @@
 :root{
   --cream:#ffffff; --cream-2:#f3f4f7; --ink:#1c2a4a; --ink-2:#4a5468; --muted:#8a8f9c; --line:rgba(28,42,74,.14);
   --accent:#e8962a; --gutter:5vw;
-  --serif:"Fraunces",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif; --logo:"Fraunces",Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -16,7 +16,7 @@ button{font:inherit}
 .nav.static{position:relative;padding:26px var(--gutter);border-bottom:1px solid var(--line)}
 .links{display:flex;gap:34px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--ink-2)}
 .links.r{justify-content:flex-end}
-.brand{font-family:var(--serif);font-weight:420;font-size:24px;--ls:.3em;letter-spacing:var(--ls);color:var(--ink);text-align:center;padding-left:.3em}
+.brand{font-family:var(--logo);font-weight:420;font-size:24px;--ls:.3em;letter-spacing:var(--ls);color:var(--ink);text-align:center;padding-left:.3em}
 /* the logo is navy all through; only the dot over the last I is red, as on the bottle label */
 .brand i,.plogo i{color:inherit;font-style:normal;position:relative}
 .brand i::before,.plogo i::before{content:"";position:absolute;width:.17em;height:.17em;border-radius:50%;background:#c8102e;left:calc((100% - var(--ls,.3em)) / 2);top:-.11em;transform:translateX(-50%)}
@@ -441,3 +441,136 @@ html.from-hero .peek .hexes{animation:pFade .9s ease backwards}
 @keyframes pbgDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-1.5%,1%,0) scale(1.02)}}
 @media (max-width:760px){ .peek .pbg{background-position:left center} .peek .pbg::after{background:radial-gradient(80vw 15vh at 50% 16%,rgba(255,255,255,.92) 50%,rgba(255,255,255,0) 100%)} }
 @media (prefers-reduced-motion:reduce){ .peek .pbg{animation:none} }
+
+/* ---------- footer contact ---------- */
+.foot-contact{font-style:normal;display:flex;flex-direction:column;gap:6px;margin-top:22px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8);max-width:320px}
+.foot-contact a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot-contact span{color:rgba(255,255,255,.6)}
+
+/* ---------- WhatsApp: fixed at the bottom right of every page ---------- */
+.wa{position:fixed;right:22px;bottom:22px;z-index:150;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 28px -8px rgba(18,90,50,.55),0 2px 6px rgba(0,0,0,.12);transition:transform .25s ease,box-shadow .25s ease}
+.wa svg{width:31px;height:31px}
+.wa:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 14px 32px -8px rgba(18,90,50,.6),0 2px 6px rgba(0,0,0,.12)}
+html.flying .wa,html:not(.loaded) body[data-page="home"] .wa{opacity:0;pointer-events:none}
+@media (max-width:760px){ .wa{right:16px;bottom:16px;width:52px;height:52px} .wa svg{width:28px;height:28px} }
+
+/* ---------- home: before & after ---------- */
+.ba{background:#fff;overflow:hidden}
+.ba-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.ba-head .lead{max-width:440px}
+.ba-wrap{position:relative;margin-top:44px}
+.ba-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:0 var(--gutter);scroll-padding:0 var(--gutter);cursor:grab;user-select:none}
+.ba-row::-webkit-scrollbar{display:none}
+.ba-row.drag{cursor:grabbing;scroll-snap-type:none}
+.ba-card{flex:0 0 calc((100vw - 2*var(--gutter) - 36px) / 3.4);margin:0;scroll-snap-align:start}
+.ba-img{position:relative;aspect-ratio:1;overflow:hidden;background:#f2f2f0}
+.ba-img img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-tag{position:absolute;bottom:12px;padding:5px 9px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ba-img.v .before{left:12px}.ba-img.v .after{left:calc(50% + 12px)}
+.ba-img.h .before{left:12px;bottom:calc(50% + 12px)}.ba-img.h .after{left:12px}
+.ba-card figcaption{padding:14px 2px 0}
+.ba-card figcaption b{display:block;font-family:var(--serif);font-weight:360;font-size:22px;line-height:1.2}
+.ba-card figcaption small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.ba-arrow{position:absolute;top:calc(50% - 60px);width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 8px 24px -10px rgba(28,42,74,.45);transition:opacity .3s}
+.ba-arrow.prev{left:calc(var(--gutter) - 20px)}.ba-arrow.next{right:calc(var(--gutter) - 20px)}
+
+.ba .fnote{padding:0 var(--gutter);margin-top:26px}
+@media (max-width:1000px){ .ba-card{flex-basis:calc((100vw - 2*var(--gutter) - 24px) / 2.3)} }
+@media (max-width:760px){ .ba-card{flex-basis:82vw} .ba-arrow{display:none} .ba-card figcaption b{font-size:19px} }
+
+/* ---------- home: Dewy Peel against a typical chemical peel ---------- */
+.vs{margin-top:clamp(64px,7vw,110px);border-top:1px solid var(--line)}
+.vs-row{display:grid;grid-template-columns:minmax(150px,.8fr) 1.3fr 1.3fr;align-items:start;border-bottom:1px solid var(--line)}
+.vs-row>div{padding:22px 24px 22px 0}
+.vs-k{font-family:var(--serif);font-weight:360;font-size:clamp(19px,1.6vw,24px);line-height:1.2;color:var(--ink)}
+.vs-us,.vs-them{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:15.5px;line-height:1.55}
+.vs-us{color:var(--ink);background:linear-gradient(90deg,rgba(28,42,74,.045),rgba(28,42,74,.045));padding-left:22px!important}
+.vs-them{color:var(--muted);padding-left:22px!important}
+.vs-headrow>div{padding-top:28px;padding-bottom:24px}
+.vs-headrow .vs-us,.vs-headrow .vs-them{display:block}
+.vs-headrow b{display:block;font-family:var(--serif);font-weight:380;font-size:clamp(22px,2vw,30px);line-height:1.1}
+.vs-headrow .vs-them b{font-weight:340}
+.vs-headrow small{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.vs i{width:24px;height:24px;border-radius:50%;margin-top:1px;position:relative;display:block}
+.vs-yes{background:var(--ink)}
+.vs-yes::after{content:"";position:absolute;left:8.5px;top:5.5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.vs-no{box-shadow:inset 0 0 0 1.5px rgba(28,42,74,.28)}
+.vs-no::before,.vs-no::after{content:"";position:absolute;left:6.5px;top:11.25px;width:11px;height:1.5px;background:rgba(28,42,74,.45);transform:rotate(45deg)}
+.vs-no::after{transform:rotate(-45deg)}
+.vs-note{margin-top:18px;font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .vs-row{grid-template-columns:1fr 1fr}
+  .vs-k{grid-column:1 / -1;padding:18px 0 8px!important;font-size:19px}
+  .vs-row>div.vs-us,.vs-row>div.vs-them{padding:0 12px 18px!important;grid-template-columns:1fr;gap:8px;font-size:13.5px}
+  .vs-us{padding-top:12px!important}.vs-them{padding-top:12px!important}
+  .vs-headrow .vs-k{display:none}
+  .vs-headrow>div.vs-us,.vs-headrow>div.vs-them{padding:16px 12px!important}
+  .vs-headrow b{font-size:19px}
+}
+.enq .facts a{overflow-wrap:anywhere}
+.foot-base{padding-right:84px}
+@media (max-width:760px){ .foot-base{padding-right:68px} }
+
+/* ---------- about: portrait with two tabs ---------- */
+.tabsec{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(30px,4vw,70px);padding:clamp(40px,5vw,80px) var(--gutter) clamp(70px,7vw,120px) 0;background:#fff;overflow:hidden}
+.tabpic{margin:0;align-self:stretch}
+.tabpic img{display:block;width:100%;height:100%;max-height:860px;min-height:560px;object-fit:cover;object-position:50% 20%}
+.tabbar{position:relative;display:flex;gap:clamp(20px,3vw,44px);border-bottom:2px solid rgba(28,42,74,.12);overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{flex:0 0 auto;border:0;background:none;padding:0 0 16px;font:inherit;font-size:15.5px;color:var(--muted);cursor:pointer;transition:color .3s}
+.tabbar button[aria-selected=true]{color:var(--ink)}
+.tabbar button:hover{color:var(--ink)}
+.tabline{position:absolute;left:0;bottom:-2px;height:2px;background:var(--ink);transition:transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)}
+.tabpanel{padding-top:clamp(34px,4vw,56px)}
+.tabpanel.on{animation:tabIn .6s cubic-bezier(.22,1,.36,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tabpanel h2{font-family:var(--serif);font-weight:320;font-size:clamp(38px,4.4vw,68px);line-height:1.02;letter-spacing:-.02em}
+.ticks{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:0;display:grid;gap:14px}
+.ticks li{position:relative;padding-left:40px;font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:var(--ink)}
+.ticks li::before{content:"";position:absolute;left:0;top:.05em;width:25px;height:25px;border-radius:50%;background:var(--ink)}
+.ticks li::after{content:"";position:absolute;left:9px;top:calc(.05em + 5.5px);width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tabpanel p{margin-top:clamp(24px,3vw,36px);font-size:16px;line-height:1.65;color:var(--ink-2);max-width:560px}
+.tabwa{margin-top:clamp(30px,3.6vw,48px)}
+@media (max-width:900px){
+  .tabsec{grid-template-columns:1fr;padding:0 0 70px}
+  .tabpic img{min-height:0;height:62vh;max-height:none;object-position:50% 25%}
+  .tabside{padding:0 var(--gutter)}
+  .tabbar button{font-size:14px}
+}
+.tabbar{border-bottom:0;box-shadow:inset 0 -2px 0 rgba(28,42,74,.12)}
+.tabline{bottom:0}
+.tabpic img{mix-blend-mode:multiply}
+@media (max-width:900px){ .tabbar{gap:18px;overflow:visible} .tabbar button{flex:1 1 0;text-align:left;line-height:1.35} }
+
+/* chart headings: centred, the four peels lined up small above "Dewy Peel" */
+.vs-headrow .vs-us,.vs-headrow .vs-them{text-align:center;padding-right:22px!important;align-self:stretch;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center}
+.vs-peels{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:16px}
+.vs-peels img{height:clamp(70px,6.4vw,96px);width:auto;filter:drop-shadow(0 8px 10px rgba(28,42,74,.16))}
+@media (max-width:760px){ .vs-peels{gap:0;margin-bottom:10px} .vs-peels img{height:52px} .vs-headrow>div.vs-us,.vs-headrow>div.vs-them{padding:16px 6px!important} }
+
+/* faces: smaller photos, no captions */
+.fpics{grid-template-columns:repeat(2,minmax(0,230px));gap:22px}
+.fpic.low{margin-top:70px}
+.fimg{aspect-ratio:3/4.4}
+@media (max-width:900px){ .fpics{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px} .fpic.low{margin-top:40px} }
+
+/* about hero (the portraits section) */
+.fhero{padding:clamp(130px,14vh,170px) 0 clamp(60px,7vw,110px)}
+.fhero .ftext h1{font-family:var(--serif);font-weight:320;font-size:clamp(40px,4.6vw,74px);line-height:1.02;letter-spacing:-.02em;max-width:11ch}
+.fhero .lead{max-width:480px}
+@media (max-width:900px){ .fhero{padding:110px 0 50px} .fhero .ftext h1{font-size:38px} }
+
+#nodowntime .vs{margin-top:0}
+
+/* WhatsApp in the brand navy */
+.wa{background:var(--ink);box-shadow:0 10px 28px -8px rgba(12,20,45,.55),0 2px 6px rgba(0,0,0,.14)}
+.wa:hover{background:#0f1a33}
+/* about hero photos: thinner, centred in the space on the right, one high and one low */
+.fhero .fpics{justify-content:center;grid-template-columns:repeat(2,minmax(0,200px));gap:30px}
+.fhero .fimg{aspect-ratio:3/5.2}
+.fhero .fpic:first-child{margin-top:-70px}
+.fhero .fpic.low{margin-top:110px}
+@media (max-width:900px){ .fhero .fpics{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:30px auto 0} .fhero .fpic:first-child{margin-top:0} .fhero .fpic.low{margin-top:60px} }
+.fhero .fpic:first-child{margin-top:0}
+.fhero .fpic.low{margin-top:150px}
+.fhero .fgrid{align-items:center}

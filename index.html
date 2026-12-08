@@ -6,14 +6,21 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=49">
-<link rel="stylesheet" href="assets/motion.css?v=49">
+<link rel="stylesheet" href="assets/site.css?v=79">
+<link rel="stylesheet" href="assets/motion.css?v=79">
 </head>
 <body data-page="home" data-nav-manual="1">
-<div class="preload" id="preload" aria-hidden="true"><div class="plogo">BOCCIN<i>I</i></div></div>
-<script>(function(){ const t0=Date.now(), done=()=>setTimeout(()=>document.documentElement.classList.add('loaded'),Math.max(0,900-(Date.now()-t0)));
-  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(()=>document.documentElement.classList.add('loaded'),5000);
-  addEventListener('pageshow',e=>{ if(e.persisted) document.documentElement.classList.add('loaded'); }); })();</script>
+<div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
+<script>/* preloader: a faded logo that fills in from left to right while the page loads, then clears */
+(function(){ const root=document.documentElement, el=document.getElementById('preload'), t0=Date.now(); let p=0, ready=false, t1=0, p1=0, over=false;
+  const finish=()=>{ if(over) return; over=true; el.style.setProperty('--p',1); root.classList.add('loaded'); };
+  (function run(){ if(over) return;
+    if(!ready) p+=(0.82-p)*0.035;                                    // creeps along while things are still loading
+    else { const k=Math.min(1,(Date.now()-t1)/420); p=p1+(1-p1)*(1-Math.pow(1-k,3)); if(k>=1){ el.style.setProperty('--p',1); setTimeout(finish,220); return; } }
+    el.style.setProperty('--p',p.toFixed(4)); requestAnimationFrame(run); })();
+  const done=()=>setTimeout(()=>{ ready=true; t1=Date.now(); p1=p; },Math.max(0,1000-(Date.now()-t0)));
+  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(finish,5000);
+  addEventListener('pageshow',e=>{ if(e.persisted) finish(); }); })();</script>
 
 <!-- ============ TOP: lens intro, opening onto the peel shelf ============ -->
 <section class="top" id="top">
@@ -24,14 +31,14 @@
         <linearGradient id="paneFill" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".5" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-color="#aacdff" stop-opacity=".2"/></linearGradient>
         <linearGradient id="glassRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".14"/><stop offset=".75" stop-color="#aacdff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
       </defs></svg>
+      <video class="skyvid" id="skyvid" muted loop playsinline preload="auto" poster="assets/hero/bg-1.jpg?v=3" aria-hidden="true"></video>
       <div id="mols"></div>
 
       <div class="it t0" id="t0">
+        <div class="trust"><span class="faces3" aria-hidden="true"><img src="assets/people/glow-1.jpg?v=3" alt="" style="object-position:50% 30%"><img src="assets/people/about-tab.jpg?v=1" alt="" style="object-position:40% 22%"><img src="assets/people/glow-2.jpg?v=3" alt="" style="object-position:50% 30%"></span><span>Trusted by clinics and skin professionals</span></div>
         <h1>The peel without<br>the downtime.</h1>
-      </div>
-      <div class="it t0b" id="t0b">
-        <p>Professional resurfacing, engineered so skin carries on as normal. No recovery days to plan around.</p>
-        <button class="round" id="explore" aria-label="Meet the peels">→</button>
+        <p class="tsub">Professional resurfacing, engineered so skin carries on as normal. No recovery days to plan around.</p>
+        <div class="tcta"><a class="btn tc-main" href="products.html">Find your peel <span>→</span></a><button class="btn tc-alt" id="explore" type="button">How it works</button></div>
       </div>
 
     </div>
@@ -75,35 +82,19 @@
   </div>
 </section>
 
-<!-- ============ FACES: two portraits, the benefits beside them ============ -->
-<section class="faces" id="benefits">
-  <div class="wrap fgrid">
-    <div class="ftext">
-      <h2 class="rv">Skin that has places to be.</h2>
-      <p class="lead rv d1">A Dewy Peel resurfaces gradually, so there is no downtime to plan around. This is how each formula is meant to leave skin feeling.</p>
-      <a class="btn solid rv d2" href="products.html">Find the peel for your skin <span>→</span></a>
-    </div>
-    <div class="fpics">
-      <figure class="fpic rv" data-par="-1"><div class="fimg"><img src="assets/people/glow-1.jpg?v=3" alt="Close-up of a woman with calm, dewy skin" loading="lazy"></div><figcaption><b>Calm, hydrated and comfortably refined.</b><span>Dewy Peel AM Pro</span></figcaption></figure>
-      <figure class="fpic low rv d1" data-par="1"><div class="fimg"><img src="assets/people/glow-2.jpg?v=3" alt="Close-up of a woman with bright, even skin" loading="lazy"></div><figcaption><b>Brighter, more even and visibly refined.</b><span>Dewy Peel OR Pro</span></figcaption></figure>
-    </div>
-  </div>
-  <p class="fnote">Models are shown for illustration.</p>
-</section>
-
 <!-- ============ NO DOWNTIME ============ -->
 <section class="section nd" id="nodowntime">
   <div class="wrap">
-    <div class="head-row" style="margin-bottom:0">
-      <div class="rv">
-        <h2 class="big">Resurfacing,<br>minus the <em>recovery</em>.</h2>
-      </div>
-      <p class="lead rv d1">Every Dewy Peel is formulated to exfoliate gradually and keep skin comfortable, so a treatment does not come with time off. Here is what each formula leaves out.</p>
-    </div>
-    <div class="without">
-      <div class="wo rv"><h3>No irritation</h3><p>Supports gradual exfoliation without irritation, reinforcing the skin barrier while restoring hydration balance.</p><div class="from">From <b>AM Pro</b></div></div>
-      <div class="wo rv d1"><h3>No lost moisture</h3><p>Gently exfoliates while delivering hydration, enhancing radiance without compromising moisture levels.</p><div class="from">From <b>EL Pro</b></div></div>
-      <div class="wo rv d2"><h3>No lost comfort</h3><p>Supports gradual brightening while maintaining skin comfort and clarity.</p><div class="from">From <b>OR Pro</b></div></div>
+
+    <!-- the Dewy Peel against a typical chemical peel -->
+    <div class="vs" id="compare">
+      <div class="vs-row vs-headrow rv"><div class="vs-k"></div><div class="vs-us"><span class="vs-peels" aria-hidden="true"><img src="assets/bottles/am.png" alt="" loading="lazy"><img src="assets/bottles/sb.png" alt="" loading="lazy"><img src="assets/bottles/el.png" alt="" loading="lazy"><img src="assets/bottles/or.png" alt="" loading="lazy"></span><b>Dewy Peel</b><small>Boccini</small></div><div class="vs-them"><b>A typical chemical peel</b><small>Medium-depth peels</small></div></div>
+        <div class="vs-row rv"><div class="vs-k">Downtime</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>None. Clients go straight back to their day.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Often several days of redness and visible peeling.</span></div></div>
+        <div class="vs-row rv"><div class="vs-k">How it exfoliates</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>Gradually, so skin does not sheet or flake.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>In one strong step, so skin sheds afterwards.</span></div></div>
+        <div class="vs-row rv"><div class="vs-k">Sensitive skin</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>AM Pro uses PHA, made for sensitive and barrier-impaired skin.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Often too strong to treat comfortably.</span></div></div>
+        <div class="vs-row rv"><div class="vs-k">Hydration</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>EL Pro exfoliates while delivering hydration.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Can leave skin dry and tight while it recovers.</span></div></div>
+        <div class="vs-row rv"><div class="vs-k">Between procedures</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>Can keep skin stable between treatments.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Needs recovery time before the next one.</span></div></div>
+        <div class="vs-row rv"><div class="vs-k">Choice for each skin</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>Four formulas: PHA, BHA, lactic and mandelic.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Usually one acid at one strength.</span></div></div>
     </div>
   </div>
 </section>
@@ -121,8 +112,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=49"></script>
-<script src="assets/layout.js?v=49"></script>
+<script src="assets/products.js?v=79"></script>
+<script src="assets/layout.js?v=79"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,6 +121,10 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 const ease=x=>x*x*(3-2*x), easeIn=x=>x*x*x, lerp=(a,b,x)=>a+(b-a)*x;
+(function(){ const v=document.getElementById('skyvid'); if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const go=()=>{ v.innerHTML='<source src="assets/hero/bg-1.webm?v=3" type="video/webm"><source src="assets/hero/bg-1.mp4?v=3" type="video/mp4">'; v.load(); v.play().catch(()=>{});
+    new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(document.getElementById('top')); };
+  if(document.readyState==='complete') go(); else addEventListener('load',go); })();
 const pin=$('pin'), sky=$('sky'), why=$('why'), wall=$('wall'), nav=$('topnav');
 let VH=innerHeight, INTRO=0;
 function measure(){ VH=pin.offsetHeight; INTRO=5.2*VH; }
@@ -178,7 +173,7 @@ const WCOL=[...document.querySelectorAll('.wcol')];
 WCOL.forEach((c,i)=>{ c._fly=HB[i].cv; });                    // a click sends this column's bottle flying into its product page
 
 /* ---------- hero story ---------- */
-const t0=$('t0'), t0b=$('t0b'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
+const t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
 // backdrop: glass hexagons drawn like skeletal formulas. One unit = a ring of radius 100.
 function molecule(kind){
   const R=100, S3=Math.sqrt(3), f=n=>n.toFixed(1);
@@ -215,8 +210,8 @@ const setB=(it,x,y,h,blur,o,sh)=>{ const s=h/1000, st=it.cv.style;
 function intro(t,now){
   const Wd=innerWidth, H=VH, mob=Wd<=760, T=now/1000;
   // poses: floating in the hero (smaller), then on the disc of the Why page
-  const P0=mob?{x:.5*Wd,y:.72*H,h:.42*H}:{x:.60*Wd,y:.52*H,h:.58*H};
-  const P2=mob?{x:.5*Wd,y:.26*H,h:.42*H}:{x:.185*Wd,y:.52*H,h:.72*H};
+  const P0=mob?{x:.5*Wd,y:.73*H,h:.36*H}:{x:.60*Wd,y:.53*H,h:.47*H};
+  const P2=mob?{x:.5*Wd,y:.26*H,h:.33*H}:{x:.185*Wd,y:.52*H,h:.5*H};
   const a=ease(seg(t,.08,.28)), f=ease(seg(t,.62,.74)), hero=1-seg(t,0,.10);
   // backdrop: two big glass hexagons and a few small molecules, drifting up as the next page arrives
   setMol(M1,.40*Wd,-.12*H-t*H*.5,1.72*H,30+t*26); setMol(M2,.84*Wd,1.12*H-t*H*.9,1.56*H,t*-22);
@@ -250,7 +245,7 @@ function intro(t,now){
   });
   // copy
   const o0=1-seg(t,.03,.12);
-  [t0,t0b].forEach(e=>{ e.style.opacity=o0; e.style.transform=`translateY(${-40*(1-o0)}px)`; e.style.visibility=o0<0.01?'hidden':'visible'; });
+  [t0].forEach(e=>{ e.style.opacity=o0; e.style.transform=`translateY(${-40*(1-o0)}px)`; e.style.visibility=o0<0.01?'hidden':'visible'; });
   fade(W[0],seg(t,.27,.32)*(1-seg(t,.41,.45)));
   fade(W[1],seg(t,.49,.54)*(1-seg(t,.59,.62)));
   fade(W[2],seg(t,.69,.74)*(1-seg(t,.79,.83)));
@@ -274,13 +269,11 @@ BOCCINI.reveal();
   const AR=2688/1520, B_TOP=0.11, B_H=0.765, B_MID=0.4925, frame=$('pdframe');
   let box={x:0,y:0,h:0};
   // a click on the link sends the product cut-out flying from exactly where the photographed bottle stands
-  // each feature gets a picture in a pink hexagon that comes out of the bottle; pink because PDRN is the "salmon pink" active
-  const HEXP='24,3 42.2,13.5 42.2,34.5 24,45 5.8,34.5 5.8,13.5';
-  const PICS=[ BOCCINI.icons.helix,
-    '<path d="M7 31l8.5-13 8.5 13 8.5-13 8.5 13"/><circle cx="7" cy="31" r="2.3"/><circle cx="15.5" cy="18" r="2.3"/><circle cx="24" cy="31" r="2.3"/><circle cx="32.5" cy="18" r="2.3"/><circle cx="41" cy="31" r="2.3"/>',
-    '<rect x="8" y="13" width="21" height="9.5" rx="4.75" transform="rotate(-24 18.5 17.75)"/><rect x="19" y="26.5" width="21" height="9.5" rx="4.75" transform="rotate(18 29.5 31.25)"/><circle cx="35" cy="14" r="1.6"/><circle cx="12" cy="32" r="1.6"/>',
-    BOCCINI.icons.shield ];
-  F.forEach((f,i)=>f.insertAdjacentHTML('afterbegin',`<i class="pi"><svg viewBox="0 0 48 48"><polygon class="hx" points="${HEXP}"/><g class="ic" transform="translate(12 12) scale(.5)">${PICS[i]}</g></svg></i>`));
+  // each feature gets a small 3D pink-glass object turning a full circle (Higgsfield videos on white, multiplied into the page so no card shows)
+  const PICS=['dna','peptides','probiotics','shield'];
+  F.forEach((f,i)=>f.insertAdjacentHTML('afterbegin',PICS[i]==='shield'?`<i class="pi" aria-hidden="true"><img class="coin" src="assets/video/icons/shield.jpg?v=3" alt=""></i>`:`<i class="pi" aria-hidden="true"><video muted loop playsinline preload="auto" poster="assets/video/icons/${PICS[i]}.jpg?v=2"><source src="assets/video/icons/${PICS[i]}.webm?v=2" type="video/webm"><source src="assets/video/icons/${PICS[i]}.mp4?v=2" type="video/mp4"></video></i>`));
+  const ICONV=[...sec.querySelectorAll('.pi video')];
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(es=>es.forEach(e=>ICONV.forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause()))).observe(sec);
   const bg=$('pdbg');                                        // the pink glass molecule photo behind the opened page
   go._fly={ style:{}, getBoundingClientRect(){ const pr=ppin.getBoundingClientRect(), h=box.h*2200/1997, w=h*1400/2200;
     return {left:pr.left+box.x-w/2, top:pr.top+box.y-h*101/2200, width:w, height:h}; } };
@@ -310,10 +303,7 @@ BOCCINI.reveal();
   }
   requestAnimationFrame(draw);
 })();
-// the two portraits drift a little against each other as the section passes
-(function(){ const pics=[...document.querySelectorAll('.fpic')], sec=document.getElementById('benefits'); if(REDUCED||!sec) return;
-  addEventListener('scroll',()=>{ const r=sec.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
-    const k=(r.top+r.height/2-innerHeight/2)/innerHeight; pics.forEach(p=>{ p.querySelector('.fimg img').style.transform=`translateY(${k*28*(+p.dataset.par)}px) scale(1.08)`; }); },{passive:true}); })();
 </script>
+
 </body>
 </html>

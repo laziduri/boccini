@@ -6,8 +6,8 @@
 <title>Boccini — Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=49">
-<link rel="stylesheet" href="assets/motion.css?v=49">
+<link rel="stylesheet" href="assets/site.css?v=79">
+<link rel="stylesheet" href="assets/motion.css?v=79">
 <link rel="prefetch" href="product.html">
 </head>
 <body data-page="products" data-nav-manual="1">
@@ -16,6 +16,7 @@
 <section class="peels" id="peels">
   <div class="pin">
     <div class="shelf" id="shelf">
+      <div class="sbgs" aria-hidden="true"><i class="sbg"></i><i class="sbg"></i><b class="sveil"></b></div>
       <div class="light"></div>
       <div class="hex" id="hex" aria-hidden="true">
         <svg viewBox="0 0 600 600" fill="none" stroke-width="1.2" stroke-linejoin="round">
@@ -25,13 +26,15 @@
         </svg>
       </div>
 
+      <div class="orbit" id="ring" aria-hidden="true"></div>
+      <div class="stage" id="stage"></div>
+
+      <!-- left column: name, description, features and the buttons; it switches with the product -->
+      <div class="lcol">
       <div class="head fx" id="head">
         <div class="series" id="series"></div>
         <div class="name" id="name"></div>
       </div>
-
-      <div class="orbit" id="ring" aria-hidden="true"></div>
-      <div class="stage" id="stage"></div>
 
       <div class="blurb fx" id="blurb">
         <p id="desc"></p>
@@ -48,6 +51,7 @@
         <button class="arrow" id="prev" aria-label="Previous">←</button>
         <button class="view" id="view">View product <span>→</span></button>
         <button class="arrow" id="next" aria-label="Next">→</button>
+      </div>
       </div>
     </div>
   </div>
@@ -73,14 +77,13 @@
     <h2 class="rv">Bring Boccini into your treatment room.</h2>
     <p class="rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
     <a class="btn solid rv d2" href="contact.html">Enquire <span>→</span></a>
-    <p class="fnote rv d2">Models are shown for illustration.</p>
   </div>
 </section>
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=49"></script>
-<script src="assets/layout.js?v=49"></script>
+<script src="assets/products.js?v=79"></script>
+<script src="assets/layout.js?v=79"></script>
 <script>
 const ALL=BOCCINI.products, PRODUCTS=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];   // the four peels, then the PDRN booster
 // label band metrics measured on the 1400x2200 source PNGs
@@ -157,7 +160,7 @@ function layout(){
   items.forEach((it,i)=>{
     const d=wrap(i-p), ad=Math.abs(d), t=clamp(ad,0,1), mid=ad<0.5;
     const s=1-0.35*t, x=d*sp, y=VH*0.06*t, rot=(i%2?6:-6)*t;
-    const op=1-clamp((ad-0.08)/0.9,0,1);
+    const op=1-clamp((ad-0.06)/(innerWidth>760?0.5:0.9),0,1);
     it.el.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${s})`;
     it.el.style.opacity=op; it.el.style.zIndex=String(10-Math.round(ad*3));
     it.el.classList.toggle('is-active', mid);
@@ -170,8 +173,13 @@ function layout(){
 }
 const fx=[...document.querySelectorAll('.fx')];
 let textTimer=null;
+/* each product brings its own glass-molecule background, crossfading as the shelf turns */
+const BGS=[...document.querySelectorAll('.sbg')]; let bgOn=0;
+PRODUCTS.forEach(q=>{ const im=new Image(); im.src=`assets/bg/${q.id}.jpg?v=1`; });
+function setBg(pr){ const next=BGS[1-bgOn]; next.style.backgroundImage=`url(assets/bg/${pr.id}.jpg?v=1)`; next.classList.add('on'); BGS[bgOn].classList.remove('on'); bgOn=1-bgOn; }
 function setText(a){
   const pr=PRODUCTS[a], first=textTimer===null;
+  setBg(pr);
   fx.forEach(e=>e.classList.add('out')); shelf.classList.add('swap');
   clearTimeout(textTimer);
   textTimer=setTimeout(()=>{
@@ -189,7 +197,7 @@ function orbit(now){
   const dt=Math.min(50, now-lastFrame); lastFrame=now;
   if(!REDUCED) orbitPhase+=dt/60000*Math.PI*2;
   const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, bh=r.height;
-  const Rx=Math.min(bh*0.62, innerWidth*0.33), Ry=bh*0.36;
+  const Rx=Math.min(bh*(innerWidth>760?0.8:0.62), innerWidth*0.33), Ry=bh*(innerWidth>760?0.42:0.36);
   // an icon fades out while it would sit on top of the words or the specs, and comes back once it is clear of them
   const blocks=innerWidth>760?[$('head'),$('blurb'),$('specs')].map(e=>e.getBoundingClientRect()):[], hw=chips[0].offsetWidth/2+10, hh=chips[0].offsetHeight/2+8;
   chips.forEach(c=>{
@@ -239,14 +247,19 @@ function frame(now){
   if(!opening && r.bottom>0 && r.top<innerHeight){
     if(!dragging){
       if(!REDUCED && !hovering && inView() && !document.hidden && now-lastTouch>AUTO_MS){ cur++; lastTouch=now; }     // walk on by itself
-      p+=(cur-p)*0.09; if(Math.abs(cur-p)<0.0005) p=cur;
+      p+=(cur-p)*(gliding?0.06:0.09); if(Math.abs(cur-p)<0.0005) p=cur;
     }
     orbit(now); layout();
   }
   nav.classList.toggle('solid', scrollY>PTOP+peelsEl.offsetHeight-VH*0.5);
   requestAnimationFrame(frame);
 }
-const step=n=>{ cur=Math.round(p)+n; lastTouch=performance.now()+2400; };          // after a nudge, wait a little longer before moving on
+const step=n=>{ cur=Math.round(p)+n; lastTouch=performance.now()+2400; };
+// sideways scrolling (trackpad swipe or shift + wheel) glides the shelf along slowly, then it settles on the nearest bottle
+let wheelEnd=null, gliding=false;
+shelf.addEventListener('wheel',e=>{ const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0); if(!dx) return;
+  e.preventDefault(); gliding=true; cur+=dx/(spacing()*1.4); lastTouch=performance.now()+2600;
+  clearTimeout(wheelEnd); wheelEnd=setTimeout(()=>{ gliding=false; cur=Math.round(cur); },160); },{passive:false});          // after a nudge, wait a little longer before moving on
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 addEventListener('keydown',e=>{ if(opening||!inView()) return; if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1); });
 shelf.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hovering=true; }); shelf.addEventListener('pointerleave',()=>{ hovering=false; lastTouch=performance.now(); });

@@ -6,7 +6,7 @@
 <title>Boccini — Enquire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=49">
+<link rel="stylesheet" href="assets/site.css?v=79">
 
 </head>
 <body data-page="contact">
@@ -16,11 +16,14 @@
     <h1 class="rv">Enquire.</h1>
     <p class="intro rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
     <div class="facts rv d2">
-      <div><span>Email</span><a href="mailto:hello@boccini.example">hello@boccini.example</a></div>
+      <div><span>Email</span><a href="mailto:Asteraskinventures@gmail.com">Asteraskinventures@gmail.com</a></div>
+      <div><span>Phone</span><a href="tel:+6588778133">+65 8877 8133</a></div>
+      <div><span>WhatsApp</span><a id="waLink" href="https://wa.me/6588778133" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+      <div><span>Address</span><b style="font-weight:400">2 Jurong East Street 21, #04-13A,<br>IMM Building, Singapore 609601</b></div>
       <div><span>For</span><b style="font-weight:400">Clinics, studios and skin professionals</b></div>
       <div><span>We reply with</span><b style="font-weight:400">Protocols, pricing and samples</b></div>
     </div>
-    <figure class="enqpic rv d2"><img src="assets/campaign/el.jpg?v=3" alt="A woman holding Dewy Peel EL Pro in both hands" loading="lazy"><figcaption>Models are shown for illustration.</figcaption></figure>
+    <figure class="enqpic rv d2"><img src="assets/campaign/el.jpg?v=3" alt="A woman holding Dewy Peel EL Pro in both hands" loading="lazy"></figure>
   </div>
   <form id="enq" class="rv d1" novalidate>
     <label>Your name<input name="name" autocomplete="name" required></label>
@@ -35,8 +38,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=49"></script>
-<script src="assets/layout.js?v=49"></script>
+<script src="assets/products.js?v=79"></script>
+<script src="assets/layout.js?v=79"></script>
 <script>
 const sel=document.getElementById('interest'), want=new URLSearchParams(location.search).get('product');
 sel.innerHTML=['The full range','The Dewy Peel series'].concat(BOCCINI.products.map(p=>BOCCINI.fullName(p))).map(n=>`<option>${n}</option>`).join('');
@@ -45,8 +48,9 @@ document.getElementById('enq').addEventListener('submit',e=>{
   e.preventDefault(); const f=new FormData(e.target), note=document.getElementById('note');
   if(!f.get('name')||!f.get('email')){ note.textContent='Please add your name and email.'; return; }
   const body=`Name: ${f.get('name')}\nClinic: ${f.get('clinic')||'-'}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')||'-'}\nInterested in: ${f.get('product')}\n\n${f.get('message')||''}`;
-  location.href='mailto:hello@boccini.example?subject='+encodeURIComponent('Enquiry: '+f.get('product'))+'&body='+encodeURIComponent(body);
+  location.href='mailto:'+BOCCINI.CONTACT.email+'?subject='+encodeURIComponent('Enquiry: '+f.get('product'))+'&body='+encodeURIComponent(body);
 });
+document.getElementById('waLink').href=BOCCINI.CONTACT.waUrl;
 BOCCINI.reveal();
 </script>
 </body>

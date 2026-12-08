@@ -6,14 +6,14 @@
 <title>Boccini — About us</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=49">
+<link rel="stylesheet" href="assets/site.css?v=79">
 
 <style>
   .dna{position:relative;height:340vh;background:#eaf0f8}
   .dpin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
   .helix{position:relative;height:100vh;overflow:hidden;background:#eaf0f8;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
   /* the Higgsfield video: its flat pale background is lifted to white and multiplied away, so only the glass shows */
-  .helix video{position:absolute;left:50%;top:50%;height:150vh;width:auto;max-width:none;transform:translate(-50%,-50%) rotate(-11.5deg);mix-blend-mode:multiply;filter:brightness(1.105) contrast(1.06)}
+  .helix video{position:absolute;left:50%;top:50%;height:150vh;width:auto;max-width:none;transform:translate(-50%,calc(-50% + var(--rise,0px))) rotate(-11.5deg);mix-blend-mode:multiply}
   .dna .side{padding:0 var(--gutter) 0 1vw;max-width:680px}
   .dna h2{font-family:var(--serif);font-weight:320;font-size:clamp(36px,4.4vw,72px);line-height:1;letter-spacing:-.02em}
   .dlead{font-size:16.5px;line-height:1.65;color:var(--ink-2);max-width:520px;margin:22px 0 36px}
@@ -40,12 +40,19 @@
 </head>
 <body data-page="about">
 
-<section class="phead withpic">
-  <div>
-    <h1 class="rv">A bottle of choice.</h1>
-    <p class="rv d1">Boccini makes precision skincare for the treatment room. Every formula is built for a specific skin state and a specific moment in a protocol.</p>
+<!-- ============ HERO: two portraits beside the brand statement ============ -->
+<section class="faces fhero" id="top">
+  <div class="wrap fgrid">
+    <div class="ftext">
+      <h1 class="rv">Precision skincare for the treatment room.</h1>
+      <p class="lead rv d1">Boccini makes professional peels, boosters and masks for clinics and skin professionals. Every formula is built for a specific skin state and a specific moment in a treatment, so skin carries on as normal afterwards.</p>
+      <a class="btn solid rv d2" href="products.html">Explore the range <span>→</span></a>
+    </div>
+    <div class="fpics">
+      <figure class="fpic rv" data-par="-1"><div class="fimg"><img src="assets/people/glow-1.jpg?v=3" alt="Close-up of a woman with calm, dewy skin" loading="lazy"></div></figure>
+      <figure class="fpic low rv d1" data-par="1"><div class="fimg"><img src="assets/story/cells.jpg?v=1" alt="Smooth white skin cells with drops of moisture" loading="lazy"></div></figure>
+    </div>
   </div>
-  <figure class="phpic rv d1"><img src="assets/campaign/peels.jpg?v=3" alt="A woman with the four Dewy Peels standing on marble"></figure>
 </section>
 
 <!-- ============ WHY ============ -->
@@ -61,20 +68,52 @@
         <div class="pitem rv d3"><div><h4>Built for the sequence</h4><p>Each formula names the step before and after it, so booster and mask follow the peel without guesswork.</p></div></div>
       </div>
     </div>
-    <figure class="pphoto rv d2"><img src="assets/people/glow-1.jpg?v=3" alt="Close-up of a woman with luminous, dewy skin" loading="lazy"><figcaption>Models are shown for illustration.</figcaption></figure>
+    <figure class="pphoto rv d2"><img src="assets/campaign/peels.jpg?v=3" alt="A woman with the four Dewy Peels standing on marble" loading="lazy"></figure>
   </div>
 </section>
 
-<!-- ============ THE SEQUENCE: DNA helix turns with the scroll, steps light up in order ============ -->
+<!-- ============ RESULTS / IS IT RIGHT FOR ME: a portrait on the left, two tabs on the right ============ -->
+<section class="tabsec" id="results">
+  <figure class="tabpic rv"><img src="assets/people/about-tab.jpg?v=1" alt="A woman with calm, luminous skin, eyes closed, touching her cheek" loading="lazy"></figure>
+  <div class="tabside rv d1">
+    <div class="tabbar" role="tablist">
+      <button role="tab" id="tb1" aria-controls="tp1" aria-selected="true">Results and comfort</button>
+      <button role="tab" id="tb2" aria-controls="tp2" aria-selected="false" tabindex="-1">Is a Dewy Peel right for my skin?</button>
+      <i class="tabline" aria-hidden="true"></i>
+    </div>
+    <div class="tabpanel on" role="tabpanel" id="tp1" aria-labelledby="tb1">
+      <h2>Results and comfort</h2>
+      <ul class="ticks">
+        <li>Skin looks smoother and fresher after a session, with no downtime</li>
+        <li>Texture, tone and clarity improve gradually over repeated sessions</li>
+        <li>Results vary with skin condition and the formula chosen</li>
+      </ul>
+      <p>A Dewy Peel works best as a course. Your skin professional plans the sessions, and can follow with Lumina PDRN and a mask for recovery.</p>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden>
+      <h2>Is a Dewy Peel right for my skin?</h2>
+      <ul class="ticks">
+        <li>Sensitive or dry skin: AM Pro, a mild PHA peel</li>
+        <li>Oily, acne-prone or congested skin: SB Pro</li>
+        <li>Fine lines or dehydrated skin: EL Pro</li>
+        <li>Pigmentation or uneven tone: OR Pro</li>
+      </ul>
+      <p>Your skin professional chooses the formula and the sequence, so each treatment suits how your skin is today.</p>
+    </div>
+    <a class="btn solid tabwa" id="tabWa" href="contact.html" target="_blank" rel="noopener">WhatsApp us <span>→</span></a>
+  </div>
+</section>
+
+<!-- ============ WHO WE ARE: DNA helix turns with the scroll, the three points light up in order ============ -->
 <section class="dna" id="sequence">
   <div class="dpin">
-    <div class="helix" aria-hidden="true"><video id="helix" muted loop playsinline preload="auto" poster="assets/video/dna-poster.jpg"><source src="assets/video/dna.webm" type="video/webm"><source src="assets/video/dna.mp4" type="video/mp4"></video></div>
+    <div class="helix" aria-hidden="true"><video id="helix" muted playsinline preload="none" poster="assets/video/dna2-poster.jpg?v=2"></video></div>
     <div class="side">
-      <h2>Built in sequence.</h2>
-      <p class="dlead">Lumina PDRN takes its name from polydeoxyribonucleotide, a chain of DNA fragments. The range works the same way, one step building on the last.</p>
-      <div class="dstep on"><div class="n">1</div><div><h3>Prep</h3><div class="body"><p>Resurface with the Dewy Peel that matches the skin, with no downtime: PHA for sensitive, BHA for congested, lactic for aging, mandelic for pigmentation.</p><p class="with">With AM Pro, SB Pro, EL Pro or OR Pro</p></div></div></div>
-      <div class="dstep"><div class="n">2</div><div><h3>Boost</h3><div class="body"><p>Apply Lumina PDRN after toning, alone or alongside MTS, to stimulate collagen activity and support recovery.</p><p class="with">With Lumina PDRN</p></div></div></div>
-      <div class="dstep"><div class="n">3</div><div><h3>Restore</h3><div class="body"><p>Finish with a mask to cool, calm and rehydrate, supporting deeper restoration and absorption.</p><p class="with">With Spirulina Powder Mask or Hyocean Aquaring Mask</p></div></div></div>
+      <h2>Who we are.</h2>
+      <p class="dlead">Boccini is a professional skincare range made for the treatment room. Astera Skin Ventures brings it to clinics and skin professionals in Singapore.</p>
+      <div class="dstep on"><div class="n">1</div><div><h3>Made for professionals</h3><div class="body"><p>We work with clinics, studios and skin professionals. Every formula is designed to be used in a treatment room, by trained hands, as part of a planned treatment.</p></div></div></div>
+      <div class="dstep"><div class="n">2</div><div><h3>Science you can name</h3><div class="body"><p>PDRN at 10,000 ppm. PHA, BHA, lactic and mandelic acids. Every label says what is doing the work, so you always know what you are putting on your client's skin.</p></div></div></div>
+      <div class="dstep"><div class="n">3</div><div><h3>With you after the order</h3><div class="body"><p>We share protocols, pricing and samples, and help you choose the right formula and sequence for each skin: peel, then booster, then mask.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -82,19 +121,43 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=49"></script>
-<script src="assets/layout.js?v=49"></script>
+<script src="assets/products.js?v=79"></script>
+<script src="assets/layout.js?v=79"></script>
 <script>
 BOCCINI.reveal();
-/* The glass helix is a Higgsfield video of one full turn that loops; it plays while the section is on screen.
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the two portraits drift a little against each other as the section passes
+(function(){ const pics=[...document.querySelectorAll('.fpic')], sec=document.getElementById('top'); if(REDUCED||!sec) return;
+  addEventListener('scroll',()=>{ const r=sec.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    const k=(r.top+r.height/2-innerHeight/2)/innerHeight; pics.forEach(p=>{ p.querySelector('.fimg img').style.transform=`translateY(${k*28*(+p.dataset.par)}px) scale(1.08)`; }); },{passive:true}); })();
+/* Tabs: the underline slides to the chosen tab and its panel fades in; arrow keys move between tabs */
+(function(){ const tabs=[...document.querySelectorAll('.tabbar [role=tab]')], line=document.querySelector('.tabline');
+  document.getElementById('tabWa').href=BOCCINI.CONTACT.waUrl;
+  const place=t=>{ line.style.width=t.offsetWidth+'px'; line.style.transform=`translateX(${t.offsetLeft}px)`; };
+  const pick=t=>{ tabs.forEach(x=>{ const on=x===t, p=document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; p.hidden=!on; p.classList.toggle('on',on); }); place(t); };
+  tabs.forEach((t,i)=>{ t.onclick=()=>pick(t); t.onkeydown=e=>{ const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ const n=tabs[(i+d+tabs.length)%tabs.length]; pick(n); n.focus(); } }; });
+  addEventListener('resize',()=>place(tabs.find(t=>t.getAttribute('aria-selected')==='true'))); requestAnimationFrame(()=>place(tabs[0]));
+  document.fonts&&document.fonts.ready.then(()=>place(tabs.find(t=>t.getAttribute('aria-selected')==='true')));
+})();
+/* The beaded helix is a Higgsfield video of one full turn; the scroll drives it, so it turns (and rises) only as the page moves.
    The three steps light up in order as the section scrolls. */
 (function(){
   const sec=document.getElementById('sequence'), vid=document.getElementById('helix'), steps=[...sec.querySelectorAll('.dstep')];
   const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!REDUCED) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) vid.play().catch(()=>{}); else vid.pause(); })).observe(sec);
+  const TURNS=2; let goal=0, turn=0;
+  // the whole clip is fetched into memory before it is used, so it can be scrubbed to any frame on any host
+  const SRC=document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')?'assets/video/dna2.mp4?v=2':'assets/video/dna2.webm?v=2';
+  new IntersectionObserver((es,io)=>{ if(!es[0].isIntersecting) return; io.disconnect();
+    fetch(SRC).then(r=>r.blob()).then(b=>{ vid.src=URL.createObjectURL(b); vid.load(); }).catch(()=>{ vid.src=SRC; }); },{rootMargin:'100% 0px'}).observe(sec);
   function tick(){
     const r=sec.getBoundingClientRect(), vh=innerHeight;
-    if(r.bottom>0 && r.top<vh){ const t=Math.max(0,Math.min(1,-r.top/(r.height-vh))), on=Math.min(2,Math.floor(t*3.0001)); steps.forEach((s,i)=>s.classList.toggle('on',i===on)); }
+    if(r.bottom>0 && r.top<vh){ const t=Math.max(0,Math.min(1,-r.top/(r.height-vh))), on=Math.min(2,Math.floor(t*3.0001)); steps.forEach((s,i)=>s.classList.toggle('on',i===on));
+      // the helix turns with the scroll (two full turns over the section), which reads as the strand travelling upward, and it rises a little too
+      const k=Math.max(0,Math.min(1,(vh-r.top)/(r.height+vh)));
+      if(!REDUCED){ goal=k*TURNS; turn+=(goal-turn)*0.12; const d=vid.duration;
+        if(d&&isFinite(d)&&vid.readyState>=2){ const tt=((turn%1)+1)%1*d; if(Math.abs(tt-vid.currentTime)>0.02) vid.currentTime=tt; }
+        vid.style.setProperty('--rise',(8-16*k).toFixed(2)+'vh'); } }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
