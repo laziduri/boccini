@@ -574,3 +574,11 @@ html.flying .wa,html:not(.loaded) body[data-page="home"] .wa{opacity:0;pointer-e
 .fhero .fpic:first-child{margin-top:0}
 .fhero .fpic.low{margin-top:150px}
 .fhero .fgrid{align-items:center}
+/* WhatsApp back to its own green */
+.wa{background:#25d366;box-shadow:0 10px 28px -8px rgba(18,90,50,.55),0 2px 6px rgba(0,0,0,.12)}
+.wa:hover{background:#1fbe5a}
+/* about hero: the white skin-cell picture fills the whole section behind the words and photos */
+.fhero{position:relative;background:#fff url(story/cells-wide.jpg?v=1) center bottom/cover no-repeat}
+.fhero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.7) 34%,rgba(255,255,255,0) 60%)}
+.fhero>.wrap{position:relative}
+@media (max-width:900px){ .fhero{background-position:70% bottom} .fhero::before{background:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.75) 55%,rgba(255,255,255,.2) 100%)} }
