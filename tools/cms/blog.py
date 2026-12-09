@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Build the blog from data/posts.json: blog.html (the list) and blog/<slug>.html (one page per post).
+
+    python3 tools/cms/blog.py
+
+Posts are written in the website editor (/admin, Blog) and saved in Supabase (cms_posts); tools/cms/pull.py copies them
+into data/posts.json at publish. A post's body is plain text:
+    a blank line starts a new paragraph
+    "## " at the start of a line makes a heading
+    "- " at the start of a line makes a list item
+    **words** are bold, [words](https://link) is a link
+The pages use the site's own menu, footer, fonts and styles, so they look like the rest of the website.
+"""
+import datetime, html, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+POSTS = os.path.join(ROOT, "data", "posts.json")
+SITE = "https://www.astera.com.sg"
+
+
+def load():
+    try:
+        with open(POSTS, encoding="utf-8") as f:
+            posts = json.load(f)
+    except Exception:
+        posts = []
+    out = []
+    for p in posts if isinstance(posts, list) else []:
+        if not p.get("slug") or not p.get("title") or p.get("published") is False:
+            continue
+        p["slug"] = re.sub(r"[^a-z0-9-]+", "-", str(p["slug"]).lower()).strip("-")
+        out.append(p)
+    return sorted(out, key=lambda p: str(p.get("date") or ""), reverse=True)
+
+
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|[\w./#?=&-]+)\)",
+               lambda m: f'<a href="{html.escape(m.group(2), quote=True)}"{" target=\"_blank\" rel=\"noopener\"" if m.group(2).startswith("http") else ""}>{m.group(1)}</a>', s)
+    return s
+
+
+def body_html(text):
+    out, para, items = [], [], []
+    def flush():
+        nonlocal para, items
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            para = []
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            items = []
+    for raw in str(text or "").replace("\r\n", "\n").split("\n"):
+        line = raw.strip()
+        if not line:
+            flush(); continue
+        if line.startswith("## "):
+            flush(); out.append("<h2>" + inline(line[3:].strip()) + "</h2>"); continue
+        if line.startswith(("- ", "• ")):
+            if para:
+                out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
+            items.append(line[2:].strip()); continue
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items = []
+        para.append(line)
+    flush()
+    return "\n      ".join(out)
+
+
+def nice_date(d):
+    try:
+        return datetime.date.fromisoformat(str(d)[:10]).strftime("%-d %B %Y")
+    except Exception:
+        return str(d or "")
+
+
+def stamp():
+    """the cache stamp the other pages use for the shared files, so the blog loads the same versions"""
+    try:
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+            m = re.search(r"site\.css\?v=(\d+)", f.read())
+            return m.group(1) if m else "1"
+    except Exception:
+        return "1"
+
+
+def head(title, desc, base="", canonical="", image=""):
+    v = stamp()
+    og = (f'<meta property="og:title" content="{html.escape(title, quote=True)}">\n'
+          f'<meta property="og:description" content="{html.escape(desc, quote=True)}">\n'
+          + (f'<meta property="og:image" content="{html.escape(image, quote=True)}">\n' if image else "")
+          + (f'<link rel="canonical" href="{canonical}">\n' if canonical else ""))
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{{if(sessionStorage.getItem("bpt")){{sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}}}catch(e){{}}</script>
+{base}<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc, quote=True)}">
+{og}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v={v}">
+<link rel="stylesheet" href="assets/cms-fonts.css?v={v}">
+<script src="assets/cms-media.js?v={v}"></script>
+</head>"""
+
+
+def foot():
+    v = stamp()
+    return f"""<div id="footer"></div>
+
+<script src="assets/products.js?v={v}"></script>
+<script src="assets/layout.js?v={v}"></script>
+<script>BOCCINI.reveal();</script>
+</body>
+</html>
+"""
+
+
+def cover_src(p):
+    c = str(p.get("cover") or "").strip()
+    return c.lstrip("/") if c.startswith("/assets/") else c
+
+
+def build():
+    posts = load()
+    # the list
+    cards = "\n".join(f"""    <a class="bcard rv" href="blog/{p['slug']}.html">
+      <span class="bcard__img">{f'<img src="{html.escape(cover_src(p), quote=True)}" alt="" loading="lazy">' if cover_src(p) else ''}</span>
+      <span class="bcard__date">{html.escape(nice_date(p.get('date')))}</span>
+      <span class="bcard__title">{html.escape(p['title'])}</span>
+      <span class="bcard__ex">{html.escape(p.get('excerpt') or '')}</span>
+      <span class="bcard__more">Read the post <span>→</span></span>
+    </a>""" for p in posts)
+    page = head("Boccini — Blog", "Notes on peels, boosters and masks for clinics and skin professionals, from Boccini.",
+                canonical=SITE + "/blog.html") + f"""
+<body data-page="blog">
+
+<section class="bhead">
+  <h1 class="rv">Blog.</h1>
+  <p class="rv d1">Notes on peels, boosters and masks for clinics and skin professionals.</p>
+</section>
+
+<section class="blist">
+{cards if cards else '  <p class="bempty">New posts are on their way.</p>'}
+</section>
+
+""" + foot()
+    with open(os.path.join(ROOT, "blog.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    # one page per post (in blog/, with <base> pointing at the site root so the menu, styles and photos all resolve)
+    os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
+    keep = set()
+    for i, p in enumerate(posts):
+        slug = p["slug"]; keep.add(slug + ".html")
+        nxt = posts[(i + 1) % len(posts)] if len(posts) > 1 else None
+        img = cover_src(p)
+        full_img = img if img.startswith("http") else (SITE + "/" + img if img else "")
+        desc = p.get("excerpt") or p["title"]
+        ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": str(p.get("date") or "")[:10],
+                         "description": desc, "image": full_img or None, "publisher": {"@type": "Organization", "name": "Boccini"},
+                         "mainEntityOfPage": f"{SITE}/blog/{slug}.html"}, ensure_ascii=False)
+        page = head(f"Boccini — {p['title']}", desc, base='<base href="../">\n', canonical=f"{SITE}/blog/{slug}.html", image=full_img) + f"""
+<body data-page="blog">
+
+<article class="post">
+  <header class="post__head">
+    <a class="post__back" href="blog.html">← All posts</a>
+    <span class="post__date">{html.escape(nice_date(p.get('date')))}</span>
+    <h1 class="rv">{html.escape(p['title'])}</h1>
+    {f'<p class="post__dek rv d1">{html.escape(p["excerpt"])}</p>' if p.get('excerpt') else ''}
+  </header>
+  {f'<figure class="post__cover rv d1"><img src="{html.escape(img, quote=True)}" alt=""></figure>' if img else ''}
+  <div class="post__body">
+      {body_html(p.get('body'))}
+  </div>
+  <aside class="post__cta">
+    <h2>Bring Boccini into your treatment room.</h2>
+    <p>Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
+    <a class="btn solid" href="contact.html">Enquire <span>→</span></a>
+  </aside>
+  {f'<a class="post__next" href="blog/{nxt["slug"]}.html"><span>Next post</span><b>{html.escape(nxt["title"])}</b></a>' if nxt else ''}
+</article>
+<script type="application/ld+json">{ld}</script>
+
+""" + foot()
+        with open(os.path.join(ROOT, "blog", slug + ".html"), "w", encoding="utf-8") as f:
+            f.write(page)
+    # posts taken down in the editor: their pages go too
+    for fn in os.listdir(os.path.join(ROOT, "blog")):
+        if fn.endswith(".html") and fn not in keep:
+            os.remove(os.path.join(ROOT, "blog", fn))
+    print(f"blog: {len(posts)} posts")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,6 @@
+# Only the website is published. Working files stay on this Mac and in GitHub.
+tools
+supabase
+*.pdf
+hero-options-*.mp4
+.claude

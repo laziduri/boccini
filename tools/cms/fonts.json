@@ -1,0 +1,177 @@
+{
+ "_about": "The website editor's Fonts page (/admin/#/fonts). Each group sets one CSS variable used across the site (assets/site.css :root). A choice is saved as a change with scope '@fonts' and o 'font:<group id>'; tools/cms/cms.py writes assets/cms-fonts.css from it. The BOCCINI logo keeps its own serif (--logo).",
+ "groups": [
+  {
+   "id": "headings",
+   "name": "Headings",
+   "hint": "Page titles, section headings, product names and the large statements.",
+   "default": "Fraunces",
+   "sample": "The peel without the downtime.",
+   "vars": [
+    "--serif"
+   ]
+  },
+  {
+   "id": "text",
+   "name": "Text, menu and buttons",
+   "hint": "Paragraphs, the menu, buttons, forms and the footer.",
+   "default": "DM Sans",
+   "sample": "Professional resurfacing, engineered so skin carries on as normal.",
+   "vars": [
+    "--sans"
+   ]
+  }
+ ],
+ "fonts": [
+  {
+   "name": "Fraunces",
+   "kind": "serif",
+   "spec": "opsz,wght@9..144,300..600"
+  },
+  {
+   "name": "League Spartan",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700;800"
+  },
+  {
+   "name": "Montserrat",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400"
+  },
+  {
+   "name": "Barlow",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500"
+  },
+  {
+   "name": "Inter",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700;800"
+  },
+  {
+   "name": "Poppins",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400"
+  },
+  {
+   "name": "DM Sans",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700;800"
+  },
+  {
+   "name": "Manrope",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700;800"
+  },
+  {
+   "name": "Work Sans",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400"
+  },
+  {
+   "name": "Raleway",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400"
+  },
+  {
+   "name": "Open Sans",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400"
+  },
+  {
+   "name": "Roboto",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,700;1,400"
+  },
+  {
+   "name": "Lato",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,700;1,400"
+  },
+  {
+   "name": "Nunito Sans",
+   "kind": "sans",
+   "spec": "wght@400;600;700;800"
+  },
+  {
+   "name": "IBM Plex Sans",
+   "kind": "sans",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;1,400"
+  },
+  {
+   "name": "Archivo",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700;800"
+  },
+  {
+   "name": "Space Grotesk",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700"
+  },
+  {
+   "name": "Oswald",
+   "kind": "sans",
+   "spec": "wght@400;500;600;700"
+  },
+  {
+   "name": "Bebas Neue",
+   "kind": "sans",
+   "spec": ""
+  },
+  {
+   "name": "Playfair Display",
+   "kind": "serif",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;0,800;1,400"
+  },
+  {
+   "name": "Lora",
+   "kind": "serif",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;1,400"
+  },
+  {
+   "name": "Merriweather",
+   "kind": "serif",
+   "spec": "wght@400;700"
+  },
+  {
+   "name": "Libre Baskerville",
+   "kind": "serif",
+   "spec": "wght@400;700"
+  },
+  {
+   "name": "Cormorant Garamond",
+   "kind": "serif",
+   "spec": "ital,wght@0,400;0,500;0,600;0,700;1,400"
+  },
+  {
+   "name": "Courier Prime",
+   "kind": "mono",
+   "spec": "wght@400;700"
+  },
+  {
+   "name": "IBM Plex Mono",
+   "kind": "mono",
+   "spec": "wght@400;500;600"
+  },
+  {
+   "name": "Space Mono",
+   "kind": "mono",
+   "spec": "wght@400;700"
+  },
+  {
+   "name": "JetBrains Mono",
+   "kind": "mono",
+   "spec": "wght@400;500;600;700"
+  },
+  {
+   "name": "Roboto Mono",
+   "kind": "mono",
+   "spec": "wght@400;500;600;700"
+  },
+  {
+   "name": "DM Mono",
+   "kind": "mono",
+   "spec": "wght@400;500"
+  }
+ ]
+}

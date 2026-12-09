@@ -10,7 +10,7 @@
   document.body.insertAdjacentHTML('afterbegin',`
 <header class="topnav${page==='home'?' dark':''}" id="topnav">
   <a class="brand" href="index.html">BOCCIN<i>I</i></a>
-  <nav class="pills"><a class="${on('products').trim()}" href="products.html">Products</a><a class="${on('about').trim()}" href="about.html">About us</a><a class="hot" href="contact.html">Enquire</a></nav>
+  <nav class="pills"><a class="${on('products').trim()}" href="products.html">Products</a><a class="${on('about').trim()}" href="about.html">About us</a><a class="${on('blog').trim()}" href="blog.html">Blog</a><a class="hot" href="contact.html">Enquire</a></nav>
 </header>`);
   const link=p=>`<li><a href="product.html?id=${p.id}">${BOCCINI.fullName(p)}</a></li>`;
   const slot=document.getElementById('footer');
@@ -22,7 +22,7 @@
       <a class="btn" href="contact.html">Enquire <span>→</span></a></div>
     <div><h4>Dewy Peel</h4><ul>${P.filter(p=>p.shelf).map(link).join('')}</ul></div>
     <div><h4>More products</h4><ul>${P.filter(p=>!p.shelf).map(link).join('')}<li><a href="products.html#range">All products</a></li></ul></div>
-    <div><h4>Boccini</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Enquire</a></li></ul></div>
+    <div><h4>Boccini</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About us</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Enquire</a></li></ul></div>
   </div>
   <div class="foot-base"><span>© 2026 Boccini. All rights reserved.</span><span>A bottle of choice</span></div>
 </footer>`;
