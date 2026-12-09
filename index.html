@@ -7,22 +7,22 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=98">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=98">
-<script src="assets/cms-media.js?v=98"></script>
-<link rel="stylesheet" href="assets/motion.css?v=98">
+<link rel="stylesheet" href="assets/site.css?v=101">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=101">
+<script src="assets/cms-media.js?v=101"></script>
+<link rel="stylesheet" href="assets/motion.css?v=101">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
-<script>/* preloader: a faded logo that fills in from left to right while the page loads, then clears */
+<script>/* preloader: a faded logo that fills in from left to right while the page loads, then the white screen lifts away */
 (function(){ const root=document.documentElement, el=document.getElementById('preload'), t0=Date.now(); let p=0, ready=false, t1=0, p1=0, over=false;
   const finish=()=>{ if(over) return; over=true; el.style.setProperty('--p',1); root.classList.add('loaded'); };
   (function run(){ if(over) return;
     if(!ready) p+=(0.82-p)*0.035;                                    // creeps along while things are still loading
-    else { const k=Math.min(1,(Date.now()-t1)/420); p=p1+(1-p1)*(1-Math.pow(1-k,3)); if(k>=1){ el.style.setProperty('--p',1); setTimeout(finish,220); return; } }
+    else { const k=Math.min(1,(Date.now()-t1)/250); p=p1+(1-p1)*(1-Math.pow(1-k,3)); if(k>=1){ el.style.setProperty('--p',1); setTimeout(finish,60); return; } }
     el.style.setProperty('--p',p.toFixed(4)); requestAnimationFrame(run); })();
-  const done=()=>setTimeout(()=>{ ready=true; t1=Date.now(); p1=p; },Math.max(0,1000-(Date.now()-t0)));
-  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(finish,5000);
+  const done=()=>setTimeout(()=>{ ready=true; t1=Date.now(); p1=p; },Math.max(0,300-(Date.now()-t0)));
+  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(finish,3000);
   addEventListener('pageshow',e=>{ if(e.persisted) finish(); }); })();</script>
 
 <!-- ============ TOP: lens intro, opening onto the peel shelf ============ -->
@@ -38,7 +38,7 @@
       <div id="mols"></div>
 
       <div class="it t0" id="t0">
-        <div class="trust"><span class="faces3" aria-hidden="true"><img src="assets/people/glow-1.jpg?v=3" alt="" style="object-position:50% 30%"><img src="assets/people/about-tab.jpg?v=2" alt="" style="object-position:45% 27%"><img src="assets/people/glow-2.jpg?v=3" alt="" style="object-position:50% 30%"></span><span>Trusted by clinics and skin professionals</span></div>
+        <div class="trust"><span class="faces3" aria-hidden="true"><img src="assets/people/face-1.jpg?v=1" alt=""><img src="assets/people/face-2.jpg?v=1" alt=""><img src="assets/people/face-3.jpg?v=1" alt=""></span><span>Trusted by clinics and skin professionals</span></div>
         <h1>The peel without<br>the downtime.</h1>
         <p class="tsub">Professional resurfacing, engineered so skin carries on as normal. No recovery days to plan around.</p>
         <div class="tcta"><a class="btn tc-main" href="products.html">Find your peel <span>→</span></a><button class="btn tc-alt" id="explore" type="button">How it works</button></div>
@@ -73,7 +73,7 @@
     <i class="pdframe" id="pdframe"></i>
     <div class="pdpanel" id="pdpanel">
       <div class="pdbg" id="pdbg" aria-hidden="true"></div>
-      <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn.png" alt="Lumina Skin Booster PDRN">
+      <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn.webp" alt="Lumina Skin Booster PDRN">
       <div class="pdname" id="pdname">Lumina PDRN</div>
       <div class="pfs">
         <div class="pf l" style="--y:.34"><b>PDRN 10,000 ppm</b><span>Supports cellular renewal</span></div>
@@ -92,7 +92,7 @@
 
     <!-- the Dewy Peel against a typical chemical peel -->
     <div class="vs" id="compare">
-      <div class="vs-row vs-headrow rv"><div class="vs-k"></div><div class="vs-us"><span class="vs-peels" aria-hidden="true"><img src="assets/bottles/am.png" alt="" loading="lazy"><img src="assets/bottles/sb.png" alt="" loading="lazy"><img src="assets/bottles/el.png" alt="" loading="lazy"><img src="assets/bottles/or.png" alt="" loading="lazy"></span><b>Dewy Peel</b><small>Boccini</small></div><div class="vs-them"><b>A typical chemical peel</b><small>Medium-depth peels</small></div></div>
+      <div class="vs-row vs-headrow rv"><div class="vs-k"></div><div class="vs-us"><span class="vs-peels" aria-hidden="true"><img src="assets/bottles/am.webp" alt="" loading="lazy"><img src="assets/bottles/sb.webp" alt="" loading="lazy"><img src="assets/bottles/el.webp" alt="" loading="lazy"><img src="assets/bottles/or.webp" alt="" loading="lazy"></span><b>Dewy Peel</b><small>Boccini</small></div><div class="vs-them"><b>A typical chemical peel</b><small>Medium-depth peels</small></div></div>
         <div class="vs-row rv"><div class="vs-k">Downtime</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>None. Clients go straight back to their day.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Often several days of redness and visible peeling.</span></div></div>
         <div class="vs-row rv"><div class="vs-k">How it exfoliates</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>Gradually, so skin does not sheet or flake.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>In one strong step, so skin sheds afterwards.</span></div></div>
         <div class="vs-row rv"><div class="vs-k">Sensitive skin</div><div class="vs-us"><i class="vs-yes" aria-hidden="true"></i><span>AM Pro uses PHA, made for sensitive and barrier-impaired skin.</span></div><div class="vs-them"><i class="vs-no" aria-hidden="true"></i><span>Often too strong to treat comfortably.</span></div></div>
@@ -116,8 +116,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=98"></script>
-<script src="assets/layout.js?v=98"></script>
+<script src="assets/products.js?v=101"></script>
+<script src="assets/layout.js?v=101"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,8 +133,11 @@ const ease=x=>x*x*(3-2*x), easeIn=x=>x*x*x, lerp=(a,b,x)=>a+(b-a)*x;
   if(document.readyState==='complete') go(); else addEventListener('load',go); })();
 const pin=$('pin'), sky=$('sky'), why=$('why'), wall=$('wall'), nav=$('topnav');
 let VH=innerHeight, INTRO=0;
-function measure(){ VH=pin.offsetHeight; INTRO=5.2*VH; }
-measure(); addEventListener('resize',measure); addEventListener('load',measure);
+let TXR=0;                                                   // right edge of the hero words, so the centred bottle never sits on them
+function measure(){ VH=pin.offsetHeight; INTRO=5.2*VH;
+  const tw=document.createTreeWalker($('t0'),NodeFilter.SHOW_TEXT), rg=document.createRange(); let n; TXR=0;
+  while((n=tw.nextNode())) if(n.textContent.trim()){ rg.selectNodeContents(n); TXR=Math.max(TXR,rg.getBoundingClientRect().right); } }
+measure(); addEventListener('resize',measure); addEventListener('load',measure); document.fonts&&document.fonts.ready.then(measure);
 
 /* ---------- bottles: drawn on canvas so the label can turn round the glass ---------- */
 // label band metrics measured on the 1400x2200 source PNGs
@@ -216,7 +219,7 @@ const setB=(it,x,y,h,blur,o,sh)=>{ const s=h/1000, st=it.cv.style;
 function intro(t,now){
   const Wd=innerWidth, H=VH, mob=Wd<=760, T=now/1000;
   // poses: floating in the hero (smaller), then on the disc of the Why page
-  const P0=mob?{x:.5*Wd,y:.73*H,h:.36*H}:{x:.60*Wd,y:.53*H,h:.47*H};
+  const P0=mob?{x:.5*Wd,y:.73*H,h:.36*H}:{x:Math.max(.5*Wd,TXR+.2*.47*H+56),y:.53*H,h:.47*H};
   const P2=mob?{x:.5*Wd,y:.26*H,h:.33*H}:{x:.185*Wd,y:.52*H,h:.5*H};
   const a=ease(seg(t,.08,.28)), f=ease(seg(t,.62,.74)), hero=1-seg(t,0,.10);
   // backdrop: two big glass hexagons and a few small molecules, drifting up as the next page arrives

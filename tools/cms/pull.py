@@ -20,7 +20,7 @@ if not URL or not KEY:
     print("SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY missing; leaving data/cms.json as it is.")
     sys.exit(0)
 
-H = {"apikey": KEY, "Authorization": f"Bearer {KEY}"}
+H = {"apikey": KEY, "Authorization": f"Bearer {KEY}"} if KEY.startswith("eyJ") else {"apikey": KEY}   # new sb_secret_ keys go in apikey only
 
 
 def get(table, query=""):

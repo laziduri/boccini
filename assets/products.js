@@ -129,5 +129,5 @@ window.BOCCINI = {
     <div class="sub">${p.suited.slice(0,2).join(', ')}</div>
   </a>`; },
   byId(id){ return this.products.find(p=>p.id===id); },
-  image(p){ return `assets/bottles/${p.id}.png`; }
+  image(p){ return `assets/bottles/${p.id}.webp`; }
 };

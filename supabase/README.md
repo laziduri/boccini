@@ -14,8 +14,9 @@ GitHub repository: `laziduri/boccini`. Vercel project: `boccini-2cog` (www.aster
 3. **Authentication > Users > Add user**: the same email and a password (tick *Auto confirm user*).
 4. **Authentication > URL Configuration**: Site URL `https://www.astera.com.sg`, and add the redirect URL
    `https://www.astera.com.sg/admin/`.
-5. **Project Settings > API**: copy the **Project URL** and the **anon public** key into `admin/config.js`
-   (both are safe to be public). Keep the **service_role** key secret: it only goes in steps 2 and 3 below.
+5. **Project Settings > API Keys**: copy the **Project URL** and the **publishable** key (`sb_publishable_…`, called
+   *anon public* on older projects) into `admin/config.js` (both are safe to be public). Keep the **secret** key
+   (`sb_secret_…`, or the legacy *service_role* key) private: it only goes in steps 2 and 3 below.
 
 ## 2. GitHub (rebuilds the site when someone presses Publish)
 
@@ -27,7 +28,7 @@ GitHub repository: `laziduri/boccini`. Vercel project: `boccini-2cog` (www.aster
 | Name | Value |
 | --- | --- |
 | `SUPABASE_URL` | the Project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | the service_role key |
+| `SUPABASE_SERVICE_ROLE_KEY` | the secret key (`sb_secret_…` or legacy service_role) |
 
 ## 3. Vercel (the Publish button and the Editors screen)
 
@@ -36,8 +37,8 @@ Project `boccini-2cog` > **Settings > Environment Variables**, for Production:
 | Name | Value |
 | --- | --- |
 | `SUPABASE_URL` | the Project URL |
-| `SUPABASE_ANON_KEY` | the anon public key |
-| `SUPABASE_SERVICE_ROLE_KEY` | the service_role key |
+| `SUPABASE_ANON_KEY` | the publishable key (`sb_publishable_…`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | the secret key (`sb_secret_…` or legacy service_role) |
 | `GITHUB_TOKEN` | the token from step 2 |
 | `GITHUB_REPO` | `laziduri/boccini` |
 

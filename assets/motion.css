@@ -240,8 +240,8 @@
 }
 
 /* ---------- preloader (home): a small faded logo that fills in from left to right as the page loads ---------- */
-.preload{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease .1s,visibility 0s linear .8s}
-html.loaded .preload{opacity:0;visibility:hidden;pointer-events:none}
+.preload{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.7,0,.2,1),visibility 0s linear .4s}
+html.loaded .preload{transform:translateY(-100%);visibility:hidden;pointer-events:none}
 .preload .plogo{position:relative;animation:plogoIn .5s ease both;font-family:var(--logo);font-weight:420;font-size:clamp(17px,1.55vw,23px);letter-spacing:.3em;color:var(--ink);--ls:.3em;white-space:nowrap}
 .preload .plogo span{display:block;padding-left:.3em}
 .preload .pl-dim{opacity:.16}

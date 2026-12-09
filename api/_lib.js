@@ -21,11 +21,13 @@ const readRaw = req => new Promise(resolve => {
   req.on("end", () => resolve(Buffer.concat(chunks)));
 });
 
-// Supabase REST with the service key (server side only)
+// Supabase REST with the service key (server side only). Works with the old service_role key (a JWT, also sent as Bearer)
+// and the new sb_secret_ keys (apikey header only; Supabase turns it into a service-role token itself).
+const keyHeaders = key => (/^eyJ/.test(key || "") ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key });
 const supa = async (path, opts = {}) => {
   const r = await fetch(`${env.SUPABASE_URL}${path}`, {
     ...opts,
-    headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, "Content-Type": "application/json", ...(opts.headers || {}) },
+    headers: { ...keyHeaders(env.SUPABASE_SERVICE_ROLE_KEY), "Content-Type": "application/json", ...(opts.headers || {}) },
   });
   const text = await r.text();
   let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
