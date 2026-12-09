@@ -7,10 +7,10 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=97">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=97">
-<script src="assets/cms-media.js?v=97"></script>
-<link rel="stylesheet" href="assets/motion.css?v=97">
+<link rel="stylesheet" href="assets/site.css?v=98">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=98">
+<script src="assets/cms-media.js?v=98"></script>
+<link rel="stylesheet" href="assets/motion.css?v=98">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
@@ -48,7 +48,7 @@
 
     <div class="why" id="why">
       <div class="col"></div><div class="rise" id="rise"></div>
-      <div class="wbgs" aria-hidden="true"><video id="wvid" muted playsinline preload="none" poster="assets/hero/drop.jpg?v=1"></video></div><div class="disc"></div>
+      <div class="disc"></div>
       <div class="wset" id="w1"><p class="ws"><span>It is a peel</span> without the recovery that usually comes with one.</p><div class="wn">No downtime.<br>Peel today, carry on today.</div></div>
       <div class="wset" id="w2"><p class="ws"><span>Our formulas</span> exfoliate gradually and keep skin comfortable.</p><div class="wn">PHA, BHA, lactic and mandelic acids.<br>Graded from gentle upward.</div></div>
       <div class="wset" id="w3"><p class="ws"><span>Four peels</span> each matched to the skin in front of you.</p><div class="wn">AM Pro · SB Pro · EL Pro · OR Pro</div></div>
@@ -116,8 +116,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=97"></script>
-<script src="assets/layout.js?v=97"></script>
+<script src="assets/products.js?v=98"></script>
+<script src="assets/layout.js?v=98"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -179,7 +179,7 @@ const WCOL=[...document.querySelectorAll('.wcol')];
 WCOL.forEach((c,i)=>{ c._fly=HB[i].cv; });                    // a click sends this column's bottle flying into its product page
 
 /* ---------- hero story ---------- */
-const WVID=$('wvid'), t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
+const t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
 // backdrop: glass hexagons drawn like skeletal formulas. One unit = a ring of radius 100.
 function molecule(kind){
   const R=100, S3=Math.sqrt(3), f=n=>n.toFixed(1);
@@ -255,11 +255,6 @@ function intro(t,now){
   fade(W[0],seg(t,.27,.32)*(1-seg(t,.41,.45)));
   fade(W[1],seg(t,.49,.54)*(1-seg(t,.59,.62)));
   fade(W[2],seg(t,.69,.74)*(1-seg(t,.79,.83)));
-  // a light glass-molecule picture behind the words, a different one for each statement, cross-fading as the page scrolls
-  // the blue glass-lens picture behind the words: it fades in with the first statement and, as the page scrolls,
-  // the glass droplet rises (the clip is scrubbed by the scroll, so scrolling back brings it down again)
-  WVID.style.opacity=seg(t,.2,.28)*(1-seg(t,.86,.92));
-  const wp=seg(t,.24,.86), wd=WVID.duration; if(wd&&isFinite(wd)&&WVID.readyState>=2){ const wt=wp*(wd-0.05); if(Math.abs(wt-WVID.currentTime)>0.03) WVID.currentTime=wt; }
 }
 
 let PD_DARK=false;                                            // true while the opened PDRN page sits under the nav
@@ -273,8 +268,6 @@ function frame(now){
 $('explore').onclick=()=>scrollTo({top:INTRO*0.62,behavior:'smooth'});            // play the story through to the first Why statement
 requestAnimationFrame(frame);
 
-addEventListener('load',()=>{ const src=document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')?'assets/hero/drop.mp4?v=1':'assets/hero/drop.webm?v=1';
-  fetch(src).then(r=>r.blob()).then(b=>{ WVID.src=URL.createObjectURL(b); WVID.load(); }).catch(()=>{ WVID.src=src; }); });
 BOCCINI.reveal();
 /* ---------- Lumina PDRN: centred bottle, features float out around it ---------- */
 (function(){
