@@ -358,19 +358,9 @@ html.loaded .t0 .tcta{transition-delay:.95s}
 .pi video,.pi .coin{filter:brightness(1.035) contrast(1.04);-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
 /* statements: a light picture behind the words that changes with each statement */
 .wbgs{position:absolute;inset:0}
-.wbgs i{position:absolute;inset:0;background:#fff center/cover no-repeat;opacity:0}
+.wbgs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;background:#7f8fc8}
 .wbgs::after{content:"";position:absolute;inset:0;background:radial-gradient(60vw 50vh at 68% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 75%)}
 
-/* PDRN: the chosen shot (white set, peony, leaf shadows) is the whole background; the icons spin out around its bottle */
-.pdphoto{position:absolute;inset:0;overflow:hidden;background:#fff}
-.pdphoto img,.pdphoto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pd .pdimg.cut{opacity:0;filter:none}
-.pd .pdname,.pd .pf b,.pd .pf span{text-shadow:0 0 18px #fff,0 0 6px rgba(255,255,255,.9)}
-@media (max-width:760px){
-  .pdphoto{bottom:auto;height:64vh;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
-}
-/* desktop: the photo fits the width and stands on the bottom, so the bottle stays a modest size and the button sits below the stand */
-@media (min-width:761px){
-  .pdphoto{top:auto;height:min(100%,55.95vw);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
-  .pd .pdgo{bottom:3.5vh}
-}
+/* statements over the blue glass-lens video: a soft white glow behind the words keeps them readable */
+.wbgs::after{background:radial-gradient(44vw 34vh at 70% 47%,rgba(255,255,255,.8),rgba(255,255,255,.45) 55%,rgba(255,255,255,0) 100%)}
+@media (max-width:760px){ .wbgs::after{background:radial-gradient(70vw 22vh at 45% 63%,rgba(255,255,255,.82),rgba(255,255,255,.4) 60%,rgba(255,255,255,0) 100%)} }

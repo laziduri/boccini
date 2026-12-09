@@ -648,3 +648,17 @@ html.pt-out body{transition-duration:.36s}
 @media (max-width:760px){ .pills a{white-space:nowrap;padding:7px 9px;font-size:12px} .pills{gap:3px} .topnav .brand{font-size:15px;--ls:.16em} }
 @media (max-width:360px){ .pills a{padding:6px 7px;font-size:11.5px} .topnav .brand{font-size:14px;--ls:.12em} }
 .bhead,.blist{max-width:none}
+/* about tabs: the portrait now has room above her head; keep the top of the frame so the head is never cut */
+.tabpic img{object-position:50% 0%}
+@media (max-width:900px){ .tabpic img{object-position:50% 0%} }
+.tabpic img{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+@media (max-width:900px){ .tabpic img{-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)} }
+/* the home CTA photo runs straight into the footer, no white strip between */
+body:has(.shoot) .foot{margin-top:0}
+/* about: the campaign shot (woman with the four peels) in the hero, the two staggered portraits beside About Boccini */
+.fhero .hpic{justify-self:center;max-width:420px}
+.fhero .hpic img{aspect-ratio:4/5}
+.apics{justify-content:end;grid-template-columns:repeat(2,minmax(0,230px));gap:28px}
+.apics .fimg{aspect-ratio:3/5}
+.apics .fpic.low{margin-top:120px}
+@media (max-width:900px){ .fhero .hpic{max-width:none;margin-top:30px} .apics{justify-content:start;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px} .apics .fpic.low{margin-top:50px} }

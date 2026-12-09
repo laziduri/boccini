@@ -7,10 +7,10 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=94">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=94">
-<script src="assets/cms-media.js?v=94"></script>
-<link rel="stylesheet" href="assets/motion.css?v=94">
+<link rel="stylesheet" href="assets/site.css?v=97">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=97">
+<script src="assets/cms-media.js?v=97"></script>
+<link rel="stylesheet" href="assets/motion.css?v=97">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
@@ -38,7 +38,7 @@
       <div id="mols"></div>
 
       <div class="it t0" id="t0">
-        <div class="trust"><span class="faces3" aria-hidden="true"><img src="assets/people/glow-1.jpg?v=3" alt="" style="object-position:50% 30%"><img src="assets/people/about-tab.jpg?v=1" alt="" style="object-position:40% 22%"><img src="assets/people/glow-2.jpg?v=3" alt="" style="object-position:50% 30%"></span><span>Trusted by clinics and skin professionals</span></div>
+        <div class="trust"><span class="faces3" aria-hidden="true"><img src="assets/people/glow-1.jpg?v=3" alt="" style="object-position:50% 30%"><img src="assets/people/about-tab.jpg?v=2" alt="" style="object-position:45% 27%"><img src="assets/people/glow-2.jpg?v=3" alt="" style="object-position:50% 30%"></span><span>Trusted by clinics and skin professionals</span></div>
         <h1>The peel without<br>the downtime.</h1>
         <p class="tsub">Professional resurfacing, engineered so skin carries on as normal. No recovery days to plan around.</p>
         <div class="tcta"><a class="btn tc-main" href="products.html">Find your peel <span>→</span></a><button class="btn tc-alt" id="explore" type="button">How it works</button></div>
@@ -48,7 +48,7 @@
 
     <div class="why" id="why">
       <div class="col"></div><div class="rise" id="rise"></div>
-      <div class="wbgs" aria-hidden="true"><i style="background-image:url(assets/bg/am.jpg?v=1)"></i><i style="background-image:url(assets/bg/el.jpg?v=1)"></i><i style="background-image:url(assets/bg/or.jpg?v=1)"></i></div><div class="disc"></div>
+      <div class="wbgs" aria-hidden="true"><video id="wvid" muted playsinline preload="none" poster="assets/hero/drop.jpg?v=1"></video></div><div class="disc"></div>
       <div class="wset" id="w1"><p class="ws"><span>It is a peel</span> without the recovery that usually comes with one.</p><div class="wn">No downtime.<br>Peel today, carry on today.</div></div>
       <div class="wset" id="w2"><p class="ws"><span>Our formulas</span> exfoliate gradually and keep skin comfortable.</p><div class="wn">PHA, BHA, lactic and mandelic acids.<br>Graded from gentle upward.</div></div>
       <div class="wset" id="w3"><p class="ws"><span>Four peels</span> each matched to the skin in front of you.</p><div class="wn">AM Pro · SB Pro · EL Pro · OR Pro</div></div>
@@ -73,7 +73,6 @@
     <i class="pdframe" id="pdframe"></i>
     <div class="pdpanel" id="pdpanel">
       <div class="pdbg" id="pdbg" aria-hidden="true"></div>
-      <div class="pdphoto" id="pdphoto" aria-hidden="true"><img src="assets/ritual/p2.jpg?v=1" alt=""></div>
       <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn.png" alt="Lumina Skin Booster PDRN">
       <div class="pdname" id="pdname">Lumina PDRN</div>
       <div class="pfs">
@@ -107,7 +106,7 @@
 
 <!-- ============ CALL TO ACTION: the peels on white with a little green, headline and buttons in the open space above ============ -->
 <section class="shoot" id="enquire">
-  <img src="assets/shoot/peels-shoot.jpg?v=2" alt="Two Dewy Peel vials on a white surface with green leaves, one standing and one on its side" loading="lazy">
+  <img src="assets/shoot/peels-shoot.jpg?v=4" alt="Two Dewy Peel vials on a white surface with green leaves, one standing and one on its side" loading="lazy">
   <div class="shoot-cta">
     <h2 class="rv">Bring our best sellers into your treatment room.</h2>
     <p class="rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
@@ -117,8 +116,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=94"></script>
-<script src="assets/layout.js?v=94"></script>
+<script src="assets/products.js?v=97"></script>
+<script src="assets/layout.js?v=97"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -180,7 +179,7 @@ const WCOL=[...document.querySelectorAll('.wcol')];
 WCOL.forEach((c,i)=>{ c._fly=HB[i].cv; });                    // a click sends this column's bottle flying into its product page
 
 /* ---------- hero story ---------- */
-const WBG=[...document.querySelectorAll('.wbgs i')], t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
+const WVID=$('wvid'), t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
 // backdrop: glass hexagons drawn like skeletal formulas. One unit = a ring of radius 100.
 function molecule(kind){
   const R=100, S3=Math.sqrt(3), f=n=>n.toFixed(1);
@@ -257,7 +256,10 @@ function intro(t,now){
   fade(W[1],seg(t,.49,.54)*(1-seg(t,.59,.62)));
   fade(W[2],seg(t,.69,.74)*(1-seg(t,.79,.83)));
   // a light glass-molecule picture behind the words, a different one for each statement, cross-fading as the page scrolls
-  const WB=WBG; WB[0].style.opacity=seg(t,.22,.30)*(1-seg(t,.44,.52)); WB[1].style.opacity=seg(t,.44,.52)*(1-seg(t,.64,.72)); WB[2].style.opacity=seg(t,.64,.72)*(1-seg(t,.84,.9));
+  // the blue glass-lens picture behind the words: it fades in with the first statement and, as the page scrolls,
+  // the glass droplet rises (the clip is scrubbed by the scroll, so scrolling back brings it down again)
+  WVID.style.opacity=seg(t,.2,.28)*(1-seg(t,.86,.92));
+  const wp=seg(t,.24,.86), wd=WVID.duration; if(wd&&isFinite(wd)&&WVID.readyState>=2){ const wt=wp*(wd-0.05); if(Math.abs(wt-WVID.currentTime)>0.03) WVID.currentTime=wt; }
 }
 
 let PD_DARK=false;                                            // true while the opened PDRN page sits under the nav
@@ -271,6 +273,8 @@ function frame(now){
 $('explore').onclick=()=>scrollTo({top:INTRO*0.62,behavior:'smooth'});            // play the story through to the first Why statement
 requestAnimationFrame(frame);
 
+addEventListener('load',()=>{ const src=document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')?'assets/hero/drop.mp4?v=1':'assets/hero/drop.webm?v=1';
+  fetch(src).then(r=>r.blob()).then(b=>{ WVID.src=URL.createObjectURL(b); WVID.load(); }).catch(()=>{ WVID.src=src; }); });
 BOCCINI.reveal();
 /* ---------- Lumina PDRN: centred bottle, features float out around it ---------- */
 (function(){
@@ -284,11 +288,7 @@ BOCCINI.reveal();
   F.forEach((f,i)=>f.insertAdjacentHTML('afterbegin',PICS[i]==='shield'?`<i class="pi" aria-hidden="true"><img class="coin" src="assets/video/icons/shield.jpg?v=3" alt=""></i>`:`<i class="pi" aria-hidden="true"><video muted loop playsinline preload="auto" poster="assets/video/icons/${PICS[i]}.jpg?v=2"><source src="assets/video/icons/${PICS[i]}.webm?v=2" type="video/webm"><source src="assets/video/icons/${PICS[i]}.mp4?v=2" type="video/mp4"></video></i>`));
   const ICONV=[...sec.querySelectorAll('.pi video')];
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(es=>es.forEach(e=>ICONV.forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause()))).observe(sec);
-  const bg=$('pdbg'), photo=$('pdphoto');                                        // the pink glass molecule photo behind the opened page
-  if(!REDUCED){ const v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline','');
-    new IntersectionObserver((es,ob)=>{ if(!es[0].isIntersecting) return; ob.disconnect();
-      v.innerHTML='<source src="assets/ritual/p2.webm?v=1" type="video/webm"><source src="assets/ritual/p2.mp4?v=1" type="video/mp4">';
-      v.addEventListener('canplay',()=>{ photo.appendChild(v); v.play().catch(()=>{}); },{once:true}); v.load(); },{rootMargin:'400px'}).observe(sec); }
+  const bg=$('pdbg');                                        // the pink glass molecule photo behind the opened page
   go._fly=img;                                               // the cut-out itself flies into the product page
   // No opening square any more: the page is already open. The bottle stands centred and floats a little,
   // and the four features come out around it when the section first comes into view, then keep floating.
@@ -299,12 +299,9 @@ BOCCINI.reveal();
     const r=sec.getBoundingClientRect(), H=ppin.offsetHeight, Wd=ppin.offsetWidth;
     if(r.bottom>-60&&r.top<innerHeight+60){
       const mob=Wd<=760, T=now/1000, fl=REDUCED?0:1;
-      // the photo (white set, peony, leaf shadows) fills the section; the cut-out sits invisibly on the photographed
-      // bottle so a click on the link flies it from exactly there into the product page
-      const pr=photo.getBoundingClientRect(), pw=pr.width, ph=pr.height, s=Math.max(pw/1344,ph/752), ox=(pw-1344*s)/2, oy=(ph-752*s)/2;
-      const bh=(584-282)*s*1.12, bw=bh*1400/2200, ax=ox+670*s, ay=oy+436*s;
-      img.style.width=bw+'px'; img.style.height=bh+'px'; img.style.transform=`translate(${ax-bw/2}px,${ay-bh/2}px)`;
-      if(!mob) F.forEach((f,i)=>f.style.setProperty('--y',((ay+(i<2?-0.075:0.085)*H)/H).toFixed(3)));
+      // the cut-out bottle floats on its own in the middle of the white page
+      const bh=(mob?0.3:0.5)*H, bw=bh*1400/2200, ax=Wd/2, ay=(mob?0.33:0.5)*H+Math.sin(T*0.9)*9*fl, tilt=Math.sin(T*0.6)*1.6*fl;
+      img.style.width=bw+'px'; img.style.height=bh+'px'; img.style.transform=`translate(${ax-bw/2}px,${ay-bh/2}px) rotate(${tilt.toFixed(2)}deg)`;
       const since=shown?(now-shown)/1000:0, A=i=>REDUCED?(shown?1:0):ease(clamp((since-0.15-i*0.14)/0.9,0,1));
       pname.style.opacity=A(-1); pname.style.transform=`translateY(${16*(1-A(-1))}px)`;
       F.forEach((f,i)=>{ f.style.setProperty('--a',A(i).toFixed(3)); f.style.translate=`0 ${(Math.sin(T*0.8+i*1.7)*8*fl).toFixed(1)}px`; });
