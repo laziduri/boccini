@@ -7,10 +7,10 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=91">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=91">
-<script src="assets/cms-media.js?v=91"></script>
-<link rel="stylesheet" href="assets/motion.css?v=91">
+<link rel="stylesheet" href="assets/site.css?v=94">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=94">
+<script src="assets/cms-media.js?v=94"></script>
+<link rel="stylesheet" href="assets/motion.css?v=94">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
@@ -73,6 +73,7 @@
     <i class="pdframe" id="pdframe"></i>
     <div class="pdpanel" id="pdpanel">
       <div class="pdbg" id="pdbg" aria-hidden="true"></div>
+      <div class="pdphoto" id="pdphoto" aria-hidden="true"><img src="assets/ritual/p2.jpg?v=1" alt=""></div>
       <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn.png" alt="Lumina Skin Booster PDRN">
       <div class="pdname" id="pdname">Lumina PDRN</div>
       <div class="pfs">
@@ -116,8 +117,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=91"></script>
-<script src="assets/layout.js?v=91"></script>
+<script src="assets/products.js?v=94"></script>
+<script src="assets/layout.js?v=94"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,6 +270,7 @@ function frame(now){
 }
 $('explore').onclick=()=>scrollTo({top:INTRO*0.62,behavior:'smooth'});            // play the story through to the first Why statement
 requestAnimationFrame(frame);
+
 BOCCINI.reveal();
 /* ---------- Lumina PDRN: centred bottle, features float out around it ---------- */
 (function(){
@@ -282,7 +284,11 @@ BOCCINI.reveal();
   F.forEach((f,i)=>f.insertAdjacentHTML('afterbegin',PICS[i]==='shield'?`<i class="pi" aria-hidden="true"><img class="coin" src="assets/video/icons/shield.jpg?v=3" alt=""></i>`:`<i class="pi" aria-hidden="true"><video muted loop playsinline preload="auto" poster="assets/video/icons/${PICS[i]}.jpg?v=2"><source src="assets/video/icons/${PICS[i]}.webm?v=2" type="video/webm"><source src="assets/video/icons/${PICS[i]}.mp4?v=2" type="video/mp4"></video></i>`));
   const ICONV=[...sec.querySelectorAll('.pi video')];
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(es=>es.forEach(e=>ICONV.forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause()))).observe(sec);
-  const bg=$('pdbg');                                        // the pink glass molecule photo behind the opened page
+  const bg=$('pdbg'), photo=$('pdphoto');                                        // the pink glass molecule photo behind the opened page
+  if(!REDUCED){ const v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline','');
+    new IntersectionObserver((es,ob)=>{ if(!es[0].isIntersecting) return; ob.disconnect();
+      v.innerHTML='<source src="assets/ritual/p2.webm?v=1" type="video/webm"><source src="assets/ritual/p2.mp4?v=1" type="video/mp4">';
+      v.addEventListener('canplay',()=>{ photo.appendChild(v); v.play().catch(()=>{}); },{once:true}); v.load(); },{rootMargin:'400px'}).observe(sec); }
   go._fly=img;                                               // the cut-out itself flies into the product page
   // No opening square any more: the page is already open. The bottle stands centred and floats a little,
   // and the four features come out around it when the section first comes into view, then keep floating.
@@ -293,9 +299,12 @@ BOCCINI.reveal();
     const r=sec.getBoundingClientRect(), H=ppin.offsetHeight, Wd=ppin.offsetWidth;
     if(r.bottom>-60&&r.top<innerHeight+60){
       const mob=Wd<=760, T=now/1000, fl=REDUCED?0:1;
-      // the cut-out bottle floats on its own in the middle of the white page
-      const bh=(mob?0.3:0.5)*H, bw=bh*1400/2200, ax=Wd/2, ay=(mob?0.33:0.5)*H+Math.sin(T*0.9)*9*fl, tilt=Math.sin(T*0.6)*1.6*fl;
-      img.style.width=bw+'px'; img.style.height=bh+'px'; img.style.transform=`translate(${ax-bw/2}px,${ay-bh/2}px) rotate(${tilt.toFixed(2)}deg)`;
+      // the photo (white set, peony, leaf shadows) fills the section; the cut-out sits invisibly on the photographed
+      // bottle so a click on the link flies it from exactly there into the product page
+      const pr=photo.getBoundingClientRect(), pw=pr.width, ph=pr.height, s=Math.max(pw/1344,ph/752), ox=(pw-1344*s)/2, oy=(ph-752*s)/2;
+      const bh=(584-282)*s*1.12, bw=bh*1400/2200, ax=ox+670*s, ay=oy+436*s;
+      img.style.width=bw+'px'; img.style.height=bh+'px'; img.style.transform=`translate(${ax-bw/2}px,${ay-bh/2}px)`;
+      if(!mob) F.forEach((f,i)=>f.style.setProperty('--y',((ay+(i<2?-0.075:0.085)*H)/H).toFixed(3)));
       const since=shown?(now-shown)/1000:0, A=i=>REDUCED?(shown?1:0):ease(clamp((since-0.15-i*0.14)/0.9,0,1));
       pname.style.opacity=A(-1); pname.style.transform=`translateY(${16*(1-A(-1))}px)`;
       F.forEach((f,i)=>{ f.style.setProperty('--a',A(i).toFixed(3)); f.style.translate=`0 ${(Math.sin(T*0.8+i*1.7)*8*fl).toFixed(1)}px`; });
