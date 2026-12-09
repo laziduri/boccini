@@ -332,3 +332,31 @@ html.loaded .preload{opacity:0;visibility:hidden;pointer-events:none}
 /* hero video moves only on the right: on the left, behind the words, the still dark frame shows instead */
 @media (min-width:761px){ .skyvid{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 54%);mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 54%)}
   .sky::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,15,42,.5) 0,rgba(8,15,42,.28) 28%,rgba(8,15,42,0) 50%)} }
+
+/* ---------- hero entrance: the faces pop in one by one, then the words and buttons rise in, once the preloader clears ---------- */
+.t0 .faces3 img,.t0 .trust>span:last-child,.t0 h1,.t0 .tsub,.t0 .tcta{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.t0 .faces3 img{transform:translateY(10px) scale(.6)}
+html.loaded .t0 .faces3 img,html.loaded .t0 .trust>span:last-child,html.loaded .t0 h1,html.loaded .t0 .tsub,html.loaded .t0 .tcta{opacity:1;transform:none}
+html.loaded .t0 .faces3 img:nth-child(1){transition-delay:.15s}
+html.loaded .t0 .faces3 img:nth-child(2){transition-delay:.27s}
+html.loaded .t0 .faces3 img:nth-child(3){transition-delay:.39s}
+html.loaded .t0 .trust>span:last-child{transition-delay:.52s}
+html.loaded .t0 h1{transition-delay:.62s}
+html.loaded .t0 .tsub{transition-delay:.8s}
+html.loaded .t0 .tcta{transition-delay:.95s}
+@media (prefers-reduced-motion:reduce){ .t0 .faces3 img,.t0 .trust>span:last-child,.t0 h1,.t0 .tsub,.t0 .tcta{opacity:1;transform:none;transition:none} }
+.ws span{color:#c0392b}
+/* PDRN: one screen now, no pinned opening */
+.pd{height:100vh;min-height:640px}
+.pdpin{position:relative}
+
+/* PDRN: plain white, the cut-out bottle floating in the middle, no photo, stand or pink background */
+.pd .pdbg{display:none}
+.pd .pdpanel{background:#fff}
+.pdimg.cut{mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 34px 30px rgba(28,42,74,.18)) drop-shadow(0 8px 10px rgba(28,42,74,.08));transform-origin:50% 60%}
+/* on plain white the icon clips must not show their square: lift the near-white to white and feather the edges */
+.pi video,.pi .coin{filter:brightness(1.035) contrast(1.04);-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+/* statements: a light picture behind the words that changes with each statement */
+.wbgs{position:absolute;inset:0}
+.wbgs i{position:absolute;inset:0;background:#fff center/cover no-repeat;opacity:0}
+.wbgs::after{content:"";position:absolute;inset:0;background:radial-gradient(60vw 50vh at 68% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 75%)}

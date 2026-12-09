@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(sessionStorage.getItem("bpt")){sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 <title>Boccini — About us</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=80">
+<link rel="stylesheet" href="assets/site.css?v=89">
 
 <style>
-  .dna{position:relative;height:340vh;background:#eaf0f8}
+  .dna{position:relative;height:340vh;background:#fff}
   .dpin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  .helix{position:relative;height:100vh;overflow:hidden;background:#eaf0f8;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .helix{position:relative;height:100vh;overflow:hidden;background:#fff;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
   /* the Higgsfield video: its flat pale background is lifted to white and multiplied away, so only the glass shows */
   .helix video{position:absolute;left:50%;top:50%;height:150vh;width:auto;max-width:none;transform:translate(-50%,calc(-50% + var(--rise,0px))) rotate(-11.5deg);mix-blend-mode:multiply}
   .dna .side{padding:0 var(--gutter) 0 1vw;max-width:680px}
@@ -121,8 +122,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=80"></script>
-<script src="assets/layout.js?v=80"></script>
+<script src="assets/products.js?v=89"></script>
+<script src="assets/layout.js?v=89"></script>
 <script>
 BOCCINI.reveal();
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,6 +131,8 @@ const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function(){ const pics=[...document.querySelectorAll('.fpic')], sec=document.getElementById('top'); if(REDUCED||!sec) return;
   addEventListener('scroll',()=>{ const r=sec.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
     const k=(r.top+r.height/2-innerHeight/2)/innerHeight; pics.forEach(p=>{ p.querySelector('.fimg img').style.transform=`translateY(${k*28*(+p.dataset.par)}px) scale(1.08)`; }); },{passive:true}); })();
+/* the portrait beside the tabs slides in from the left the first time the section comes into view */
+(function(){ const sec=document.querySelector('.tabsec'); if(!sec) return; new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ sec.classList.add('in'); io.disconnect(); } },{threshold:0.25}).observe(sec); })();
 /* Tabs: the underline slides to the chosen tab and its panel fades in; arrow keys move between tabs */
 (function(){ const tabs=[...document.querySelectorAll('.tabbar [role=tab]')], line=document.querySelector('.tabline');
   document.getElementById('tabWa').href=BOCCINI.CONTACT.waUrl;

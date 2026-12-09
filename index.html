@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(sessionStorage.getItem("bpt")){sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=80">
-<link rel="stylesheet" href="assets/motion.css?v=80">
+<link rel="stylesheet" href="assets/site.css?v=89">
+<link rel="stylesheet" href="assets/motion.css?v=89">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
@@ -44,7 +45,8 @@
     </div>
 
     <div class="why" id="why">
-      <div class="col"></div><div class="rise" id="rise"></div><div class="disc"></div>
+      <div class="col"></div><div class="rise" id="rise"></div>
+      <div class="wbgs" aria-hidden="true"><i style="background-image:url(assets/bg/am.jpg?v=1)"></i><i style="background-image:url(assets/bg/el.jpg?v=1)"></i><i style="background-image:url(assets/bg/or.jpg?v=1)"></i></div><div class="disc"></div>
       <div class="wset" id="w1"><p class="ws"><span>It is a peel</span> without the recovery that usually comes with one.</p><div class="wn">No downtime.<br>Peel today, carry on today.</div></div>
       <div class="wset" id="w2"><p class="ws"><span>Our formulas</span> exfoliate gradually and keep skin comfortable.</p><div class="wn">PHA, BHA, lactic and mandelic acids.<br>Graded from gentle upward.</div></div>
       <div class="wset" id="w3"><p class="ws"><span>Four peels</span> each matched to the skin in front of you.</p><div class="wn">AM Pro · SB Pro · EL Pro · OR Pro</div></div>
@@ -59,7 +61,7 @@
   </div>
 </section>
 
-<!-- ============ LUMINA PDRN: a centred square photo that opens into the full page ============ -->
+<!-- ============ LUMINA PDRN: the bottle centred on pink glass molecules, its features floating around it ============ -->
 <section class="pd" id="pdrn">
   <div class="pdpin" id="pdpin">
     <div class="pdintro" id="pdintro">
@@ -69,7 +71,7 @@
     <i class="pdframe" id="pdframe"></i>
     <div class="pdpanel" id="pdpanel">
       <div class="pdbg" id="pdbg" aria-hidden="true"></div>
-      <img class="pdimg" id="pdimg" src="assets/shoot/pdrn-white.jpg?v=2" alt="Lumina Skin Booster PDRN on a marble pedestal">
+      <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn.png" alt="Lumina Skin Booster PDRN">
       <div class="pdname" id="pdname">Lumina PDRN</div>
       <div class="pfs">
         <div class="pf l" style="--y:.34"><b>PDRN 10,000 ppm</b><span>Supports cellular renewal</span></div>
@@ -100,20 +102,20 @@
 </section>
 
 
-<!-- ============ PHOTOSHOOT CTA: the four peels on white with a little green, headline in the open space above ============ -->
-<section class="shoot" id="enquire" hidden>   <!-- hidden for now: remove the word "hidden" to bring it back -->
+<!-- ============ CALL TO ACTION: the peels on white with a little green, headline and buttons in the open space above ============ -->
+<section class="shoot" id="enquire">
   <img src="assets/shoot/peels-shoot.jpg?v=2" alt="Two Dewy Peel vials on a white surface with green leaves, one standing and one on its side" loading="lazy">
   <div class="shoot-cta">
     <h2 class="rv">Bring our best sellers into your treatment room.</h2>
     <p class="rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
-    <a class="btn solid rv d2" href="contact.html">Enquire <span>→</span></a>
+    <div class="shoot-btns rv d2"><a class="btn solid" href="contact.html">Enquire <span>→</span></a><a class="btn shoot-wa" id="ctaWa" href="https://wa.me/6588778133?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Boccini." target="_blank" rel="noopener">WhatsApp us</a></div>
   </div>
 </section>
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=80"></script>
-<script src="assets/layout.js?v=80"></script>
+<script src="assets/products.js?v=89"></script>
+<script src="assets/layout.js?v=89"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,7 +124,9 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 const ease=x=>x*x*(3-2*x), easeIn=x=>x*x*x, lerp=(a,b,x)=>a+(b-a)*x;
 (function(){ const v=document.getElementById('skyvid'); if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const go=()=>{ v.innerHTML='<source src="assets/hero/bg-1.webm?v=3" type="video/webm"><source src="assets/hero/bg-1.mp4?v=3" type="video/mp4">'; v.load(); v.play().catch(()=>{});
+  const pick=(new URLSearchParams(location.search).get('hero')||'').toLowerCase(), base={a:'var-a',b:'var-b',k1:'k1',k2:'k2'}[pick]||'bg-1';   // ?hero=a or ?hero=b previews the two new versions
+  if(base!=='bg-1') v.poster=`assets/hero/${base}.jpg?v=1`;
+  const go=()=>{ v.innerHTML=`<source src="assets/hero/${base}.webm?v=3" type="video/webm"><source src="assets/hero/${base}.mp4?v=3" type="video/mp4">`; v.load(); v.play().catch(()=>{});
     new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(document.getElementById('top')); };
   if(document.readyState==='complete') go(); else addEventListener('load',go); })();
 const pin=$('pin'), sky=$('sky'), why=$('why'), wall=$('wall'), nav=$('topnav');
@@ -173,7 +177,7 @@ const WCOL=[...document.querySelectorAll('.wcol')];
 WCOL.forEach((c,i)=>{ c._fly=HB[i].cv; });                    // a click sends this column's bottle flying into its product page
 
 /* ---------- hero story ---------- */
-const t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
+const WBG=[...document.querySelectorAll('.wbgs i')], t0=$('t0'), rise=$('rise'), W=[$('w1'),$('w2'),$('w3')];
 // backdrop: glass hexagons drawn like skeletal formulas. One unit = a ring of radius 100.
 function molecule(kind){
   const R=100, S3=Math.sqrt(3), f=n=>n.toFixed(1);
@@ -249,6 +253,8 @@ function intro(t,now){
   fade(W[0],seg(t,.27,.32)*(1-seg(t,.41,.45)));
   fade(W[1],seg(t,.49,.54)*(1-seg(t,.59,.62)));
   fade(W[2],seg(t,.69,.74)*(1-seg(t,.79,.83)));
+  // a light glass-molecule picture behind the words, a different one for each statement, cross-fading as the page scrolls
+  const WB=WBG; WB[0].style.opacity=seg(t,.22,.30)*(1-seg(t,.44,.52)); WB[1].style.opacity=seg(t,.44,.52)*(1-seg(t,.64,.72)); WB[2].style.opacity=seg(t,.64,.72)*(1-seg(t,.84,.9));
 }
 
 let PD_DARK=false;                                            // true while the opened PDRN page sits under the nav
@@ -262,7 +268,7 @@ function frame(now){
 $('explore').onclick=()=>scrollTo({top:INTRO*0.62,behavior:'smooth'});            // play the story through to the first Why statement
 requestAnimationFrame(frame);
 BOCCINI.reveal();
-/* ---------- Lumina PDRN: the centred square photo opens into the full page and its features come out ---------- */
+/* ---------- Lumina PDRN: centred bottle, features float out around it ---------- */
 (function(){
   const sec=$('pdrn'), ppin=$('pdpin'), panel=$('pdpanel'), img=$('pdimg'), pin0=$('pdintro'), pname=$('pdname'), go=$('pdgo'), F=[...panel.querySelectorAll('.pf')];
   // where the bottle sits inside the photo (2688x1520): centred, cap at 11% and base at 87.5% of its height
@@ -275,29 +281,23 @@ BOCCINI.reveal();
   const ICONV=[...sec.querySelectorAll('.pi video')];
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(es=>es.forEach(e=>ICONV.forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause()))).observe(sec);
   const bg=$('pdbg');                                        // the pink glass molecule photo behind the opened page
-  go._fly={ style:{}, getBoundingClientRect(){ const pr=ppin.getBoundingClientRect(), h=box.h*2200/1997, w=h*1400/2200;
-    return {left:pr.left+box.x-w/2, top:pr.top+box.y-h*101/2200, width:w, height:h}; } };
+  go._fly=img;                                               // the cut-out itself flies into the product page
+  // No opening square any more: the page is already open. The bottle stands centred and floats a little,
+  // and the four features come out around it when the section first comes into view, then keep floating.
+  let shown=0;
+  new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!shown) shown=performance.now(); },{threshold:0.3}).observe(sec);
+  frame.style.display='none'; pin0.style.display='none'; panel.style.clipPath='none';
   function draw(now){
     const r=sec.getBoundingClientRect(), H=ppin.offsetHeight, Wd=ppin.offsetWidth;
     if(r.bottom>-60&&r.top<innerHeight+60){
-      const mob=Wd<=760, t=REDUCED?(r.top<H*0.4?1:0):clamp(-r.top/(sec.offsetHeight-H),0,1);
-      const size=mob?Math.min(Wd-40,0.42*H):Math.min(0.60*H,0.46*Wd), sx=(Wd-size)/2, sy=mob?0.40*H:0.31*H;      // the square, centred
-      const o=ease(seg(t,.08,.46)), k=1-o;
-      panel.style.clipPath=`inset(${sy*k}px ${(Wd-sx-size)*k}px ${(H-sy-size)*k}px ${sx*k}px)`;
-      // the hairline square that frames the photo, opening out to the edges of the page
-      frame.style.left=(sx*k)+'px'; frame.style.top=(sy*k)+'px'; frame.style.width=(Wd-sx*k-(Wd-sx-size)*k)+'px'; frame.style.height=(H-sy*k-(H-sy-size)*k)+'px'; frame.style.opacity=1-seg(o,.55,.95);
-      // the photo is sized by the bottle: standing in the square with its pedestal running out of the bottom, then centred on the page
-      const ih0=0.72*size, ih1=(mob?0.27:0.42)*H/B_H, ih=lerp(ih0,ih1,o), iw=ih*AR, ax=Wd/2;
-      const ay=lerp(sy+size-ih0*(1-B_MID), mob?0.33*H:0.47*H, o);
-      img.style.width=iw+'px'; img.style.height=ih+'px'; img.style.transform=`translate(${ax-iw/2}px,${ay-B_MID*ih}px)`;
-      img.style.setProperty('--fb',lerp(100,90,o)+'%');                 // once it is free of the square the pedestal melts away below the bottle
-      box={x:ax,y:ay-(B_MID-B_TOP)*ih,h:B_H*ih};
-      const io=1-seg(t,.08,.22); pin0.style.opacity=io; pin0.style.transform=`translateY(${-30*(1-io)}px)`; pin0.style.visibility=io<0.01?'hidden':'visible';
-      const no=seg(t,.40,.54); pname.style.opacity=no; pname.style.transform=`translateY(${16*(1-no)}px)`;
-      F.forEach((f,i)=>f.style.setProperty('--a',ease(seg(t,.50+i*.07,.66+i*.07)).toFixed(3)));
-      const g=seg(t,.84,.92); go.style.opacity=g; go.style.pointerEvents=g>0.5?'auto':'none';
-      const e=ease(seg(t,.26,.60)), T=now/1000;                 // the background develops as the square opens, and never quite sits still
-      bg.style.opacity=e; bg.style.transform=`translate3d(${REDUCED?0:Math.sin(T*0.22)*12}px,${REDUCED?0:Math.cos(T*0.17)*9}px,0) scale(${1.14-0.08*e})`;
+      const mob=Wd<=760, T=now/1000, fl=REDUCED?0:1;
+      // the cut-out bottle floats on its own in the middle of the white page
+      const bh=(mob?0.3:0.5)*H, bw=bh*1400/2200, ax=Wd/2, ay=(mob?0.33:0.5)*H+Math.sin(T*0.9)*9*fl, tilt=Math.sin(T*0.6)*1.6*fl;
+      img.style.width=bw+'px'; img.style.height=bh+'px'; img.style.transform=`translate(${ax-bw/2}px,${ay-bh/2}px) rotate(${tilt.toFixed(2)}deg)`;
+      const since=shown?(now-shown)/1000:0, A=i=>REDUCED?(shown?1:0):ease(clamp((since-0.15-i*0.14)/0.9,0,1));
+      pname.style.opacity=A(-1); pname.style.transform=`translateY(${16*(1-A(-1))}px)`;
+      F.forEach((f,i)=>{ f.style.setProperty('--a',A(i).toFixed(3)); f.style.translate=`0 ${(Math.sin(T*0.8+i*1.7)*8*fl).toFixed(1)}px`; });
+      const g=A(4.2); go.style.opacity=g; go.style.pointerEvents=g>0.5?'auto':'none';
     }
     requestAnimationFrame(draw);
   }

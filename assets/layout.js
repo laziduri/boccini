@@ -34,6 +34,20 @@
   // Opening a product: the bottle that was clicked grows and travels into the product page's hero pose, then the page swaps.
   // The pose must mirror --peek-h / --peek-top in site.css.
   const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches, FLY_MS=950, FLY_EASE='cubic-bezier(.7,0,.2,1)';
+  // Page transitions: the page fades in on arrival, and fades out before going to another page of the site.
+  // (Product links keep their own bottle flight.)
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('pt-in')));
+  addEventListener('pageshow',e=>{ if(e.persisted) document.documentElement.classList.remove('pt-out','pt-in'); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(a.target&&a.target!=='_self') return; const href=a.getAttribute('href'); if(!href||href.startsWith('#')||/^(mailto|tel|https?:)/i.test(href)) return;
+    if(/product\.html\?id=/.test(href)) return;                       // handled by the bottle flight
+    const url=new URL(href,location.href); if(url.origin!==location.origin) return;
+    if(url.pathname===location.pathname&&url.search===location.search){ return; }
+    e.preventDefault(); if(REDUCED){ location.href=url.href; return; }
+    try{ sessionStorage.setItem('bpt','1'); }catch(_){}
+    document.documentElement.classList.add('pt-out'); setTimeout(()=>{ location.href=url.href; },380);
+  });
   let flying=null;
   BOCCINI.fly=function(p,src){
     if(flying) return true;
