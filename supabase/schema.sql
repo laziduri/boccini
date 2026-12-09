@@ -96,6 +96,13 @@ alter table cms_media enable row level security;
 alter table cms_publishes enable row level security;
 alter table cms_posts enable row level security;
 
+-- Table access (newer projects do not grant this automatically; row level security still decides what is visible)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on cms_users, cms_edits, cms_history, cms_media, cms_publishes, cms_posts
+  to anon, authenticated, service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+grant execute on function cms_role(), cms_is_editor(), cms_is_owner() to anon, authenticated, service_role;
+
 do $$ declare r record; begin
   for r in select policyname, tablename from pg_policies where schemaname = 'public' and tablename like 'cms_%' loop
     execute format('drop policy if exists %I on %I', r.policyname, r.tablename);
