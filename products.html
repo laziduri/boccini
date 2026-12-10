@@ -7,10 +7,10 @@
 <title>Boccini — Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=102">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=102">
-<script src="assets/cms-media.js?v=102"></script>
-<link rel="stylesheet" href="assets/motion.css?v=102">
+<link rel="stylesheet" href="assets/site.css?v=103">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=103">
+<script src="assets/cms-media.js?v=103"></script>
+<link rel="stylesheet" href="assets/motion.css?v=103">
 <link rel="prefetch" href="product.html">
 </head>
 <body data-page="products" data-nav-manual="1">
@@ -85,13 +85,13 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=102"></script>
-<script src="assets/layout.js?v=102"></script>
+<script src="assets/products.js?v=103"></script>
+<script src="assets/layout.js?v=103"></script>
 <script>
 const ALL=BOCCINI.products, PRODUCTS=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];   // the four peels, then the PDRN booster
 // label band metrics measured on the 1400x2200 source PNGs
 const METRICS = {
-  pdrn:{y0:862,y1:1914,lx0:297,lx1:1104,bx0:260,bx1:1140},
+  pdrn:{y0:900,y1:1930,lx0:200,lx1:1200,bx0:192,bx1:1208},
   am:  {y0:862,y1:1917,lx0:294,lx1:1106,bx0:259,bx1:1140},
   sb:  {y0:867,y1:1893,lx0:318,lx1:1085,bx0:283,bx1:1116},
   el:  {y0:844,y1:1908,lx0:304,lx1:1097,bx0:271,bx1:1128},
@@ -196,7 +196,7 @@ function setText(a){
   }, first?60:260);
 }
 let orbitPhase=0, lastFrame=performance.now();
-function orbit(now){
+function orbit(now){ return;                          // the floating badges are switched off
   const dt=Math.min(50, now-lastFrame); lastFrame=now;
   if(!REDUCED) orbitPhase+=dt/60000*Math.PI*2;
   const r=stage.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, bh=r.height;

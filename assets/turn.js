@@ -2,7 +2,7 @@
    at angle theta, so a single packshot reads as a bottle turning. Load after products.js.
    Metrics are measured on the 1400x2200 source PNGs: y0..y1 is the band, lx the label, bx the body. */
 BOCCINI.METRICS={
-  pdrn:{y0:862,y1:1914,lx0:297,lx1:1104,bx0:260,bx1:1140},
+  pdrn:{y0:900,y1:1930,lx0:200,lx1:1200,bx0:192,bx1:1208},
   am:  {y0:862,y1:1917,lx0:294,lx1:1106,bx0:259,bx1:1140},
   sb:  {y0:867,y1:1893,lx0:318,lx1:1085,bx0:283,bx1:1116},
   el:  {y0:844,y1:1908,lx0:304,lx1:1097,bx0:271,bx1:1128},

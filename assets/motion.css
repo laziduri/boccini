@@ -364,3 +364,5 @@ html.loaded .t0 .tcta{transition-delay:.95s}
 /* statements over the blue glass-lens video: a soft white glow behind the words keeps them readable */
 .wbgs::after{background:radial-gradient(44vw 34vh at 70% 47%,rgba(255,255,255,.8),rgba(255,255,255,.45) 55%,rgba(255,255,255,0) 100%)}
 @media (max-width:760px){ .wbgs::after{background:radial-gradient(70vw 22vh at 45% 63%,rgba(255,255,255,.82),rgba(255,255,255,.4) 60%,rgba(255,255,255,0) 100%)} }
+/* products shelf: no floating benefit badges and no hexagon outline behind the bottles (removed 2026-12-11) */
+.shelf .hex,.shelf .orbit{display:none}
