@@ -65,7 +65,9 @@ def body_html(text):
             out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items = []
         para.append(line)
     flush()
-    return "\n      ".join(out)
+    # the site uses clean web addresses (/contact, not /contact.html), so links typed into a post are tidied the same way
+    return re.sub(r'href="(?:\.\./|/)?(index|products|product|about|contact|blog)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)),
+                  "\n      ".join(out))
 
 
 def nice_date(d):
@@ -127,7 +129,7 @@ def cover_src(p):
 def build():
     posts = load()
     # the list
-    cards = "\n".join(f"""    <a class="bcard rv" href="blog/{p['slug']}.html">
+    cards = "\n".join(f"""    <a class="bcard rv" href="blog/{p['slug']}">
       <span class="bcard__img">{f'<img src="{html.escape(cover_src(p), quote=True)}" alt="" loading="lazy">' if cover_src(p) else ''}</span>
       <span class="bcard__date">{html.escape(nice_date(p.get('date')))}</span>
       <span class="bcard__title">{html.escape(p['title'])}</span>
@@ -135,7 +137,7 @@ def build():
       <span class="bcard__more">Read the post <span>→</span></span>
     </a>""" for p in posts)
     page = head("Boccini — Blog", "Notes on peels, boosters and masks for clinics and skin professionals, from Boccini.",
-                canonical=SITE + "/blog.html") + f"""
+                canonical=SITE + "/blog") + f"""
 <body data-page="blog">
 
 <section class="bhead">
@@ -161,13 +163,13 @@ def build():
         desc = p.get("excerpt") or p["title"]
         ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": str(p.get("date") or "")[:10],
                          "description": desc, "image": full_img or None, "publisher": {"@type": "Organization", "name": "Boccini"},
-                         "mainEntityOfPage": f"{SITE}/blog/{slug}.html"}, ensure_ascii=False)
-        page = head(f"Boccini — {p['title']}", desc, base='<base href="../">\n', canonical=f"{SITE}/blog/{slug}.html", image=full_img) + f"""
+                         "mainEntityOfPage": f"{SITE}/blog/{slug}"}, ensure_ascii=False)
+        page = head(f"Boccini — {p['title']}", desc, base='<base href="../">\n', canonical=f"{SITE}/blog/{slug}", image=full_img) + f"""
 <body data-page="blog">
 
 <article class="post">
   <header class="post__head">
-    <a class="post__back" href="blog.html">← All posts</a>
+    <a class="post__back" href="blog">← All posts</a>
     <span class="post__date">{html.escape(nice_date(p.get('date')))}</span>
     <h1 class="rv">{html.escape(p['title'])}</h1>
     {f'<p class="post__dek rv d1">{html.escape(p["excerpt"])}</p>' if p.get('excerpt') else ''}
@@ -179,9 +181,9 @@ def build():
   <aside class="post__cta">
     <h2>Bring Boccini into your treatment room.</h2>
     <p>Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
-    <a class="btn solid" href="contact.html">Enquire <span>→</span></a>
+    <a class="btn solid" href="contact">Enquire <span>→</span></a>
   </aside>
-  {f'<a class="post__next" href="blog/{nxt["slug"]}.html"><span>Next post</span><b>{html.escape(nxt["title"])}</b></a>' if nxt else ''}
+  {f'<a class="post__next" href="blog/{nxt["slug"]}"><span>Next post</span><b>{html.escape(nxt["title"])}</b></a>' if nxt else ''}
 </article>
 <script type="application/ld+json">{ld}</script>
 

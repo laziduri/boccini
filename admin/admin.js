@@ -196,7 +196,8 @@ const SupaStore = {
   async publish() {
     const r = await fetch("/api/publish", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await this.token() }, body: "{}" });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || "Publishing failed.");
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (!r.ok) throw new Error(j.error || (local ? "Publishing only works on www.astera.com.sg/admin, not on a copy opened on this computer." : `Publishing failed (error ${r.status}). Please try again in a minute.`));
     return j;
   },
   async team(body) {
@@ -1132,7 +1133,7 @@ function viewBlog() {
   view().innerHTML = `<div class="pagehead"><div class="grow"><h1>Blog</h1><p class="muted">Write posts for the Blog page. New posts and changes go live when you publish.</p></div>
       <a class="btn btn--dark" href="#/post">${ic("plus")}<span>New post</span></a></div>
     <div class="card"><div class="card__body">${list.length ? `<div class="tablewrap"><table class="table"><thead><tr><th>${ic("file")}Post</th><th class="hide-s">${ic("clock")}Date</th><th>${ic("globe")}Status</th></tr></thead><tbody>
-      ${list.map(p => `<tr data-go="#/post?s=${encodeURIComponent(p.slug)}"><td class="t">${esc(p.title)}<span class="url">/blog/${esc(p.slug)}.html</span></td><td class="hide-s">${esc(p.date || "")}</td><td>${p.published === false ? '<span class="dot">Hidden</span>' : '<span class="dot dot--live">On the blog</span>'}</td></tr>`).join("")}
+      ${list.map(p => `<tr data-go="#/post?s=${encodeURIComponent(p.slug)}"><td class="t">${esc(p.title)}<span class="url">/blog/${esc(p.slug)}</span></td><td class="hide-s">${esc(p.date || "")}</td><td>${p.published === false ? '<span class="dot">Hidden</span>' : '<span class="dot dot--live">On the blog</span>'}</td></tr>`).join("")}
       </tbody></table></div>` : '<div class="empty">No posts yet. Press New post to write the first one.</div>'}</div></div>`;
   paintIcons(view()); bindRows();
 }
@@ -1143,12 +1144,12 @@ function viewPost(slug) {
   view().innerHTML = `<div class="pagehead"><div class="grow">
       <a class="muted small" href="#/blog" style="display:inline-flex;align-items:center;gap:4px">${ic("back")}Blog</a>
       <h1 style="margin-top:6px">${old ? "Edit post" : "New post"}</h1><p class="muted">${old ? "Saved changes go live when you publish." : "Write the post, press Save, then publish."}</p></div>
-      ${old ? `<a class="btn btn--ghost" href="/blog/${esc(old.slug)}.html" target="_blank" rel="noopener">${ic("external")}<span>View on the website</span></a>` : ""}</div>
+      ${old ? `<a class="btn btn--ghost" href="/blog/${esc(old.slug)}" target="_blank" rel="noopener">${ic("external")}<span>View on the website</span></a>` : ""}</div>
     <div class="card"><div class="card__body postform">
       <label class="field"><span>Title</span><input id="pTitle" value="${esc(p.title)}" placeholder="What makes a peel no-downtime?"></label>
       <div class="row2">
         <label class="field"><span>Date</span><input id="pDate" type="date" value="${esc(String(p.date || today()).slice(0, 10))}"></label>
-        <label class="field"><span>Web address</span><input id="pSlug" value="${esc(p.slug)}" placeholder="made from the title" ${old ? "disabled" : ""}><small class="muted">astera.com.sg/blog/<b id="pSlugShow">${esc(p.slug || "…")}</b>.html${old ? " (fixed once published, so links keep working)" : ""}</small></label>
+        <label class="field"><span>Web address</span><input id="pSlug" value="${esc(p.slug)}" placeholder="made from the title" ${old ? "disabled" : ""}><small class="muted">astera.com.sg/blog/<b id="pSlugShow">${esc(p.slug || "…")}</b>${old ? " (fixed once published, so links keep working)" : ""}</small></label>
       </div>
       <label class="field"><span>Short summary</span><textarea id="pEx" rows="2" placeholder="One or two sentences shown on the Blog page and in Google.">${esc(p.excerpt || "")}</textarea></label>
       <div class="field"><span>Cover photo</span>

@@ -123,7 +123,7 @@ window.BOCCINI = {
   icon(name){ return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${this.icons[name]||''}</svg>`; },
   fullName(p){ return p.kind==='jar' ? p.name : `${p.series} ${p.name}`; },
   card(p,i=0,extra=''){ return `
-  <a class="card rv ${p.kind} ${extra} d${i%4}" href="product.html?id=${p.id}">
+  <a class="card rv ${p.kind} ${extra} d${i%4}" href="product?id=${p.id}">
     <div class="pic"><span class="ph"><img src="${this.image(p)}" alt="${p.title}" loading="lazy"></span></div>
     <div class="name">${this.fullName(p)}</div>
     <div class="sub">${p.suited.slice(0,2).join(', ')}</div>

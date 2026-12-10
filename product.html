@@ -8,9 +8,9 @@
 <script>if(new URLSearchParams(location.search).has('from')) document.documentElement.classList.add('from-hero');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=103">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=103">
-<script src="assets/cms-media.js?v=103"></script>
+<link rel="stylesheet" href="assets/site.css?v=104">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=104">
+<script src="assets/cms-media.js?v=104"></script>
 </head>
 <body data-page="product">
 
@@ -27,7 +27,7 @@
     </svg>
   </div>
 
-  <a class="back" href="products.html">← All products</a>
+  <a class="back" href="products">← All products</a>
   <div class="ptitle">
     <div class="series" id="series"></div>
     <h1 class="name" id="name"></h1>
@@ -37,7 +37,7 @@
 
   <div class="pblurb">
     <p id="short"></p>
-    <a class="btn solid" id="enq1" href="contact.html">Enquire <span>→</span></a>
+    <a class="btn solid" id="enq1" href="contact">Enquire <span>→</span></a>
   </div>
   <div class="pspecs">
     <div class="spec"><div class="k">Suited to</div><div class="v" id="s1"></div></div>
@@ -63,7 +63,7 @@
       <div class="spec"><div class="k">Size</div><div class="v" id="size"></div></div>
     </div>
     <div class="actions rv d4">
-      <a class="btn solid" id="enq2" href="contact.html">Enquire about stock <span>→</span></a>
+      <a class="btn solid" id="enq2" href="contact">Enquire about stock <span>→</span></a>
       <a class="btn" href="#detail">Application</a>
     </div>
   </div>
@@ -113,7 +113,7 @@
     <div class="pairs" id="pairs"></div>
     <div class="pnav" style="margin-top:60px">
       <a id="prevP" href="#">← <span></span></a>
-      <a href="products.html#range">All products</a>
+      <a href="products#range">All products</a>
       <a id="nextP" href="#"><span></span> →</a>
     </div>
   </div>
@@ -121,9 +121,9 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=103"></script>
-<script src="assets/turn.js?v=103"></script>
-<script src="assets/layout.js?v=103"></script>
+<script src="assets/products.js?v=104"></script>
+<script src="assets/turn.js?v=104"></script>
+<script src="assets/layout.js?v=104"></script>
 <script>
 const ALL=BOCCINI.products;
 const id=new URLSearchParams(location.search).get('id')||'am';
@@ -183,11 +183,11 @@ if(!REDUCED){ const pics=[...document.querySelectorAll('.spic img')]; addEventLi
 $('#ilist').innerHTML=pr.ingredients.map((x,i)=>`<li>${x}</li>`).join('');
 
 $('#pairs').innerHTML=pr.pairs.map(BOCCINI.byId.bind(BOCCINI)).filter(Boolean).map((q,i)=>BOCCINI.card(q,i)).join('');
-document.querySelectorAll('#enq1,#enq2').forEach(a=>a.href='contact.html?product='+pr.id);
+document.querySelectorAll('#enq1,#enq2').forEach(a=>a.href='contact?product='+pr.id);
 
 const prev=ALL[(idx-1+ALL.length)%ALL.length], next=ALL[(idx+1)%ALL.length];
-$('#prevP').href=`product.html?id=${prev.id}`; $('#prevP span').textContent=prev.name;
-$('#nextP').href=`product.html?id=${next.id}`; $('#nextP span').textContent=next.name;
+$('#prevP').href=`product?id=${prev.id}`; $('#prevP span').textContent=prev.name;
+$('#nextP').href=`product?id=${next.id}`; $('#nextP span').textContent=next.name;
 
 BOCCINI.reveal();
 </script>

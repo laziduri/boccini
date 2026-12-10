@@ -663,3 +663,7 @@ body:has(.shoot) .foot{margin-top:0}
 .apics .fimg{aspect-ratio:3/5}
 .apics .fpic.low{margin-top:120px}
 @media (max-width:900px){ .fhero .hpic{max-width:none;margin-top:30px} .apics{justify-content:start;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px} .apics .fpic.low{margin-top:50px} }
+/* About hero without the four-peels photo (removed 2026-12-11): the words on the left, the moving pearl backdrop fills the rest */
+.fhero{min-height:min(86vh,760px);display:flex;align-items:center}
+.fhero>.wrap{width:100%}
+@media (max-width:900px){ .fhero{min-height:72vh} }

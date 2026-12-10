@@ -7,22 +7,30 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=103">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=103">
-<script src="assets/cms-media.js?v=103"></script>
-<link rel="stylesheet" href="assets/motion.css?v=103">
+<link rel="stylesheet" href="assets/site.css?v=104">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=104">
+<script src="assets/cms-media.js?v=104"></script>
+<link rel="stylesheet" href="assets/motion.css?v=104">
 </head>
 <body data-page="home" data-nav-manual="1">
-<div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
-<script>/* preloader: a faded logo that fills in from left to right while the page loads, then the white screen lifts away */
-(function(){ const root=document.documentElement, el=document.getElementById('preload'), t0=Date.now(); let p=0, ready=false, t1=0, p1=0, over=false;
-  const finish=()=>{ if(over) return; over=true; el.style.setProperty('--p',1); root.classList.add('loaded'); };
+<div class="preload" id="preload" aria-hidden="true">
+  <div class="pl-num"><span id="plNum">0</span>%</div>
+  <div class="plogo"><span class="m"><b style="--i:0">B</b></span><span class="m"><b style="--i:1">O</b></span><span class="m"><b style="--i:2">C</b></span><span class="m"><b style="--i:3">C</b></span><span class="m"><b style="--i:4">I</b></span><span class="m"><b style="--i:5">N</b></span><span class="m"><i style="--i:6">I</i></span></div>
+</div>
+<script>/* preloader: the hero photo starts soft and comes into focus as the page loads, a small counter runs at the top,
+   the logo rises in letter by letter; once loaded the letters lift away and the hero (bottle, words) comes in underneath */
+(function(){ const root=document.documentElement, el=document.getElementById('preload'), num=document.getElementById('plNum'), t0=Date.now();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, MIN=still?200:1100, FILL=still?150:480;
+  let p=0, ready=false, t1=0, p1=0, over=false, sky=null;
+  const paint=()=>{ num.textContent=Math.round(p*100); sky=sky||document.getElementById('sky');
+    if(sky&&!still){ const q=1-p; sky.style.filter=q>0.002?`blur(${(24*q*q).toFixed(2)}px)`:''; sky.style.transform=q>0.002?`scale(${(1+0.06*q).toFixed(4)})`:''; } };
+  const finish=()=>{ if(over) return; over=true; p=1; paint(); root.classList.add('loaded'); };
   (function run(){ if(over) return;
-    if(!ready) p+=(0.82-p)*0.035;                                    // creeps along while things are still loading
-    else { const k=Math.min(1,(Date.now()-t1)/250); p=p1+(1-p1)*(1-Math.pow(1-k,3)); if(k>=1){ el.style.setProperty('--p',1); setTimeout(finish,60); return; } }
-    el.style.setProperty('--p',p.toFixed(4)); requestAnimationFrame(run); })();
-  const done=()=>setTimeout(()=>{ ready=true; t1=Date.now(); p1=p; },Math.max(0,300-(Date.now()-t0)));
-  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(finish,3000);
+    if(!ready) p+=(0.86-p)*0.03;                                     // creeps along while things are still loading
+    else { const k=Math.min(1,(Date.now()-t1)/FILL); p=p1+(1-p1)*(1-Math.pow(1-k,3)); if(k>=1){ finish(); return; } }
+    paint(); requestAnimationFrame(run); })();
+  const done=()=>setTimeout(()=>{ ready=true; t1=Date.now(); p1=p; },Math.max(0,MIN-(Date.now()-t0)));
+  if(document.readyState==='complete') done(); else addEventListener('load',done); setTimeout(finish,3500);
   addEventListener('pageshow',e=>{ if(e.persisted) finish(); }); })();</script>
 
 <!-- ============ TOP: lens intro, opening onto the peel shelf ============ -->
@@ -41,7 +49,7 @@
         <div class="trust"><span class="faces3" aria-hidden="true"><img src="assets/people/face-1.jpg?v=1" alt=""><img src="assets/people/face-2.jpg?v=1" alt=""><img src="assets/people/face-3.jpg?v=1" alt=""></span><span>Trusted by clinics and skin professionals</span></div>
         <h1>The peel without<br>the downtime.</h1>
         <p class="tsub">Professional resurfacing, engineered so skin carries on as normal. No recovery days to plan around.</p>
-        <div class="tcta"><a class="btn tc-main" href="products.html">Find your peel <span>→</span></a><button class="btn tc-alt" id="explore" type="button">How it works</button></div>
+        <div class="tcta"><a class="btn tc-main" href="products">Find your peel <span>→</span></a><button class="btn tc-alt" id="explore" type="button">How it works</button></div>
       </div>
 
     </div>
@@ -55,7 +63,7 @@
     </div>
 
     <div class="wall" id="wall">
-      <div class="whead"><h2>Our best sellers.</h2><a href="products.html">All products <span>→</span></a></div>
+      <div class="whead"><h2>Our best sellers.</h2><a href="products">All products <span>→</span></a></div>
       <div class="wcols" id="wcols"></div>
     </div>
 
@@ -81,7 +89,7 @@
         <div class="pf l" style="--y:.52"><b>Probiotic ferment lysates</b><span>Improves overall resilience</span></div>
         <div class="pf r" style="--y:.52"><b>Post-treatment recovery</b><span>Particularly after peels or laser</span></div>
       </div>
-      <a class="btn solid pdgo" id="pdgo" href="product.html?id=pdrn">Read about Lumina PDRN <span>→</span></a>
+      <a class="btn solid pdgo" id="pdgo" href="product?id=pdrn">Read about Lumina PDRN <span>→</span></a>
     </div>
   </div>
 </section>
@@ -110,14 +118,14 @@
   <div class="shoot-cta">
     <h2 class="rv">Bring our best sellers into your treatment room.</h2>
     <p class="rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
-    <div class="shoot-btns rv d2"><a class="btn solid" href="contact.html">Enquire <span>→</span></a><a class="btn shoot-wa" id="ctaWa" href="https://wa.me/6588778133?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Boccini." target="_blank" rel="noopener">WhatsApp us</a></div>
+    <div class="shoot-btns rv d2"><a class="btn solid" href="contact">Enquire <span>→</span></a><a class="btn shoot-wa" id="ctaWa" href="https://wa.me/6588778133?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Boccini." target="_blank" rel="noopener">WhatsApp us</a></div>
   </div>
 </section>
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=103"></script>
-<script src="assets/layout.js?v=103"></script>
+<script src="assets/products.js?v=104"></script>
+<script src="assets/layout.js?v=104"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,7 +185,7 @@ function drawBottle(it,theta){
 }
 
 /* ---------- the peel wall: four lined columns the bottles open into ---------- */
-$('wcols').innerHTML=PRODUCTS.map(p=>`<a class="wcol" href="product.html?id=${p.id}"><i class="wsh"></i><span class="wname">${BOCCINI.fullName(p)}</span><span class="wsub">${p.suited.slice(0,2).join(', ')}</span></a>`).join('');
+$('wcols').innerHTML=PRODUCTS.map(p=>`<a class="wcol" href="product?id=${p.id}"><i class="wsh"></i><span class="wname">${BOCCINI.fullName(p)}</span><span class="wsub">${p.suited.slice(0,2).join(', ')}</span></a>`).join('');
 const WCOL=[...document.querySelectorAll('.wcol')];
 WCOL.forEach((c,i)=>{ c._fly=HB[i].cv; });                    // a click sends this column's bottle flying into its product page
 

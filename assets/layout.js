@@ -9,20 +9,20 @@
   const on=k=>page===k?' on':'';
   document.body.insertAdjacentHTML('afterbegin',`
 <header class="topnav${page==='home'?' dark':''}" id="topnav">
-  <a class="brand" href="index.html">BOCCIN<i>I</i></a>
-  <nav class="pills"><a class="${on('products').trim()}" href="products.html">Products</a><a class="${on('about').trim()}" href="about.html">About us</a><a class="${on('blog').trim()}" href="blog.html">Blog</a><a class="hot" href="contact.html">Enquire</a></nav>
+  <a class="brand" href="/">BOCCIN<i>I</i></a>
+  <nav class="pills"><a class="${on('products').trim()}" href="products">Products</a><a class="${on('about').trim()}" href="about">About us</a><a class="${on('blog').trim()}" href="blog">Blog</a><a class="hot" href="contact">Enquire</a></nav>
 </header>`);
-  const link=p=>`<li><a href="product.html?id=${p.id}">${BOCCINI.fullName(p)}</a></li>`;
+  const link=p=>`<li><a href="product?id=${p.id}">${BOCCINI.fullName(p)}</a></li>`;
   const slot=document.getElementById('footer');
   if(slot) slot.outerHTML=`
 <footer class="foot">
   <div class="foot-cols">
-    <div class="foot-brand"><a class="brand" href="index.html">BOCCIN<i>I</i></a><p>A bottle of choice. Precision skincare, designed for the right moment.</p>
+    <div class="foot-brand"><a class="brand" href="/">BOCCIN<i>I</i></a><p>A bottle of choice. Precision skincare, designed for the right moment.</p>
       <address class="foot-contact"><a href="tel:${C.tel}">${C.phone}</a><a href="mailto:${C.email}">${C.email}</a><span>${C.address}</span></address>
-      <a class="btn" href="contact.html">Enquire <span>→</span></a></div>
+      <a class="btn" href="contact">Enquire <span>→</span></a></div>
     <div><h4>Dewy Peel</h4><ul>${P.filter(p=>p.shelf).map(link).join('')}</ul></div>
-    <div><h4>More products</h4><ul>${P.filter(p=>!p.shelf).map(link).join('')}<li><a href="products.html#range">All products</a></li></ul></div>
-    <div><h4>Boccini</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About us</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Enquire</a></li></ul></div>
+    <div><h4>More products</h4><ul>${P.filter(p=>!p.shelf).map(link).join('')}<li><a href="products#range">All products</a></li></ul></div>
+    <div><h4>Boccini</h4><ul><li><a href="/">Home</a></li><li><a href="products">Products</a></li><li><a href="about">About us</a></li><li><a href="blog">Blog</a></li><li><a href="contact">Enquire</a></li></ul></div>
   </div>
   <div class="foot-base"><span>© 2026 Boccini. All rights reserved.</span><span>A bottle of choice</span></div>
 </footer>`;
@@ -41,7 +41,7 @@
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     if(a.target&&a.target!=='_self') return; const href=a.getAttribute('href'); if(!href||href.startsWith('#')||/^(mailto|tel|https?:)/i.test(href)) return;
-    if(/product\.html\?id=/.test(href)) return;                       // handled by the bottle flight
+    if(/product(\.html)?\?id=/.test(href)) return;                       // handled by the bottle flight
     const url=new URL(href,location.href); if(url.origin!==location.origin) return;
     if(url.pathname===location.pathname&&url.search===location.search){ return; }
     e.preventDefault(); if(REDUCED){ location.href=url.href; return; }
@@ -65,14 +65,14 @@
         veil.style.opacity=1; fadeEl.style.opacity=1;
         img.style.transition=`transform ${FLY_MS}ms ${FLY_EASE}`; img.style.transform='none';
       }));
-      setTimeout(()=>{ location.href=`product.html?id=${p.id}&from=hero`; }, FLY_MS+40);
+      setTimeout(()=>{ location.href=`product?id=${p.id}&from=hero`; }, FLY_MS+40);
     };
     (img.decode?img.decode():Promise.resolve()).then(start,start);
     return true;
   };
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
-    const a=e.target.closest('a[href*="product.html?id="]'); if(!a) return;
+    const a=e.target.closest('a[href*="product?id="]'); if(!a) return;
     const p=BOCCINI.byId(new URL(a.href,location.href).searchParams.get('id')), src=a._fly||a.querySelector('.ph img');
     if(p&&src&&BOCCINI.fly(p,src)) e.preventDefault();
   });

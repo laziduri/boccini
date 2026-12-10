@@ -7,11 +7,11 @@
 <title>Boccini — Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=103">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=103">
-<script src="assets/cms-media.js?v=103"></script>
-<link rel="stylesheet" href="assets/motion.css?v=103">
-<link rel="prefetch" href="product.html">
+<link rel="stylesheet" href="assets/site.css?v=104">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=104">
+<script src="assets/cms-media.js?v=104"></script>
+<link rel="stylesheet" href="assets/motion.css?v=104">
+<link rel="prefetch" href="product">
 </head>
 <body data-page="products" data-nav-manual="1">
 
@@ -79,14 +79,14 @@
   <div class="pctext">
     <h2 class="rv">Bring Boccini into your treatment room.</h2>
     <p class="rv d1">Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
-    <a class="btn solid rv d2" href="contact.html">Enquire <span>→</span></a>
+    <a class="btn solid rv d2" href="contact">Enquire <span>→</span></a>
   </div>
 </section>
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=103"></script>
-<script src="assets/layout.js?v=103"></script>
+<script src="assets/products.js?v=104"></script>
+<script src="assets/layout.js?v=104"></script>
 <script>
 const ALL=BOCCINI.products, PRODUCTS=[...ALL.filter(p=>p.shelf), ...ALL.filter(p=>p.kind==='vial'&&!p.shelf)];   // the four peels, then the PDRN booster
 // label band metrics measured on the 1400x2200 source PNGs
@@ -190,7 +190,7 @@ function setText(a){
     $('series').textContent=pr.series; $('name').textContent=pr.name; $('desc').textContent=pr.short;
     $('s1').textContent=pr.spec1; $('s2').textContent=pr.spec2;
     document.querySelector('#specs .dt').style.display=pr.tag?'':'none';      // only the peels carry the no-downtime line
-    $('go').href=`product.html?id=${pr.id}`;
+    $('go').href=`product?id=${pr.id}`;
     setChips(pr);
     fx.forEach(e=>e.classList.remove('out')); shelf.classList.remove('swap');
   }, first?60:260);
@@ -231,7 +231,7 @@ function openProduct(){
     it.el.style.transform=`translate(0px,${pz.top-r.top}px) scale(${pz.H/r.height})`;
     hex.style.transform='translate(-50%,-50%) translateY(7vh) scale(1.2)';
   }));
-  const go=()=>{ location.href=`product.html?id=${pr.id}&from=hero`; };
+  const go=()=>{ location.href=`product?id=${pr.id}&from=hero`; };
   if(REDUCED) go(); else setTimeout(go, OPEN_MS+40);
 }
 function resetOpening(){

@@ -240,12 +240,27 @@
 }
 
 /* ---------- preloader (home): a small faded logo that fills in from left to right as the page loads ---------- */
-.preload{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.7,0,.2,1),visibility 0s linear .4s}
-html.loaded .preload{transform:translateY(-100%);visibility:hidden;pointer-events:none}
-.preload .plogo{position:relative;animation:plogoIn .5s ease both;font-family:var(--logo);font-weight:420;font-size:clamp(17px,1.55vw,23px);letter-spacing:.3em;color:var(--ink);--ls:.3em;white-space:nowrap}
-.preload .plogo span{display:block;padding-left:.3em}
-.preload .pl-dim{opacity:.16}
-.preload .pl-fill{position:absolute;inset:0;clip-path:inset(-40% calc((100% - .3em) * (1 - var(--p,0))) -40% 0)}
+/* replaced 2026-12-11: no white screen any more. The hero photo itself is the loader (blurred into focus by the script),
+   with a small counter at the top and the logo rising in letter by letter, then lifting away as the hero arrives */
+.preload{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;
+  background:rgba(8,16,44,.22);transition:background .9s ease,visibility 0s linear 1.1s}
+html.loaded .preload{background:rgba(8,16,44,0);visibility:hidden}
+.preload .pl-num{position:absolute;top:26px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;opacity:.75;transition:opacity .4s ease}
+html.loaded .preload .pl-num{opacity:0}
+.preload .plogo{display:flex;gap:.3em;font-family:var(--logo);font-weight:420;font-size:clamp(20px,2vw,30px);line-height:1;white-space:nowrap;--ls:0px}
+.preload .plogo .m{display:block;overflow:hidden;padding:.32em 0 .12em;margin:-.32em 0 -.12em}
+.preload .plogo b,.preload .plogo i{display:block;font-weight:inherit;transform:translateY(115%);animation:plUp .9s cubic-bezier(.22,1,.36,1) calc(.08s + var(--i)*.07s) forwards}
+.preload .plogo i::before{background:#ff5a4e}
+html.loaded .preload .plogo b,html.loaded .preload .plogo i{animation:plOut .7s cubic-bezier(.7,0,.3,1) calc(var(--i)*.04s) both}
+@keyframes plUp{to{transform:none}}
+@keyframes plOut{from{transform:none}to{transform:translateY(-115%)}}
+/* the hero bottle glides up into place as the logo leaves; the nav fades in with it */
+@media (prefers-reduced-motion:no-preference){
+  body[data-page="home"] .hb{transform:translateY(55vh);opacity:0;transition:transform 1.4s cubic-bezier(.22,1,.36,1) .2s,opacity .9s ease .2s}
+  html.loaded body[data-page="home"] .hb{transform:none;opacity:1}
+}
+html:not(.loaded) body[data-page="home"] .topnav{opacity:0}
+@media (prefers-reduced-motion:reduce){ .preload .plogo b,.preload .plogo i{animation:none;transform:none} }
 @keyframes plogoIn{from{opacity:0}to{opacity:1}}
 
 /* hero copy: trust line, headline, subheading and buttons as one group */
@@ -366,3 +381,5 @@ html.loaded .t0 .tcta{transition-delay:.95s}
 @media (max-width:760px){ .wbgs::after{background:radial-gradient(70vw 22vh at 45% 63%,rgba(255,255,255,.82),rgba(255,255,255,.4) 60%,rgba(255,255,255,0) 100%)} }
 /* products shelf: no floating benefit badges and no hexagon outline behind the bottles (removed 2026-12-11) */
 .shelf .hex,.shelf .orbit{display:none}
+/* PDRN: no connector lines between the features and the bottle (removed 2026-12-11) */
+.pf::after{display:none}
