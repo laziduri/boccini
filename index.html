@@ -7,22 +7,21 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=104">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=104">
-<script src="assets/cms-media.js?v=104"></script>
-<link rel="stylesheet" href="assets/motion.css?v=104">
+<link rel="stylesheet" href="assets/site.css?v=105">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=105">
+<script src="assets/cms-media.js?v=105"></script>
+<link rel="stylesheet" href="assets/motion.css?v=105">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true">
-  <div class="pl-num"><span id="plNum">0</span>%</div>
   <div class="plogo"><span class="m"><b style="--i:0">B</b></span><span class="m"><b style="--i:1">O</b></span><span class="m"><b style="--i:2">C</b></span><span class="m"><b style="--i:3">C</b></span><span class="m"><b style="--i:4">I</b></span><span class="m"><b style="--i:5">N</b></span><span class="m"><i style="--i:6">I</i></span></div>
 </div>
-<script>/* preloader: the hero photo starts soft and comes into focus as the page loads, a small counter runs at the top,
+<script>/* preloader: the hero photo starts soft and comes into focus as the page loads,
    the logo rises in letter by letter; once loaded the letters lift away and the hero (bottle, words) comes in underneath */
-(function(){ const root=document.documentElement, el=document.getElementById('preload'), num=document.getElementById('plNum'), t0=Date.now();
+(function(){ const root=document.documentElement, el=document.getElementById('preload'), t0=Date.now();
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches, MIN=still?200:1100, FILL=still?150:480;
   let p=0, ready=false, t1=0, p1=0, over=false, sky=null;
-  const paint=()=>{ num.textContent=Math.round(p*100); sky=sky||document.getElementById('sky');
+  const paint=()=>{ sky=sky||document.getElementById('sky');
     if(sky&&!still){ const q=1-p; sky.style.filter=q>0.002?`blur(${(24*q*q).toFixed(2)}px)`:''; sky.style.transform=q>0.002?`scale(${(1+0.06*q).toFixed(4)})`:''; } };
   const finish=()=>{ if(over) return; over=true; p=1; paint(); root.classList.add('loaded'); };
   (function run(){ if(over) return;
@@ -124,8 +123,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=104"></script>
-<script src="assets/layout.js?v=104"></script>
+<script src="assets/products.js?v=105"></script>
+<script src="assets/layout.js?v=105"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;

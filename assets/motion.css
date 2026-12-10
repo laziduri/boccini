@@ -241,12 +241,10 @@
 
 /* ---------- preloader (home): a small faded logo that fills in from left to right as the page loads ---------- */
 /* replaced 2026-12-11: no white screen any more. The hero photo itself is the loader (blurred into focus by the script),
-   with a small counter at the top and the logo rising in letter by letter, then lifting away as the hero arrives */
+   with the logo rising in letter by letter, then lifting away as the hero arrives */
 .preload{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;
   background:rgba(8,16,44,.22);transition:background .9s ease,visibility 0s linear 1.1s}
 html.loaded .preload{background:rgba(8,16,44,0);visibility:hidden}
-.preload .pl-num{position:absolute;top:26px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;opacity:.75;transition:opacity .4s ease}
-html.loaded .preload .pl-num{opacity:0}
 .preload .plogo{display:flex;gap:.3em;font-family:var(--logo);font-weight:420;font-size:clamp(20px,2vw,30px);line-height:1;white-space:nowrap;--ls:0px}
 .preload .plogo .m{display:block;overflow:hidden;padding:.32em 0 .12em;margin:-.32em 0 -.12em}
 .preload .plogo b,.preload .plogo i{display:block;font-weight:inherit;transform:translateY(115%);animation:plUp .9s cubic-bezier(.22,1,.36,1) calc(.08s + var(--i)*.07s) forwards}
