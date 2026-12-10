@@ -8,9 +8,9 @@
 <script>if(new URLSearchParams(location.search).has('from')) document.documentElement.classList.add('from-hero');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=101">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=101">
-<script src="assets/cms-media.js?v=101"></script>
+<link rel="stylesheet" href="assets/site.css?v=102">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=102">
+<script src="assets/cms-media.js?v=102"></script>
 </head>
 <body data-page="product">
 
@@ -121,9 +121,9 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=101"></script>
-<script src="assets/turn.js?v=101"></script>
-<script src="assets/layout.js?v=101"></script>
+<script src="assets/products.js?v=102"></script>
+<script src="assets/turn.js?v=102"></script>
+<script src="assets/layout.js?v=102"></script>
 <script>
 const ALL=BOCCINI.products;
 const id=new URLSearchParams(location.search).get('id')||'am';
@@ -173,7 +173,7 @@ $('#apply').textContent=pr.apply;
 const PIC={ pdrn:['campaign/pdrn',35,1,'A woman holding Lumina PDRN against her cheek'], am:['campaign/am',40,1,'A woman holding Dewy Peel AM Pro beside her jaw'], sb:['campaign/sb',30,1,'A woman holding Dewy Peel SB Pro beside her temple'],
   el:['campaign/el',45,1,'A woman holding Dewy Peel EL Pro in both hands'], or:['campaign/or',45,1,'A woman balancing Dewy Peel OR Pro on her palm'],
   spirulina:['people/glow-1',24,0,'Close-up of a woman with healthy, dewy skin'], hyocean:['people/glow-2',24,0,'Close-up of a woman with healthy, dewy skin'] }[pr.id];
-$('#st1').src=`assets/${PIC[0]}.jpg?v=3`; $('#st1').style.objectPosition=`50% ${PIC[1]}%`; $('#st1').alt=PIC[3];
+$('#st1').src=`assets/${PIC[0]}.jpg?v=5`; $('#st1').style.objectPosition=`50% ${PIC[1]}%`; $('#st1').alt=PIC[3];
 $('#st1').closest('.srow').classList.toggle('tall',!!PIC[2]);
 $('#st2').src=pr.kind==='jar'?'assets/story/mask.jpg':'assets/story/treat.jpg'; $('#st2').alt=pr.kind==='jar'?'A therapist smoothing a gel mask over a client\'s face':'A therapist applying a clear solution to a client\'s cheek with a brush';
 $('#whoList').innerHTML=pr.suited.map(x=>`<li>${x}</li>`).join('');

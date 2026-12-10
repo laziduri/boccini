@@ -7,10 +7,10 @@
 <title>Boccini — The peel without the downtime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=101">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=101">
-<script src="assets/cms-media.js?v=101"></script>
-<link rel="stylesheet" href="assets/motion.css?v=101">
+<link rel="stylesheet" href="assets/site.css?v=102">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=102">
+<script src="assets/cms-media.js?v=102"></script>
+<link rel="stylesheet" href="assets/motion.css?v=102">
 </head>
 <body data-page="home" data-nav-manual="1">
 <div class="preload" id="preload" aria-hidden="true"><div class="plogo"><span class="pl-dim">BOCCIN<i>I</i></span><span class="pl-fill">BOCCIN<i>I</i></span></div></div>
@@ -116,8 +116,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=101"></script>
-<script src="assets/layout.js?v=101"></script>
+<script src="assets/products.js?v=102"></script>
+<script src="assets/layout.js?v=102"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -236,7 +236,7 @@ function intro(t,now){
   // lead bottle: bob gently in the hero, turn once on the way down, blurred until the second statement
   const bob=REDUCED?0:Math.sin(T*1.15)*11*hero, sway=REDUCED?0:Math.sin(T*0.8)*0.20*hero;
   const bx=lerp(P0.x,P2.x,a), by=lerp(P0.y,P2.y,a)+Math.sin(Math.PI*a)*H*0.07+bob, bh=lerp(P0.h,P2.h,a);
-  const blur=20*a*(1-ease(seg(t,.44,.52)));
+  const blur=6*a*(1-ease(seg(t,.44,.52)));
   const dx=(mob?.19:.076)*Wd, shift=(mob?.285:.07)*Wd, grp=1-(mob?0:.16)*f;
   const pr=pin.getBoundingClientRect();
   HB.forEach((it,i)=>{
