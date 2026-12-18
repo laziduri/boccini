@@ -13,7 +13,8 @@ const jobs = [];
 // 1. Bottles (transparent WebP, 1400x2200 originals). Two smaller sizes:
 //    -360  for product cards (shown at 180x284) and the home "vs" row (55x86)
 //    -700  for the /products 3D shelf canvas (drawn at 700x1100) and product pages on phones
-const bottles = ["am", "sb", "el", "or", "pdrn", "spirulina", "hyocean"];
+const bottles = ["am", "sb", "el", "or", "pdrn", "spirulina", "hyocean",
+  "hydrating", "radiance", "hydromask", "cleanser", "marine", "azulene", "neugel"];
 for (const id of bottles) {
   const src = `assets/bottles/${id}.webp`;
   if (!existsSync(src)) { console.warn("missing", src); continue; }

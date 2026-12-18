@@ -116,7 +116,104 @@ window.BOCCINI = {
       apply:'Apply as a mask after a peel or booster to rehydrate and support the barrier.',
       spec1:'Dehydrated · Dry', spec2:'Hydrolyzed Collagen',
       pairs:['pdrn','am','el']
+    },
+    {
+      id:'hydrating', no:'08', kind:'vial', shelf:false, bg:'am', pic:'people/glow-2',
+      cat:'skin-boosters', seoTitle:'Lumina Ultra Hydrating Skin Booster | Boccini',
+      seoDesc:'Barrier hydration concentrate with beta-glucan, 5 centella extracts, hyaluronate and panthenol. For dry, sensitive skin; start a week before MTS or peels.',
+      benefits:[['drop','Deep hydration'],['shield','Barrier defence'],['waves','Elasticity']],
+      series:'Lumina', line:'Lumina Skin Booster', name:'Ultra Hydrating', title:'Lumina Skin Booster — Ultra Hydrating',
+      accent:'#3f7fd0', size:'30ml', isNew:true,
+      short:'A barrier hydration concentrate that replenishes moisture, soothes reactivity and prepares skin for procedures.',
+      long:'A barrier-reinforcing hydration concentrate formulated to replenish moisture and strengthen the skin’s natural defences. Infused with beta-glucan and a centella complex, it soothes reactivity and improves elasticity, for a healthy, nourished complexion.',
+      suited:['Dry skin','Sensitive skin'],
+      ingredients:['Beta-Glucan','5 Centella Extracts','Sodium Hyaluronate','Panthenol'],
+      feel:'Plump, comfortable and deeply hydrated',
+      apply:'Apply evenly after toning. Suitable for use alongside MTS treatments. With consistent use it builds skin resilience over time; for best results, begin one week before MTS, peels or laser to prepare the skin.',
+      spec1:'Dry · Sensitive', spec2:'Beta-Glucan + Centella',
+      pairs:['pdrn','am','hydromask']
+    },
+    {
+      id:'radiance', no:'09', kind:'vial', shelf:false, bg:'el', pic:'people/glow-1',
+      cat:'skin-boosters', seoTitle:'Lumina Radiance Brightening Skin Booster | Boccini',
+      seoDesc:'Antioxidant brightening concentrate with pomegranate seed, niacinamide, dragon fruit and loquat. Targets dullness and pigmentation. 30 ml, pro and retail.',
+      benefits:[['shield','Antioxidant'],['sun','Even tone'],['sparkle','Clarity']],
+      series:'Lumina', line:'Lumina Skin Booster', name:'Radiance Brightening', title:'Lumina Skin Booster — Radiance Brightening',
+      accent:'#d0344f', size:'30ml', isNew:true,
+      short:'An antioxidant brightening concentrate that targets dullness and pigmentation and restores clarity.',
+      long:'An antioxidant-rich brightening concentrate formulated to target dullness and pigmentation. Infused with pomegranate seed extract and niacinamide, it helps counter oxidative damage, prevent hyperpigmentation and restore clarity, for brighter, more luminous skin.',
+      suited:['Dull skin','Hyperpigmentation'],
+      ingredients:['Punica Granatum (Pomegranate) Seed Extract','Niacinamide','Hylocereus Undatus (Dragon Fruit) Fruit Extract','Eriobotrya Japonica (Loquat) Leaf Extract'],
+      feel:'Brighter, clearer and more luminous',
+      apply:'Apply evenly after toning. Suitable for use alongside MTS treatments, and pairs well with a brightening peel protocol.',
+      spec1:'Dull · Pigmentation', spec2:'Pomegranate + Niacinamide',
+      pairs:['or','pdrn','spirulina']
+    },
+    {
+      id:'hydromask', no:'10', kind:'sheet', shelf:false, bg:'hyocean', pic:'people/glow-2',
+      cat:'facial-masks', seoTitle:'Bifida Peptide Hydro Mask: Recovery Sheet Mask | Boccini',
+      seoDesc:'Coconut-pulp recovery sheet mask with beta-glucan, 5 algae extracts and lactobacillus ferment. Hydrates and soothes after MTS, water light, laser or peels.',
+      benefits:[['drop','Intense hydration'],['leaf','Soothing'],['pulse','Recovery']],
+      series:'Mask', line:'Treatment Mask', name:'Bifida Peptide Hydro Mask', title:'Bifida Peptide Hydro Mask',
+      accent:'#9a7fc4', size:'30ml', isNew:true,
+      short:'A coconut-pulp recovery sheet mask for rapid restoration after procedures.',
+      long:'A functional coconut-pulp sheet mask formulated for rapid skin restoration. Beta-glucan, algae extracts and lactobacillus ferment lysate deliver intense hydration, soothe the skin and strengthen the barrier, leaving it calm, replenished and deeply restored.',
+      suited:['Sensitive skin','Dry skin','Heat-stressed skin'],
+      ingredients:['Beta-Glucan','5 Algae Extracts','Lactobacillus Ferment Lysate','Centella Asiatica Extract','Panthenol'],
+      feel:'Calm, replenished and deeply restored',
+      apply:'Apply for 10 to 20 minutes after MTS, water light, laser or chemical peels, or on skin stressed by heat or dryness. Also helps the absorption of serums applied beforehand.',
+      spec1:'Post-procedure · Dry', spec2:'Beta-Glucan + Algae',
+      pairs:['pdrn','hydrating','am']
+    },
+    {
+      id:'cleanser', no:'11', kind:'bottle', shelf:false, bg:'sb', pic:'people/glow-1',
+      cat:'treatment-essentials', seoTitle:'Active Soothing Cleanser: Professional Foam Wash | Boccini',
+      seoDesc:'Gentle foam cleanser with artemisia, witch hazel, sophora and tea tree. Cleans without stripping the barrier, controls oil, calms. 1000 ml, all skin types.',
+      benefits:[['layers','Deep cleansing'],['oil','Oil control'],['leaf','Calming']],
+      series:'Treatment Essentials', line:'Treatment Essentials', name:'Active Soothing Cleanser', title:'Active Soothing Cleanser',
+      accent:'#5aa88a', size:'1000ml', isNew:true,
+      short:'A gentle, cloud-like foam that purifies without disrupting the barrier, controls oil and calms.',
+      long:'A gentle, cloud-like foaming cleanser formulated to purify thoroughly without disrupting the skin barrier. Powered by artemisia, witch hazel and tea tree extracts, it delivers essential antibacterial and anti-inflammatory benefits while regulating oil and calming the skin.',
+      suited:['All skin types','Oily skin','Dry skin'],
+      ingredients:['Artemisia Capillaris Extract','Hamamelis Virginiana (Witch Hazel) Leaf Extract','Sophora Flavescens Root Extract','Melaleuca Alternifolia (Tea Tree) Extract'],
+      feel:'Clean, fresh and comfortable, never tight',
+      apply:'Use as the first cleansing step in professional treatments for all skin types, or as part of an at-home routine. Well suited to both oily and dry skin.',
+      spec1:'All skin types', spec2:'Artemisia + Tea Tree',
+      pairs:['marine','am','pdrn']
+    },
+    {
+      id:'marine', no:'12', kind:'bottle', shelf:false, bg:'hyocean', pic:'people/glow-2',
+      cat:'treatment-essentials', seoTitle:'Marine Soft Skin: Mineral Marine Toner, 1000 ml | Boccini',
+      seoDesc:'Mineral marine toner with sea water, ceramide NP, panthenol and algae. Rebalances pH and hydrates; also a soothing wet compress for sensitive or sun-stressed skin.',
+      benefits:[['layers','pH balance'],['drop','Hydration'],['waves','Minerals']],
+      series:'Treatment Essentials', line:'Treatment Essentials', name:'Marine Soft Skin', title:'Marine Soft Skin',
+      accent:'#2a9bc4', size:'1000ml', isNew:true,
+      short:'A mineral marine toner that rebalances pH, hydrates and calms sensitive skin.',
+      long:'A mineral-rich marine toner formulated to hydrate and restore the skin’s natural pH balance. Infused with sea water, ceramide NP and marine algae extracts, it delivers essential minerals and trace elements that support a healthy, resilient complexion.',
+      suited:['All skin types','Sensitive skin'],
+      ingredients:['Sea Water','Ceramide NP','Panthenol','Marine Algae Extracts'],
+      feel:'Balanced, refreshed and softly hydrated',
+      apply:'Apply daily after cleansing to rebalance skin pH. For sensitive, sun-stressed or damaged skin, or during seasonal changes, apply as a wet compress with gauze or a cotton pad. Can also be used as a hydrating mist or mixed with a soft mask powder.',
+      spec1:'All skin types', spec2:'Sea Water + Ceramide NP',
+      pairs:['cleanser','hyocean','pdrn']
+    },
+    {
+      id:'azulene', no:'13', kind:'bottle', shelf:false, bg:'am', pic:'people/glow-1',
+      cat:'treatment-essentials', seoTitle:'Dewy Glow Azulene Gel: Cooling Soothing Gel | Boccini',
+      seoDesc:'Cooling gel with guaiazulene, ectoin, 6 centella extracts and chamomile. Calms sensitive, heat-stressed skin; a cooling mask after laser or sun. 1000 ml.',
+      benefits:[['drop','Rapid cooling'],['leaf','Soothing'],['shield','Barrier support']],
+      series:'Treatment Essentials', line:'Treatment Essentials', name:'Dewy Glow Azulene Gel', title:'Dewy Glow Azulene Gel',
+      accent:'#3f6fb0', size:'1000ml', isNew:true,
+      short:'A cooling, fast-acting gel that calms reactive skin after laser or sun.',
+      long:'A cooling, fast-acting soothing gel formulated to calm reactive skin and reinforce the barrier. Enriched with guaiazulene, ectoin and a centella complex, it rapidly soothes sensitivity while supporting the skin’s regeneration, for a cool, calm and comfortable complexion.',
+      suited:['Sensitive skin','Heat-stressed skin','Acne-prone skin'],
+      ingredients:['Guaiazulene','Ectoin','6 Centella Extracts','Chamomilla Recutita (Chamomile) Flower Extract'],
+      feel:'Cool, calm and comfortable',
+      apply:'Apply evenly after cleansing and toning. Ideal as a cooling, hydrating mask after laser treatment or sun exposure. Can also be used as a leave-on overnight mask or as an ultrasonic gel during treatments.',
+      spec1:'Sensitive · Heat-stressed', spec2:'Guaiazulene + Ectoin',
+      pairs:['hydromask','marine','pdrn']
     }
+
   ],
 
   /* thin line icons, 48x48 viewBox, stroke uses currentColor */
@@ -135,7 +232,7 @@ window.BOCCINI = {
     sun:'<circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>'
   },
   icon(name){ return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${this.icons[name]||''}</svg>`; },
-  fullName(p){ return p.kind==='jar' ? p.name : `${p.series} ${p.name}`; },
+  fullName(p){ return p.kind==='vial' ? `${p.series} ${p.name}` : p.name; },
   card(p,i=0,extra=''){ return `
   <a class="card rv ${p.kind} ${extra} d${i%4}" href="product?id=${p.id}">
     <div class="pic"><span class="ph"><img src="${this.image(p,360)}" width="360" height="566" alt="${p.title}" loading="lazy" decoding="async"></span></div>
