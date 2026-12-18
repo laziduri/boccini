@@ -2,7 +2,7 @@
 (function(){
   const page=document.body.dataset.page||'', P=BOCCINI.products;
   // contact details (Astera Skin Ventures), used by the footer, the Enquire page and the WhatsApp button
-  const C=BOCCINI.CONTACT={ email:'Asteraskinventures@gmail.com', phone:'+65 8877 8133', tel:'+6588778133', wa:'6588778133',
+  const C=BOCCINI.CONTACT={ email:'enquiry@astera.com.sg', phone:'+65 8877 8133', tel:'+6588778133', wa:'6588778133',
     address:'2 Jurong East Street 21, #04-13A, IMM Building, Singapore 609601',
     waText:'Hi, I would like to enquire about Boccini.' };
   C.waUrl=`https://wa.me/${C.wa}?text=${encodeURIComponent(C.waText)}`;
