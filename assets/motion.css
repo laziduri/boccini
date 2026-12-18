@@ -392,3 +392,10 @@ html.loaded .t0 .trust>span:last-child{transition-delay:.2s}
 html.loaded .t0 h1{transition-delay:.25s}
 html.loaded .t0 .tsub{transition-delay:.38s}
 html.loaded .t0 .tcta{transition-delay:.48s}
+
+/* Speed fix 2 (Dec 2026): the hero photo still opens soft and comes into focus, but as one CSS transition
+   the GPU runs, instead of a blur repainted from script on every frame while the page loads. */
+@media (prefers-reduced-motion: no-preference){
+  body[data-page="home"] .sky{transition:filter .55s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  html:not(.loaded):not(.pl-skip) body[data-page="home"] .sky{filter:blur(14px);transform:scale(1.05);will-change:filter,transform}
+}

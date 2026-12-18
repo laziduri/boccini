@@ -17,10 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=109">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=109">
-<script src="assets/cms-media.js?v=109"></script>
-<link rel="stylesheet" href="assets/motion.css?v=109">
+<link rel="preload" as="image" href="assets/hero/bg-1.jpg?v=3" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=110">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=110">
+<script src="assets/cms-media.js?v=110"></script>
+<link rel="stylesheet" href="assets/motion.css?v=110">
 <script type="application/ld+json" id="org-ld">
 {
  "@context": "https://schema.org",
@@ -94,16 +95,12 @@
   let again=false; try{ again=sessionStorage.getItem('bpl')==='1'; sessionStorage.setItem('bpl','1'); }catch(e){}
   if(again) root.classList.add('pl-skip');
   const MIN=(still||again)?0:600, FILL=(still||again)?0:320, CAP=1500;
-  let p=0, ready=false, t1=0, p1=0, over=false, sky=null;
-  const paint=()=>{ sky=sky||document.getElementById('sky');
-    if(sky&&!still){ const q=1-p; sky.style.filter=q>0.002?`blur(${(24*q*q).toFixed(2)}px)`:''; sky.style.transform=q>0.002?`scale(${(1+0.06*q).toFixed(4)})`:''; } };
-  const finish=()=>{ if(over) return; over=true; p=1; paint(); root.classList.add('loaded'); };
-  (function run(){ if(over) return;
-    if(!ready) p+=(0.86-p)*0.06;                                     // creeps along while the page gets ready
-    else { const k=FILL?Math.min(1,(Date.now()-t1)/FILL):1; p=p1+(1-p1)*(1-Math.pow(1-k,3)); if(k>=1){ finish(); return; } }
-    paint(); requestAnimationFrame(run); })();
+  // Speed fix 2 (Dec 2026): the blur is set once and eased away by a CSS transition, which the GPU runs,
+  // instead of being repainted from script on every frame while the page is still loading.
+  let over=false;
+  const finish=()=>{ if(over) return; over=true; root.classList.add('loaded'); };
   const done=()=>{ const fonts=(document.fonts&&!again)?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve();
-    fonts.then(()=>setTimeout(()=>{ ready=true; t1=Date.now(); p1=p; },Math.max(0,MIN-(Date.now()-t0)))); };
+    fonts.then(()=>setTimeout(()=>setTimeout(finish,FILL),Math.max(0,MIN-(Date.now()-t0)))); };
   if(document.readyState!=='loading') done(); else addEventListener('DOMContentLoaded',done);
   setTimeout(finish,CAP);
   addEventListener('pageshow',e=>{ if(e.persisted) finish(); }); })();</script>
@@ -156,7 +153,7 @@
     <i class="pdframe" id="pdframe"></i>
     <div class="pdpanel" id="pdpanel">
       <div class="pdbg" id="pdbg" aria-hidden="true"></div>
-      <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn.webp" alt="Lumina Skin Booster PDRN">
+      <img class="pdimg cut" id="pdimg" src="assets/bottles/pdrn-700.webp" srcset="assets/bottles/pdrn-700.webp 700w, assets/bottles/pdrn.webp 1400w" sizes="(max-width: 760px) 40vw, 32vw" loading="lazy" decoding="async" alt="Lumina Skin Booster PDRN">
       <div class="pdname" id="pdname">Lumina PDRN</div>
       <div class="pfs">
         <div class="pf l" style="--y:.34"><b>PDRN 10,000 ppm</b><span>Supports cellular renewal</span></div>
@@ -199,8 +196,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=109"></script>
-<script src="assets/layout.js?v=109"></script>
+<script src="assets/products.js?v=110"></script>
+<script src="assets/layout.js?v=110"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -230,19 +227,19 @@ const METRICS = {
   el:  {y0:844,y1:1908,lx0:304,lx1:1097,bx0:271,bx1:1128},
   or:  {y0:850,y1:1925,lx0:291,lx1:1111,bx0:259,bx1:1141},
 };
-const SRC_W=1400, SRC_H=2200, K=0.7, CW=SRC_W*K, CH=SRC_H*K;
+const SRC_W=1400, SRC_H=2200, K=0.5, CW=SRC_W*K, CH=SRC_H*K;   // 700x1100: drawn from the 700 px copy, and a quarter of the pixels to push each frame
 const HB=PRODUCTS.map((pr,i)=>{
   const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH; cv.style.zIndex=10-i; $('hb').appendChild(cv);
-  const it={cv,ctx:cv.getContext('2d'),src:null,m:null,last:NaN}, img=new Image(); img.src=BOCCINI.image(pr);
-  img.onload=()=>{ const c=document.createElement('canvas'); c.width=CW; c.height=CH; c.getContext('2d').drawImage(img,0,0,CW,CH);
-    const m=METRICS[pr.id]; it.m={y0:m.y0*K,y1:m.y1*K,lx0:m.lx0*K,lx1:m.lx1*K,bx0:m.bx0*K,bx1:m.bx1*K}; it.src=c; it.last=NaN; };
+  const it={cv,ctx:cv.getContext('2d'),src:null,m:null,last:NaN}, img=new Image(); img.src=BOCCINI.image(pr,700);
+  (img.decode?img.decode():new Promise(r=>img.onload=r)).catch(()=>{}).then(()=>{ const c=document.createElement('canvas'); c.width=CW; c.height=CH; c.getContext('2d').drawImage(img,0,0,CW,CH);
+    const m=METRICS[pr.id]; it.m={y0:m.y0*K,y1:m.y1*K,lx0:m.lx0*K,lx1:m.lx1*K,bx0:m.bx0*K,bx1:m.bx1*K}; it.src=c; it.last=NaN; });
   return it;
 });
 // The glass and cap stay put; the label is unwrapped and redrawn on a cylinder at angle theta, so the bottle reads as turning.
 function drawBottle(it,theta){
   if(!it.src) return;
   theta=Math.atan2(Math.sin(theta),Math.cos(theta));
-  if(Math.abs(theta-it.last)<0.004) return; it.last=theta;
+  if(Math.abs(theta-it.last)<0.01) return; it.last=theta;          // skip redraws too small to see
   const {ctx,src,m}=it; ctx.clearRect(0,0,CW,CH); ctx.drawImage(src,0,0);
   if(REDUCED||Math.abs(theta)<0.004) return;
   const cx=(m.bx0+m.bx1)/2, r=(m.bx1-m.bx0)/2, bh=m.y1-m.y0, half=Math.asin(Math.min(1,(m.lx1-cx)/r));
@@ -301,6 +298,7 @@ const setB=(it,x,y,h,blur,o,sh)=>{ const s=h/1000, st=it.cv.style;
   st.filter=(sh>0.01?`drop-shadow(0 55px 50px rgba(8,14,36,${sh.toFixed(3)}))`:'')+(blur>0.4?` blur(${blur/s}px)`:'')||'none'; };
 function intro(t,now){
   const Wd=innerWidth, H=VH, mob=Wd<=760, T=now/1000;
+  const pr=pin.getBoundingClientRect(), RS=WCOL.map(c=>c.getBoundingClientRect());   // all layout reads first, so no write below forces a fresh layout
   // poses: floating in the hero (smaller), then on the disc of the Why page
   const P0=mob?{x:.5*Wd,y:.73*H,h:.36*H}:{x:Math.max(.5*Wd,TXR+.2*.47*H+56),y:.53*H,h:.47*H};
   const P2=mob?{x:.5*Wd,y:.26*H,h:.33*H}:{x:.185*Wd,y:.52*H,h:.5*H};
@@ -321,12 +319,11 @@ function intro(t,now){
   const bx=lerp(P0.x,P2.x,a), by=lerp(P0.y,P2.y,a)+Math.sin(Math.PI*a)*H*0.07+bob, bh=lerp(P0.h,P2.h,a);
   const blur=6*a*(1-ease(seg(t,.44,.52)));
   const dx=(mob?.19:.076)*Wd, shift=(mob?.285:.07)*Wd, grp=1-(mob?0:.16)*f;
-  const pr=pin.getBoundingClientRect();
   HB.forEach((it,i)=>{
     // fanned out behind the lead bottle
     const sc=(1-(mob?.05:.08)*i*f)*grp, fh=bh*sc, fx=bx-shift*f+i*dx*f, fy=by+bh/2-fh/2-(bh-fh)*0.04;
     // then each walks to its own column
-    const r=WCOL[i].getBoundingClientRect(), wh=Math.min(r.height*(mob?.56:.60),r.width*1.42), wx=r.left-pr.left+r.width/2, wy=r.bottom-pr.top-(mob?74:104)-wh/2;   // measured inside the pinned frame, so it holds once the page scrolls on
+    const r=RS[i], wh=Math.min(r.height*(mob?.56:.60),r.width*1.42), wx=r.left-pr.left+r.width/2, wy=r.bottom-pr.top-(mob?74:104)-wh/2;   // measured inside the pinned frame, so it holds once the page scrolls on
     const o=ease(seg(t,.82+i*.015,.955+i*.015));
     WCOL[i].style.setProperty('--base',((mob?74:104)+wh*0.047)+'px'); WCOL[i].style.setProperty('--bw',(wh*0.40)+'px');
     let th = i===0 ? Math.PI*2*a+sway : (1-f)*1.5;            // turn while travelling; the others swing round as they emerge
