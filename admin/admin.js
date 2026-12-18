@@ -180,7 +180,18 @@ const SupaStore = {
   async posts() {
     const { data, error } = await sb.from("cms_posts").select("slug,title,date,excerpt,cover,body,published,updated_at,updated_by").order("date", { ascending: false });
     if (error) throw error;
-    if (data.length) return data;
+    if (data.length) {
+      // posts added to the website's files outside the editor (marked "import": true in data/posts.json) come into the editor once,
+      // so the next publish keeps them; after that publish the mark is gone and the editor's copy is the one that counts
+      const have = new Set(data.map(p => p.slug));
+      const add = (await sitePosts()).filter(p => p && p.import === true && p.slug && !have.has(p.slug));
+      if (add.length) {
+        const rows = add.map(p => ({ slug: p.slug, title: p.title, date: p.date, excerpt: p.excerpt || "", cover: p.cover || "", body: p.body || "", published: p.published !== false }));
+        const { error: e3 } = await sb.from("cms_posts").insert(rows);
+        if (e3) console.warn(e3); else return data.concat(rows).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      }
+      return data;
+    }
     // the first time: the posts already on the website come into the editor, so publishing never takes them down
     const site = await sitePosts();
     if (site.length) { const { error: e2 } = await sb.from("cms_posts").insert(site.map(p => ({ slug: p.slug, title: p.title, date: p.date, excerpt: p.excerpt || "", cover: p.cover || "", body: p.body || "", published: p.published !== false }))); if (e2) console.warn(e2); }

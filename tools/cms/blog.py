@@ -6,9 +6,11 @@
 Posts are written in the website editor (/admin, Blog) and saved in Supabase (cms_posts); tools/cms/pull.py copies them
 into data/posts.json at publish. A post's body is plain text:
     a blank line starts a new paragraph
-    "## " at the start of a line makes a heading
-    "- " at the start of a line makes a list item
+    "## " at the start of a line makes a heading, "### " a smaller one
+    "- " at the start of a line makes a list item, "1. " a numbered one
     **words** are bold, [words](https://link) is a link
+    a "## " heading with "questions" or "FAQ" in it starts an FAQ: each "### Question?" under it, with the
+    paragraphs after it as the answer, is also written as FAQPage structured data for Google and AI assistants
 The pages use the site's own menu, footer, fonts and styles, so they look like the rest of the website.
 """
 import datetime, html, json, os, re
@@ -42,32 +44,68 @@ def inline(s):
 
 
 def body_html(text):
-    out, para, items = [], [], []
+    out, para, items, kind = [], [], [], "ul"
+    def lst():
+        nonlocal items
+        if items:
+            out.append(f"<{kind}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{kind}>")
+            items = []
     def flush():
-        nonlocal para, items
+        nonlocal para
         if para:
             out.append("<p>" + inline(" ".join(para)) + "</p>")
             para = []
-        if items:
-            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
-            items = []
+        lst()
     for raw in str(text or "").replace("\r\n", "\n").split("\n"):
         line = raw.strip()
         if not line:
             flush(); continue
+        if line.startswith("### "):
+            flush(); out.append("<h3>" + inline(line[4:].strip()) + "</h3>"); continue
         if line.startswith("## "):
             flush(); out.append("<h2>" + inline(line[3:].strip()) + "</h2>"); continue
-        if line.startswith(("- ", "• ")):
+        num = re.match(r"\d+[.)] ", line)
+        if line.startswith(("- ", "• ")) or num:
+            k = "ol" if num else "ul"
             if para:
                 out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
-            items.append(line[2:].strip()); continue
-        if items:
-            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items = []
+            if items and k != kind:
+                lst()
+            kind = k
+            items.append(line[num.end():].strip() if num else line[2:].strip()); continue
+        lst()
         para.append(line)
     flush()
     # the site uses clean web addresses (/contact, not /contact.html), so links typed into a post are tidied the same way
     return re.sub(r'href="(?:\.\./|/)?(index|products|product|about|contact|blog)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)),
                   "\n      ".join(out))
+
+
+def plain(s):
+    """a line of post text without its **bold** and [link](...) markup, for structured data"""
+    s = re.sub(r"\*\*(.+?)\*\*", r"\1", s)
+    return re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", s).strip()
+
+
+def faqs(text):
+    """the questions and answers in a post's FAQ section (see the top of this file)"""
+    out, inside, q, ans = [], False, None, []
+    def done():
+        if q and ans:
+            out.append((q, " ".join(ans)))
+    for raw in str(text or "").replace("\r\n", "\n").split("\n"):
+        line = raw.strip()
+        if line.startswith("## ") and not line.startswith("### "):
+            done(); q, ans = None, []
+            inside = bool(re.search(r"question|faq", line, re.I)); continue
+        if not inside:
+            continue
+        if line.startswith("### "):
+            done(); q, ans = plain(line[4:]), []; continue
+        if q and line:
+            ans.append(plain(line[2:] if line.startswith(("- ", "• ")) else line))
+    done()
+    return out
 
 
 def nice_date(d):
@@ -176,10 +214,16 @@ def build():
         img = cover_src(p)
         full_img = img if img.startswith("http") else (SITE + "/" + img if img else "")
         desc = p.get("excerpt") or p["title"]
-        ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": str(p.get("date") or "")[:10],
-                         "description": desc, "image": full_img or None, "inLanguage": "en-SG",
-                         "author": {"@id": SITE + "/#organization"}, "publisher": {"@id": SITE + "/#organization"},
-                         "mainEntityOfPage": f"{SITE}/blog/{slug}"}, ensure_ascii=False)
+        url = f"{SITE}/blog/{slug}"
+        art = {"@type": "BlogPosting", "@id": url + "#article", "headline": p["title"], "datePublished": str(p.get("date") or "")[:10],
+               "dateModified": str(p.get("updated") or p.get("updated_at") or p.get("date") or "")[:10],
+               "description": desc, "image": full_img or None, "inLanguage": "en-SG",
+               "author": {"@id": SITE + "/#organization"}, "publisher": {"@id": SITE + "/#organization"},
+               "mainEntityOfPage": url}
+        qa = faqs(p.get("body"))
+        graph = [art] + ([{"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": "en-SG",
+                           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}] if qa else [])
+        ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
         page = head(f"{p['title']} | Boccini", desc, base='<base href="../">\n', canonical=f"{SITE}/blog/{slug}", image=full_img,
                     og_title=p["title"], kind="article") + f"""
 <body data-page="blog">

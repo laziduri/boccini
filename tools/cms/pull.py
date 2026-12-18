@@ -79,6 +79,13 @@ print(f"pulled {len(edits)} word changes and {len(images)} photo changes")
 # blog posts (the Blog section of the editor). With none in the database yet, the site keeps the posts it has.
 posts = get("cms_posts", "select=slug,title,date,excerpt,cover,body,published&order=date.desc")
 if posts:
+    # posts added to the files outside the editor and not yet taken into it ("import": true) are kept, not dropped
+    try:
+        with open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8") as f:
+            have = {p["slug"] for p in posts}
+            posts += [p for p in json.load(f) if isinstance(p, dict) and p.get("import") is True and p.get("slug") not in have]
+    except Exception as e:
+        print("could not read data/posts.json", e)
     for p in posts:
         p["cover"] = local(p.get("cover") or "")
     with open(os.path.join(ROOT, "data", "posts.json"), "w", encoding="utf-8") as f:
