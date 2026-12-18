@@ -632,9 +632,14 @@ html.pt-out body{transition-duration:.36s}
 .post__cover{margin:clamp(30px,4vw,48px) calc(-1 * min(8vw,120px)) 0;aspect-ratio:16/9;overflow:hidden;background:#f3f4f7}
 .post__cover img{width:100%;height:100%;object-fit:cover}
 .post__body{margin-top:clamp(34px,4vw,50px);font-size:17.5px;line-height:1.75;color:var(--ink)}
-.post__body p+p,.post__body ul+p,.post__body p+ul{margin-top:1.1em}
+.post__body p+p,.post__body ul+p,.post__body p+ul,.post__body ol+p,.post__body p+ol{margin-top:1.1em}
 .post__body h2{margin:1.8em 0 .5em;font-family:var(--serif);font-weight:360;font-size:clamp(25px,2.3vw,32px);line-height:1.15}
-.post__body ul{padding-left:1.2em}
+.post__body h3{margin:1.5em 0 .35em;font-family:var(--sans);font-weight:560;font-size:19px;line-height:1.35}
+.post__body h2+h3{margin-top:.6em}
+.post__body h3+p{margin-top:0}
+.post__body ul,.post__body ol{padding-left:1.2em}
+.post__body ul{list-style:disc}
+.post__body ol{list-style:decimal}
 .post__body li{margin:.4em 0}
 .post__body a{text-decoration:underline;text-underline-offset:3px}
 .post__cta{margin-top:clamp(50px,6vw,80px);padding-top:clamp(30px,3vw,44px);border-top:1px solid var(--line)}
