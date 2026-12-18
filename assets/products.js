@@ -3,6 +3,8 @@ window.BOCCINI = {
   products: [
     {
       id:'pdrn', no:'01', kind:'vial', shelf:false,
+      cat:'skin-boosters', seoTitle:'Lumina PDRN Skin Booster, 10,000 ppm PDRN | Boccini',
+      seoDesc:'Regenerative skin booster with PDRN at 10,000 ppm, probiotic ferment lysates and 7 peptides. For damaged and aging skin and recovery after peels or laser.',
       benefits:[['helix','Regeneration'],['mesh','Collagen'],['pulse','Recovery']],
       series:'Lumina', line:'Lumina Skin Booster', name:'PDRN', title:'Lumina Skin Booster — PDRN',
       accent:'#e8962a', size:'30ml', isNew:true,
@@ -17,6 +19,8 @@ window.BOCCINI = {
     },
     {
       id:'am', no:'02', kind:'vial', shelf:true,
+      cat:'chemical-peels', seoTitle:'Dewy Peel AM Pro: Mild PHA Peel for Sensitive Skin | Boccini',
+      seoDesc:'A mild gluconolactone (PHA) and lactobionic acid peel for sensitive, dry and barrier-impaired skin. Refines texture without irritation. For professionals.',
       tag:'No-downtime peel',
       benefits:[['leaf','Calming'],['shield','Barrier'],['drop','Hydration']],
       series:'Dewy Peel', line:'Dewy Peel Series (D1)', name:'AM Pro', title:'Dewy Peel Series (D1) — AM Pro',
@@ -32,6 +36,8 @@ window.BOCCINI = {
     },
     {
       id:'sb', no:'03', kind:'vial', shelf:true,
+      cat:'chemical-peels', seoTitle:'Dewy Peel SB Pro: Salicylic Peel for Acne Skin | Boccini',
+      seoDesc:'Salicylic (BHA) and glycolic (AHA) acid peel for oily, acne-prone skin and congested pores. Clears pores and regulates oil. For clinic acne protocols.',
       tag:'No-downtime peel',
       benefits:[['pores','Clear pores'],['oil','Oil control'],['layers','Refined texture']],
       series:'Dewy Peel', line:'Dewy Peel Series (D1)', name:'SB Pro', title:'Dewy Peel Series (D1) — SB Pro',
@@ -47,6 +53,8 @@ window.BOCCINI = {
     },
     {
       id:'el', no:'04', kind:'vial', shelf:true,
+      cat:'chemical-peels', seoTitle:'Dewy Peel EL Pro: Lactic Acid Peel for Fine Lines | Boccini',
+      seoDesc:'A lactic and glycolic acid peel for aging, dehydrated skin. Softens fine lines while keeping skin hydrated. A mid-strength professional resurfacing peel.',
       tag:'No-downtime peel',
       benefits:[['waves','Smoothing'],['drop','Hydration'],['sparkle','Radiance']],
       series:'Dewy Peel', line:'Dewy Peel Series (D1)', name:'EL Pro', title:'Dewy Peel Series (D1) — EL Pro',
@@ -62,6 +70,8 @@ window.BOCCINI = {
     },
     {
       id:'or', no:'05', kind:'vial', shelf:true,
+      cat:'chemical-peels', seoTitle:'Dewy Peel OR Pro: Mandelic Peel for Pigmentation | Boccini',
+      seoDesc:'Mandelic and tranexamic acid peel for pigmentation, uneven tone and dull skin. Brightens gradually over repeated sessions. For brightening protocols.',
       tag:'No-downtime peel',
       benefits:[['sun','Even tone'],['sparkle','Brightening'],['leaf','Comfort']],
       series:'Dewy Peel', line:'Dewy Peel Series', name:'OR Pro', title:'Dewy Peel Series — OR Pro',
@@ -77,6 +87,8 @@ window.BOCCINI = {
     },
     {
       id:'spirulina', no:'06', kind:'jar', shelf:false,
+      cat:'facial-masks', seoTitle:'Spirulina Powder Mask for Post-Treatment Skin | Boccini',
+      seoDesc:'Powder mask with spirulina, centella, chamomile and hydrolyzed collagen. Calms heat-stressed skin and redness after a peel or booster. For clinics.',
       benefits:[['leaf','Calming'],['drop','Hydration'],['pulse','Recovery']],
       series:'Mask', line:'Treatment Mask', name:'Spirulina Powder Mask', title:'Spirulina Powder Mask',
       accent:'#3f8f6b', size:'', isNew:false,
@@ -91,6 +103,8 @@ window.BOCCINI = {
     },
     {
       id:'hyocean', no:'07', kind:'jar', shelf:false,
+      cat:'facial-masks', seoTitle:'Hyocean Aquaring Mask: Hydrating Collagen Mask | Boccini',
+      seoDesc:'Hydrolyzed collagen mask for sustained hydration and barrier support. Used after a peel or booster on dehydrated or dry skin. For skin professionals.',
       benefits:[['drop','Hydration'],['shield','Barrier'],['waves','Smoothing']],
       series:'Mask', line:'Treatment Mask', name:'Hyocean Aquaring Mask', title:'Hyocean Aquaring Mask',
       accent:'#3f7fbf', size:'', isNew:false,
@@ -124,10 +138,11 @@ window.BOCCINI = {
   fullName(p){ return p.kind==='jar' ? p.name : `${p.series} ${p.name}`; },
   card(p,i=0,extra=''){ return `
   <a class="card rv ${p.kind} ${extra} d${i%4}" href="product?id=${p.id}">
-    <div class="pic"><span class="ph"><img src="${this.image(p)}" alt="${p.title}" loading="lazy"></span></div>
+    <div class="pic"><span class="ph"><img src="${this.image(p,360)}" width="360" height="566" alt="${p.title}" loading="lazy" decoding="async"></span></div>
     <div class="name">${this.fullName(p)}</div>
     <div class="sub">${p.suited.slice(0,2).join(', ')}</div>
   </a>`; },
   byId(id){ return this.products.find(p=>p.id===id); },
-  image(p){ return `assets/bottles/${p.id}.webp`; }
+  // w = 360 (cards, small rows) or 700 (the Products shelf, phones); no w = the full 1400 px bottle
+  image(p,w){ return `assets/bottles/${p.id}${w?'-'+w:''}.webp`; }
 };

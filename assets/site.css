@@ -667,3 +667,50 @@ body:has(.shoot) .foot{margin-top:0}
 .fhero{min-height:min(86vh,760px);display:flex;align-items:center}
 .fhero>.wrap{width:100%}
 @media (max-width:900px){ .fhero{min-height:72vh} }
+
+/* ---------- category pages (/chemical-peels, /skin-boosters, /facial-masks, /treatment-essentials), the Products page links and the About FAQ (Dec 2026) ---------- */
+.cat-wrap{max-width:1120px;margin:0 auto;padding:140px 24px 72px}
+.cat-crumb{font-size:13px;opacity:.65;margin:0 0 18px}
+.cat-crumb a{color:inherit}
+.cat-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin:0 0 10px}
+.cat-wrap h1{margin:0 0 18px}
+.cat-intro{max-width:720px}
+.cat-intro p{line-height:1.65}
+.cat-jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.cat-jump a{font-size:13px;padding:7px 14px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.8}
+.cat-jump a:hover{opacity:1}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin:48px 0}
+.cat-sec{margin:64px 0 0}
+.cat-sec>h2{margin:0 0 20px}
+.cat-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.cat-item{border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:22px 22px 18px}
+.cat-item h3{margin:0 0 4px;font-size:1.1em}
+.cat-item h3 a{color:inherit;text-decoration:none}
+.cat-meta{font-size:13px;opacity:.6;margin:0 0 10px}
+.cat-item p{line-height:1.6;margin:0 0 12px}
+.cat-item dl{margin:0 0 12px;font-size:14px}
+.cat-item dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.cat-item dd{margin:2px 0 0}
+.cat-more{font-size:14px;color:inherit}
+.cat-scroll{overflow-x:auto}
+.cat-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.cat-table caption{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;padding:0 0 10px}
+.cat-table th,.cat-table td{text-align:left;padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+.cat-table thead th{font-weight:600}
+.cat-q{border-bottom:1px solid rgba(0,0,0,.1);padding:4px 0}
+.cat-q summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;position:relative}
+.cat-q summary::-webkit-details-marker{display:none}
+.cat-q summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:20px;opacity:.6}
+.cat-q[open] summary::after{content:"\2212"}
+.cat-q summary h3{display:inline;font-size:1em;font-weight:600;margin:0}
+.cat-q p{margin:0 0 16px;line-height:1.65;max-width:760px}
+.cat-usp{margin:64px 0 0}.cat-usp h2{margin:0 0 20px}.cat-usp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}.cat-usp li{font-size:14px;line-height:1.55;opacity:.85}.cat-usp strong{display:block;font-size:15px;margin-bottom:4px;opacity:1}
+.cat-cta{margin:72px 0 0;padding:40px 32px;border-radius:24px;background:rgba(0,0,0,.035);text-align:center}
+.cat-cta h2{margin:0 0 10px}
+.cat-cta p{margin:0 auto 20px;max-width:560px;line-height:1.6}
+@media (max-width:640px){.cat-wrap{padding-top:110px}.cat-items{grid-template-columns:1fr}}
+.cat-faq{max-width:900px}
+.cat-faq>h2{margin:0 0 24px}
+#range .cat-jump{margin:0 0 36px}
+.cat-wrap h1{font-family:var(--serif);font-weight:320;font-size:clamp(36px,4.4vw,64px);line-height:1.04;letter-spacing:-.02em}
+.cat-sec>h2,.cat-usp h2,.cat-cta h2{font-family:var(--serif);font-weight:330;font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.015em}

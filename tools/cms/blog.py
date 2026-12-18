@@ -87,14 +87,27 @@ def stamp():
         return "1"
 
 
-def head(title, desc, base="", canonical="", image=""):
+def org_ld():
+    """the Organization / Brand / WebSite structured data, copied from the home page so every page carries the same block"""
+    try:
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+            m = re.search(r'<script type="application/ld\+json" id="org-ld">.*?</script>\n', f.read(), re.S)
+            return m.group(0) if m else ""
+    except Exception:
+        return ""
+
+
+def head(title, desc, base="", canonical="", image="", og_title="", kind="website"):
     v = stamp()
-    og = (f'<meta property="og:title" content="{html.escape(title, quote=True)}">\n'
+    image = image or SITE + "/assets/og-image.jpg"
+    og = (f'<meta property="og:type" content="{kind}">\n<meta property="og:site_name" content="Boccini">\n'
+          f'<meta property="og:title" content="{html.escape(og_title or title, quote=True)}">\n'
           f'<meta property="og:description" content="{html.escape(desc, quote=True)}">\n'
-          + (f'<meta property="og:image" content="{html.escape(image, quote=True)}">\n' if image else "")
+          + (f'<meta property="og:url" content="{canonical}">\n' if canonical else "")
+          + f'<meta property="og:image" content="{html.escape(image, quote=True)}">\n<meta name="twitter:card" content="summary_large_image">\n'
           + (f'<link rel="canonical" href="{canonical}">\n' if canonical else ""))
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en-SG">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -102,11 +115,12 @@ def head(title, desc, base="", canonical="", image=""):
 {base}<title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
 {og}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v={v}">
 <link rel="stylesheet" href="assets/cms-fonts.css?v={v}">
 <script src="assets/cms-media.js?v={v}"></script>
-</head>"""
+{org_ld()}</head>"""
 
 
 def foot():
@@ -136,8 +150,9 @@ def build():
       <span class="bcard__ex">{html.escape(p.get('excerpt') or '')}</span>
       <span class="bcard__more">Read the post <span>→</span></span>
     </a>""" for p in posts)
-    page = head("Boccini — Blog", "Notes on peels, boosters and masks for clinics and skin professionals, from Boccini.",
-                canonical=SITE + "/blog") + f"""
+    page = head("Blog: Peels, PDRN Boosters & Masks for Clinics | Boccini",
+                "Notes on chemical peels, PDRN skin boosters and post-treatment masks, written for clinics and skin professionals in Singapore.",
+                canonical=SITE + "/blog", og_title="Blog: Peels, PDRN Boosters & Masks for Clinics") + f"""
 <body data-page="blog">
 
 <section class="bhead">
@@ -162,9 +177,11 @@ def build():
         full_img = img if img.startswith("http") else (SITE + "/" + img if img else "")
         desc = p.get("excerpt") or p["title"]
         ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": str(p.get("date") or "")[:10],
-                         "description": desc, "image": full_img or None, "publisher": {"@type": "Organization", "name": "Boccini"},
+                         "description": desc, "image": full_img or None, "inLanguage": "en-SG",
+                         "author": {"@id": SITE + "/#organization"}, "publisher": {"@id": SITE + "/#organization"},
                          "mainEntityOfPage": f"{SITE}/blog/{slug}"}, ensure_ascii=False)
-        page = head(f"Boccini — {p['title']}", desc, base='<base href="../">\n', canonical=f"{SITE}/blog/{slug}", image=full_img) + f"""
+        page = head(f"{p['title']} | Boccini", desc, base='<base href="../">\n', canonical=f"{SITE}/blog/{slug}", image=full_img,
+                    og_title=p["title"], kind="article") + f"""
 <body data-page="blog">
 
 <article class="post">
@@ -195,6 +212,45 @@ def build():
         if fn.endswith(".html") and fn not in keep:
             os.remove(os.path.join(ROOT, "blog", fn))
     print(f"blog: {len(posts)} posts")
+    sitemap(posts)
+    llms(posts)
+
+
+# the pages search engines should find; the product pages come from assets/products.js, the posts from data/posts.json
+PAGES = ["/", "/products", "/chemical-peels", "/skin-boosters", "/facial-masks", "/treatment-essentials", "/about", "/contact", "/blog"]
+
+
+def sitemap(posts):
+    try:
+        with open(os.path.join(ROOT, "assets", "products.js"), encoding="utf-8") as f:
+            ids = re.findall(r"\bid:'([a-z0-9-]+)', no:", f.read())
+    except Exception:
+        ids = []
+    urls = [f"  <url><loc>{SITE}{u}</loc></url>" for u in PAGES]
+    urls += [f"  <url><loc>{SITE}/product?id={i}</loc></url>" for i in ids]
+    for p in posts:
+        d = str(p.get("updated") or p.get("date") or "")[:10]
+        lm = f"<lastmod>{d}</lastmod>" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else ""
+        urls.append(f"  <url><loc>{SITE}/blog/{p['slug']}</loc>{lm}</url>")
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+
+
+def llms(posts):
+    """keep the "## Blog" list in llms.txt (the plain-text guide for AI assistants) in step with the published posts"""
+    path = os.path.join(ROOT, "llms.txt")
+    try:
+        with open(path, encoding="utf-8") as f:
+            txt = f.read()
+    except Exception:
+        return
+    lines = "\n".join(f"- [{p['title']}]({SITE}/blog/{p['slug']})" + (f": {p['excerpt']}" if p.get("excerpt") else "") for p in posts)
+    block = "## Blog\n\n" + (lines or f"- [Blog]({SITE}/blog): notes for clinics and skin professionals.") + "\n"
+    m = re.search(r"^## Blog\n.*?(?=^## |\Z)", txt, re.S | re.M)
+    txt = txt[:m.start()] + block + ("\n" if txt[m.end():] else "") + txt[m.end():] if m else txt.rstrip("\n") + "\n\n" + block
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(txt)
 
 
 if __name__ == "__main__":

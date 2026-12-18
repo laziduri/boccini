@@ -86,3 +86,98 @@
     els.forEach(el=>io.observe(el));
   };
 })();
+
+/* ==========================================================================
+   Products dropdown (Dec 2026)
+   - Turns the "Products" pill in the top nav into a dropdown with the
+     4 categories and all 14 products. Products without their own page yet
+     link to their section of the category page.
+   - About 6 KB (2 KB gzipped), no images, no extra files or requests.
+   - Desktop: opens on hover or keyboard focus. Mobile: tap "Products" to open,
+     tap again (or outside) to close. Esc closes.
+   ========================================================================== */
+(function () {
+  var CATS = [
+    { href: '/chemical-peels', label: 'Peels', sub: 'Dewy Peel Series D1', items: [
+      ['am', 'Dewy Peel AM Pro'], ['el', 'Dewy Peel EL Pro'], ['or', 'Dewy Peel OR Pro'],
+      ['sb', 'Dewy Peel SB Pro'], ['neugel', 'Dewy Neu Gel']] },
+    { href: '/skin-boosters', label: 'Skin Boosters', sub: 'Lumina PDRN and concentrates', items: [
+      ['pdrn', 'Lumina PDRN'], ['hydrating', 'Lumina Ultra Hydrating'], ['radiance', 'Lumina Radiance Brightening']] },
+    { href: '/facial-masks', label: 'Masks', sub: 'Powder and sheet masks', items: [
+      ['spirulina', 'Spirulina Powder Mask'], ['hyocean', 'Hyocean Aquaring Mask'], ['hydromask', 'Bifida Peptide Hydro Mask']] },
+    { href: '/treatment-essentials', label: 'Essentials', sub: 'Cleanser, toner and gel', items: [
+      ['cleanser', 'Active Soothing Cleanser'], ['marine', 'Marine Soft Skin'], ['azulene', 'Dewy Glow Azulene Gel']] }
+  ];
+  window.BOCCINI_CATS = CATS;
+
+  var CSS =
+    '.dd{position:relative;display:inline-flex}' +
+    '.dd>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}' +
+    '.dd.open>a::after{transform:translateY(1px) rotate(-135deg)}' +
+    '.dd-panel{position:absolute;top:calc(100% + 12px);left:0;transform:translateY(6px);width:min(760px,92vw);' +
+      'display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:24px 26px 20px;background:#fff;color:#1a1a1a;' +
+      'border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.14);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60;text-align:left}' +
+    '.dd-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}' +
+    '.dd.open .dd-panel{opacity:1;visibility:visible;transform:none}' +
+    '.dd-panel a{color:inherit;text-decoration:none;background:none;padding:0;border:0;border-radius:0;white-space:normal}' +
+    '.dd-cat{display:block;font-weight:600;font-size:15px;margin-bottom:2px}' +
+    '.dd-sub{display:block;font-size:12px;opacity:.55;margin-bottom:10px}' +
+    '.dd-col ul{list-style:none;margin:0;padding:0}' +
+    '.dd-col li a{display:block;font-size:13.5px;padding:4px 0;opacity:.8}' +
+    '.dd-panel a:hover,.dd-panel a:focus-visible{opacity:1;text-decoration:underline}' +
+    '.dd-all{grid-column:1/-1;border-top:1px solid rgba(0,0,0,.08);padding-top:12px;font-size:13.5px;font-weight:600}' +
+    '@media (max-width:760px){.dd{position:static}.dd-panel{position:fixed;top:64px;left:4vw!important;right:4vw;width:auto;transform:translateY(6px);' +
+      'grid-template-columns:1fr 1fr;max-height:calc(100vh - 90px);overflow:auto;gap:18px;padding:20px}.dd.open .dd-panel{transform:none}}' +
+    '@media (prefers-reduced-motion:reduce){.dd-panel,.dd>a::after{transition:none}}';
+
+  function build() {
+    var nav = document.getElementById('topnav');
+    var link = nav && nav.querySelector('.pills a[href="products"], .pills a[href="/products"]');
+    if (!link || link.parentNode.classList.contains('dd')) return !!link;
+
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+    var wrap = document.createElement('span'); wrap.className = 'dd';
+    link.parentNode.insertBefore(wrap, link); wrap.appendChild(link);
+    link.setAttribute('aria-haspopup', 'true'); link.setAttribute('aria-expanded', 'false');
+    var here = location.pathname.replace(/\.html$/, '');
+    if (CATS.some(function (c) { return c.href === here; })) link.classList.add('on');
+
+    var panel = document.createElement('div'); panel.className = 'dd-panel'; panel.id = 'dd-products';
+    link.setAttribute('aria-controls', panel.id);
+    panel.innerHTML = CATS.map(function (c) {
+      return '<div class="dd-col"><a class="dd-cat" href="' + c.href + '">' + c.label + '</a><span class="dd-sub">' + c.sub + '</span><ul>' +
+        c.items.map(function (p) { var href = BOCCINI.byId(p[0]) ? '/product?id=' + p[0] : c.href + '#' + p[0]; return '<li><a href="' + href + '">' + p[1] + '</a></li>'; }).join('') + '</ul></div>';
+    }).join('') + '<a class="dd-all" href="/products">View all products &rarr;</a>';
+    wrap.appendChild(panel);
+
+    var t, touch = false, wasOpen = false;
+    function set(o) {
+      if (o && !wrap.classList.contains('open')) {   // keep the panel inside the window
+        panel.style.left = '0px';
+        var over = panel.getBoundingClientRect().right - (window.innerWidth - 16);
+        if (over > 0) panel.style.left = -over + 'px';
+      }
+      wrap.classList.toggle('open', o); link.setAttribute('aria-expanded', o ? 'true' : 'false');
+    }
+    wrap.addEventListener('mouseenter', function () { if (!touch) { clearTimeout(t); set(true); } });
+    wrap.addEventListener('mouseleave', function () { if (!touch) t = setTimeout(function () { set(false); }, 120); });
+    // Touch: first tap on "Products" opens the menu, second tap goes to the Products page.
+    link.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; wasOpen = wrap.classList.contains('open'); });
+    link.addEventListener('click', function (e) {
+      if (touch && !wasOpen) { e.preventDefault(); e.stopImmediatePropagation(); set(true); }
+    }, true);
+    wrap.addEventListener('focusin', function () { set(true); });
+    wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('open')) { set(false); link.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) set(false); });
+    return true;
+  }
+
+  if (!build()) {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (build()) return;
+      var n = 0, iv = setInterval(function () { if (build() || ++n > 20) clearInterval(iv); }, 100);
+    });
+  }
+})();

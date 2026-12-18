@@ -1,16 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-SG">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(sessionStorage.getItem("bpt")){sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
-<title>Boccini — Product</title>
+<title>Boccini Professional Skincare for Clinics</title>
+<meta name="description" content="Korean professional peels, PDRN skin boosters and masks for clinics in Singapore and Malaysia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boccini">
+<meta property="og:title" content="Boccini Professional Skincare for Clinics">
+<meta property="og:description" content="Korean professional peels, PDRN skin boosters and masks for clinics in Singapore and Malaysia.">
+<meta property="og:image" content="https://www.astera.com.sg/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>if(new URLSearchParams(location.search).has('from')) document.documentElement.classList.add('from-hero');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=105">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=105">
-<script src="assets/cms-media.js?v=105"></script>
+<link rel="stylesheet" href="assets/site.css?v=106">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=106">
+<script src="assets/cms-media.js?v=106"></script>
+<script type="application/ld+json" id="org-ld">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.astera.com.sg/#organization",
+   "name": "Astera Skin Ventures",
+   "url": "https://www.astera.com.sg/",
+   "description": "Astera Skin Ventures is the official Singapore and Malaysia distributor of Boccini, a Korean professional skincare brand, supplying clinics and skin professionals with product and protocol training, marketing support and locally held stock.",
+   "email": "Asteraskinventures@gmail.com",
+   "telephone": "+65 8877 8133",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2 Jurong East Street 21, #04-13A, IMM Building",
+    "addressLocality": "Singapore",
+    "postalCode": "609601",
+    "addressCountry": "SG"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+65 8877 8133",
+    "email": "Asteraskinventures@gmail.com",
+    "areaServed": [
+     "SG",
+     "MY"
+    ],
+    "url": "https://wa.me/6588778133"
+   },
+   "areaServed": [
+    "SG",
+    "MY"
+   ],
+   "brand": {
+    "@id": "https://www.astera.com.sg/#brand"
+   }
+  },
+  {
+   "@type": "Brand",
+   "@id": "https://www.astera.com.sg/#brand",
+   "name": "Boccini",
+   "slogan": "A bottle of choice",
+   "url": "https://www.astera.com.sg/",
+   "description": "Boccini is a Korean professional skincare brand made for treatment rooms, with skin boosters, chemical peels, masks and treatment essentials for clinics and skin professionals."
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.astera.com.sg/#website",
+   "url": "https://www.astera.com.sg/",
+   "name": "Boccini",
+   "publisher": {
+    "@id": "https://www.astera.com.sg/#organization"
+   },
+   "inLanguage": "en-SG"
+  }
+ ]
+}
+</script>
 </head>
 <body data-page="product">
 
@@ -33,7 +100,7 @@
     <h1 class="name" id="name"></h1>
   </div>
 
-  <img class="bottle" id="bottle" src="" alt="">
+  <img class="bottle" id="bottle" alt="" fetchpriority="high" width="1400" height="2200">
 
   <div class="pblurb">
     <p id="short"></p>
@@ -121,17 +188,43 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=105"></script>
-<script src="assets/turn.js?v=105"></script>
-<script src="assets/layout.js?v=105"></script>
+<script src="assets/products.js?v=106"></script>
+<script src="assets/turn.js?v=106"></script>
+<script src="assets/layout.js?v=106"></script>
 <script>
 const ALL=BOCCINI.products;
 const id=new URLSearchParams(location.search).get('id')||'am';
 const pr=BOCCINI.byId(id)||ALL[0];
 const idx=ALL.indexOf(pr);
-document.title=`Boccini — ${pr.title}`;
+/* search and share tags for this product: title, description, canonical address, share preview and structured data
+   (Product + breadcrumb). An unknown ?id= shows the first product, so that page is kept out of search. */
+(function(){ const SITE='https://www.astera.com.sg', url=`${SITE}/product?id=${pr.id}`, known=BOCCINI.byId(id)===pr;
+  const CATS={'chemical-peels':'Chemical peels','skin-boosters':'Skin boosters','facial-masks':'Facial masks','treatment-essentials':'Treatment essentials'};
+  document.title=pr.seoTitle||`${BOCCINI.fullName(pr)} | Boccini`;
+  const set=(sel,attr,key,val)=>{ let el=document.head.querySelector(sel);
+    if(!el){ el=document.createElement(sel.startsWith('link')?'link':'meta'); el.setAttribute(attr,key); document.head.appendChild(el); }
+    el.setAttribute(sel.startsWith('link')?'href':'content',val); };
+  const desc=pr.seoDesc||pr.short;
+  set('meta[name="description"]','name','description',desc);
+  set('link[rel="canonical"]','rel','canonical',url);
+  set('meta[property="og:type"]','property','og:type','product');
+  set('meta[property="og:title"]','property','og:title',(pr.seoTitle||BOCCINI.fullName(pr)).split(' | ')[0]);
+  set('meta[property="og:description"]','property','og:description',desc);
+  set('meta[property="og:url"]','property','og:url',url);
+  if(!known) set('meta[name="robots"]','name','robots','noindex, follow');
+  const crumbs=[['Home',SITE+'/'],['Products',SITE+'/products']];
+  if(pr.cat) crumbs.push([CATS[pr.cat],`${SITE}/${pr.cat}`]);
+  crumbs.push([BOCCINI.fullName(pr),url]);
+  const props=[{'@type':'PropertyValue',name:'Key ingredients',value:pr.ingredients.join(', ')},{'@type':'PropertyValue',name:'Suited to',value:pr.suited.join(', ')}];
+  if(pr.size) props.push({'@type':'PropertyValue',name:'Size',value:pr.size.replace(/ml$/,' ml')});
+  const ld={'@context':'https://schema.org','@graph':[
+    {'@type':'Product','@id':url+'#product',name:BOCCINI.fullName(pr),url,description:pr.long,image:`${SITE}/${BOCCINI.image(pr)}`,
+     brand:{'@id':SITE+'/#brand','@type':'Brand',name:'Boccini'},category:`Professional skincare > ${pr.line}`,
+     audience:{'@type':'BusinessAudience',audienceType:'Clinics and skin professionals'},additionalProperty:props},
+    {'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]};
+  const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(ld); document.head.appendChild(sc); })();
 document.documentElement.style.setProperty('--accent',pr.accent);
-document.getElementById('pbg').style.backgroundImage=`url(assets/bg/${pr.id}.jpg?v=1)`;   // each product has its own glass-molecule background in its colour
+document.getElementById('pbg').style.backgroundImage=`url(assets/bg/${pr.id}.webp?v=2)`;   // each product has its own glass-molecule background in its colour
 const $=s=>document.querySelector(s);
 
 /* hero */
@@ -140,7 +233,10 @@ $('#name').textContent=pr.name; $('#name').classList.toggle('long', pr.name.leng
 $('#short').textContent=pr.short;
 $('#s1').textContent=pr.spec1; $('#s2').textContent=pr.spec2;
 if(pr.tag) document.querySelector('.pspecs').insertAdjacentHTML('afterbegin','<div class="spec"><div class="k">Downtime</div><div class="v">None</div></div>');
-const bottle=$('#bottle'); bottle.src=BOCCINI.image(pr); bottle.alt=pr.title;
+const bottle=$('#bottle');
+bottle.sizes='(max-width: 760px) 80vw, 808px';
+bottle.srcset=`${BOCCINI.image(pr,700)} 700w, ${BOCCINI.image(pr)} 1400w`;
+bottle.src=BOCCINI.image(pr); bottle.alt=pr.title;
 // the bottle rises a little as the page scrolls
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!REDUCED){ let tick=false; addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{ bottle.style.transform=`translateY(${-Math.min(scrollY,innerHeight)*0.18}px)`; tick=false; }); },{passive:true}); }
@@ -173,7 +269,7 @@ $('#apply').textContent=pr.apply;
 const PIC={ pdrn:['campaign/pdrn',35,1,'A woman holding Lumina PDRN against her cheek'], am:['campaign/am',40,1,'A woman holding Dewy Peel AM Pro beside her jaw'], sb:['campaign/sb',30,1,'A woman holding Dewy Peel SB Pro beside her temple'],
   el:['campaign/el',45,1,'A woman holding Dewy Peel EL Pro in both hands'], or:['campaign/or',45,1,'A woman balancing Dewy Peel OR Pro on her palm'],
   spirulina:['people/glow-1',24,0,'Close-up of a woman with healthy, dewy skin'], hyocean:['people/glow-2',24,0,'Close-up of a woman with healthy, dewy skin'] }[pr.id];
-$('#st1').src=`assets/${PIC[0]}.jpg?v=5`; $('#st1').style.objectPosition=`50% ${PIC[1]}%`; $('#st1').alt=PIC[3];
+$('#st1').src=`assets/${PIC[0]}.webp?v=6`; $('#st1').style.objectPosition=`50% ${PIC[1]}%`; $('#st1').alt=PIC[3];
 $('#st1').closest('.srow').classList.toggle('tall',!!PIC[2]);
 $('#st2').src=pr.kind==='jar'?'assets/story/mask.jpg':'assets/story/treat.jpg'; $('#st2').alt=pr.kind==='jar'?'A therapist smoothing a gel mask over a client\'s face':'A therapist applying a clear solution to a client\'s cheek with a brush';
 $('#whoList').innerHTML=pr.suited.map(x=>`<li>${x}</li>`).join('');
