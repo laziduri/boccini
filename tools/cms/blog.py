@@ -105,7 +105,8 @@ def head(title, desc, base="", canonical="", image="", og_title="", kind="websit
           f'<meta property="og:description" content="{html.escape(desc, quote=True)}">\n'
           + (f'<meta property="og:url" content="{canonical}">\n' if canonical else "")
           + f'<meta property="og:image" content="{html.escape(image, quote=True)}">\n<meta name="twitter:card" content="summary_large_image">\n'
-          + (f'<link rel="canonical" href="{canonical}">\n' if canonical else ""))
+          + (f'<link rel="canonical" href="{canonical}">\n' if canonical else "")
+          + '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">\n<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#1c2a4a">\n')
     return f"""<!doctype html>
 <html lang="en-SG">
 <head>

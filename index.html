@@ -2,6 +2,12 @@
 <html lang="en-SG">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1c2a4a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(sessionStorage.getItem("bpt")){sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 <title>Boccini No-Downtime Chemical Peels for Clinics | Singapore</title>
@@ -18,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero/bg-1.jpg?v=3" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=110">
-<link rel="stylesheet" href="assets/cms-fonts.css?v=110">
-<script src="assets/cms-media.js?v=110"></script>
-<link rel="stylesheet" href="assets/motion.css?v=110">
+<link rel="stylesheet" href="assets/site.css?v=111">
+<link rel="stylesheet" href="assets/cms-fonts.css?v=111">
+<script src="assets/cms-media.js?v=111"></script>
+<link rel="stylesheet" href="assets/motion.css?v=111">
 <script type="application/ld+json" id="org-ld">
 {
  "@context": "https://schema.org",
@@ -196,8 +202,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=110"></script>
-<script src="assets/layout.js?v=110"></script>
+<script src="assets/products.js?v=111"></script>
+<script src="assets/layout.js?v=111"></script>
 <script>
 const PRODUCTS=BOCCINI.products.filter(p=>p.shelf);
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -239,7 +245,8 @@ const HB=PRODUCTS.map((pr,i)=>{
 function drawBottle(it,theta){
   if(!it.src) return;
   theta=Math.atan2(Math.sin(theta),Math.cos(theta));
-  if(Math.abs(theta-it.last)<0.01) return; it.last=theta;          // skip redraws too small to see
+  theta=Math.round(theta/0.035)*0.035;                               // 2-degree steps: the eye can't tell, and most frames then need no redraw
+  if(theta===it.last) return; it.last=theta;
   const {ctx,src,m}=it; ctx.clearRect(0,0,CW,CH); ctx.drawImage(src,0,0);
   if(REDUCED||Math.abs(theta)<0.004) return;
   const cx=(m.bx0+m.bx1)/2, r=(m.bx1-m.bx0)/2, bh=m.y1-m.y0, half=Math.asin(Math.min(1,(m.lx1-cx)/r));
@@ -315,7 +322,7 @@ function intro(t,now){
   const wo=seg(t,.82,.90); fade(wall,wo);
   WCOL.forEach((c,i)=>{ const o=seg(t,.93+i*.012,.985); c.style.setProperty('--o',o); });
   // lead bottle: bob gently in the hero, turn once on the way down, blurred until the second statement
-  const bob=REDUCED?0:Math.sin(T*1.15)*11*hero, sway=REDUCED?0:Math.sin(T*0.8)*0.20*hero;
+  const bob=REDUCED?0:Math.sin(T*1.15)*11*hero, sway=0;          // the label no longer sways at rest: that redrew the canvas every frame and was the main cause of lag on phones
   const bx=lerp(P0.x,P2.x,a), by=lerp(P0.y,P2.y,a)+Math.sin(Math.PI*a)*H*0.07+bob, bh=lerp(P0.h,P2.h,a);
   const blur=6*a*(1-ease(seg(t,.44,.52)));
   const dx=(mob?.19:.076)*Wd, shift=(mob?.285:.07)*Wd, grp=1-(mob?0:.16)*f;
@@ -329,8 +336,9 @@ function intro(t,now){
     let th = i===0 ? Math.PI*2*a+sway : (1-f)*1.5;            // turn while travelling; the others swing round as they emerge
     th += Math.sin(Math.PI*o)*1.15*(i%2?1:-1);                // and each turns away and back as it walks to its column
     let X=lerp(fx,wx,o), Y=lerp(fy,wy,o), Hh=lerp(fh,wh,o), BL=i?0:blur, SH=0.30*(1-o);
-    drawBottle(it,th);
-    setB(it, X, Y, Hh, BL, i?seg(t,.62,.66):1, SH);
+    const op=i?seg(t,.62,.66):1;
+    if(op>0) drawBottle(it,th);                                // a hidden bottle needs no redraw
+    setB(it, X, Y, Hh, BL, op, SH);
   });
   // copy
   const o0=1-seg(t,.03,.12);
