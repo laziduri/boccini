@@ -23,6 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+<script>/* Speed fix 3 (Dec 2026): no preloader; the hero shows straight away, with no staggered entrance.
+   Marking the page as loaded before the first paint keeps the finished hero styles and skips their transitions. */
+document.documentElement.classList.add('loaded','pl-skip');</script>
 <link rel="preload" as="image" href="assets/hero/bg-1.jpg?v=3" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css?v=111">
 <link rel="stylesheet" href="assets/cms-fonts.css?v=111">
@@ -89,27 +92,6 @@
 </script>
 </head>
 <body data-page="home" data-nav-manual="1">
-<div class="preload" id="preload" aria-hidden="true">
-  <div class="plogo"><span class="m"><b style="--i:0">B</b></span><span class="m"><b style="--i:1">O</b></span><span class="m"><b style="--i:2">C</b></span><span class="m"><b style="--i:3">C</b></span><span class="m"><b style="--i:4">I</b></span><span class="m"><b style="--i:5">N</b></span><span class="m"><i style="--i:6">I</i></span></div>
-</div>
-<script>/* preloader: the hero photo starts soft and comes into focus as the page loads,
-   the logo rises in letter by letter; once ready the letters lift away and the hero (bottle, words) comes in underneath.
-   Speed fix (Dec 2026): reveal when the HTML and fonts are ready (not every image and video), 0.6 s minimum,
-   1.5 s hard cap, and no logo on repeat home visits in the same session. */
-(function(){ const root=document.documentElement, t0=Date.now();
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let again=false; try{ again=sessionStorage.getItem('bpl')==='1'; sessionStorage.setItem('bpl','1'); }catch(e){}
-  if(again) root.classList.add('pl-skip');
-  const MIN=(still||again)?0:600, FILL=(still||again)?0:320, CAP=1500;
-  // Speed fix 2 (Dec 2026): the blur is set once and eased away by a CSS transition, which the GPU runs,
-  // instead of being repainted from script on every frame while the page is still loading.
-  let over=false;
-  const finish=()=>{ if(over) return; over=true; root.classList.add('loaded'); };
-  const done=()=>{ const fonts=(document.fonts&&!again)?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve();
-    fonts.then(()=>setTimeout(()=>setTimeout(finish,FILL),Math.max(0,MIN-(Date.now()-t0)))); };
-  if(document.readyState!=='loading') done(); else addEventListener('DOMContentLoaded',done);
-  setTimeout(finish,CAP);
-  addEventListener('pageshow',e=>{ if(e.persisted) finish(); }); })();</script>
 
 <!-- ============ TOP: lens intro, opening onto the peel shelf ============ -->
 <section class="top" id="top">
