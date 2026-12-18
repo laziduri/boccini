@@ -53,7 +53,7 @@ def has_words(s):
 def site_pages():
     """[(url, relpath)] for every live page: the .html files at the top of the site (the blog posts are edited in Blog)."""
     order = ["index.html", "products.html", "product.html", "about.html", "contact.html", "blog.html"]
-    files = [f for f in os.listdir(ROOT) if f.endswith(".html") and f not in NOT_PAGES and not f.startswith(("_", "."))]
+    files = [f for f in os.listdir(ROOT) if f.endswith(".html") and f not in NOT_PAGES and not f.startswith(("_", ".", "google"))]   # google*.html: Search Console verification
     try:   # only pages that are published (tracked by git), not scratch pages
         import subprocess
         tracked = set(subprocess.run(["git", "ls-files", "*.html"], cwd=ROOT, capture_output=True, text=True).stdout.split())
