@@ -714,3 +714,38 @@ body:has(.shoot) .foot{margin-top:0}
 #range .cat-jump{margin:0 0 36px}
 .cat-wrap h1{font-family:var(--serif);font-weight:320;font-size:clamp(36px,4.4vw,64px);line-height:1.04;letter-spacing:-.02em}
 .cat-sec>h2,.cat-usp h2,.cat-cta h2{font-family:var(--serif);font-weight:330;font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.015em}
+
+/* ---------- mobile and tablet fit (Dec 2026) ---------- */
+/* the nav pills always fit on one line on phones (the Products dropdown arrow made them spill on the home and Products pages), with taller tap areas */
+@media (max-width:760px){
+  .topnav .pills{gap:4px}
+  .topnav .pills a{font-size:12.5px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+  .topnav .dd>a::after{width:5px;height:5px;margin-left:5px}
+}
+@media (max-width:400px){
+  .topnav .pills{gap:3px}
+  .topnav .pills a{font-size:12px;padding:0 8px}
+  .topnav .dd>a::after{display:none}
+}
+@media (max-width:350px){ .topnav .pills a{font-size:11.5px;padding:0 7px} .topnav .brand{font-size:14px} }
+/* tablets: the three benefits stack instead of running off the side, and the blog cover stays inside the page */
+@media (max-width:1000px){
+  .benefits{grid-template-columns:1fr}
+  .benefit{padding:26px 0}
+  .benefit+.benefit{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .post__cover{margin-left:0;margin-right:0}
+}
+/* touch screens: links in lists get room for a finger */
+@media (hover:none),(max-width:760px){
+  .foot-cols li{margin:0}
+  .foot-cols li a,.foot-contact a{display:inline-block;padding:7px 0}
+  .pnav a{padding:10px 0}
+  .cat-crumb a{display:inline-block;padding:10px 0}
+  .post__back{display:inline-block;padding:10px 0}
+  .cat-item h3 a,.cat-more{display:inline-block;padding:6px 0}
+  .enq a[href^="mailto:"],.enq a[href^="tel:"],#waLink{display:inline-block;padding:8px 0}
+}
+/* small labels stay readable on phones */
+@media (max-width:760px){ .cat-item dt,.spec .k,.cat-table caption{font-size:12px} }
+/* Products page on phones: the WhatsApp button sits above the shelf arrows instead of covering the "next" arrow */
+@media (max-width:760px){ body[data-page="products"] .wa{bottom:84px} }
