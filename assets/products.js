@@ -212,6 +212,23 @@ window.BOCCINI = {
       apply:'Apply evenly after cleansing and toning. Ideal as a cooling, hydrating mask after laser treatment or sun exposure. Can also be used as a leave-on overnight mask or as an ultrasonic gel during treatments.',
       spec1:'Sensitive · Heat-stressed', spec2:'Guaiazulene + Ectoin',
       pairs:['hydromask','marine','pdrn']
+    },
+    {
+      id:'neugel', no:'14', kind:'bottle', shelf:false, bg:'or', pic:'people/glow-1',
+      cat:'chemical-peels', seoTitle:'Dewy Neu Gel: pH-Balancing Peel Neutraliser | Boccini',
+      seoDesc:'pH-balancing neutraliser gel for the Dewy Peel Series D1. Soothes and calms skin after the peel: 5 ml, massage 3 min, wipe off. 180 ml, for professionals.',
+      tag:'No-downtime peel',
+      benefits:[['layers','pH balance'],['leaf','Soothing'],['drop','Light hydration']],
+      series:'Dewy Peel', line:'Dewy Peel Series (D1)', name:'Dewy Neu Gel', title:'Dewy Neu Gel',
+      accent:'#b89a5a', size:'180ml', isNew:true,
+      short:'The pH-balancing neutraliser that closes every Dewy Peel and leaves skin calm and comfortable.',
+      long:'A light, fresh pH-balancing neutraliser gel used after the Dewy Peel Series (D1) layers. It brings the skin back into balance, soothes and calms it, and leaves a veil of moisture so the treatment can move straight on to the Lumina PDRN infusion.',
+      suited:['All Dewy Peel treatments','Every skin type'],
+      ingredients:['Matricaria (Chamomile) Flower Water','Centella Asiatica Extract','Beta-Glucan','Green Tea Extract'],
+      feel:'Calm, balanced and comfortable',
+      apply:'After the Dewy Peel layers, apply 5 ml (2 pumps) and massage in gentle circles for 3 minutes, then wipe off. Follow with Lumina Skin Booster PDRN.',
+      spec1:'After every Dewy Peel', spec2:'Chamomile + Centella',
+      pairs:['am','pdrn','el']
     }
 
   ],
