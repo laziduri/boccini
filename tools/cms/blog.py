@@ -19,6 +19,34 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 POSTS = os.path.join(ROOT, "data", "posts.json")
 SITE = "https://www.astera.com.sg"
 
+# Google Analytics 4. Kept next to <meta charset> on every page this file writes, including posts published later.
+GA_TAG = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5JLJQE5Y1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5JLJQE5Y1F');
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    var el = e.target, a = el && el.closest && el.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ev = '';
+    if (a.classList.contains('wa') || /wa\\.me|api\\.whatsapp\\.com/i.test(h)) ev = 'whatsapp_click';
+    else if (/^tel:/i.test(h)) ev = 'phone_click';
+    else if (/^mailto:/i.test(h)) ev = 'email_click';
+    if (ev) gtag('event', ev, { link_url: a.href, transport_type: 'beacon' });
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.id !== 'enq') return;
+    var name = f.elements.name, email = f.elements.email;
+    if (name && email && name.value.trim() && email.value.trim()) gtag('event', 'generate_lead', { method: 'enquiry_form', transport_type: 'beacon' });
+  });
+</script>
+"""
 
 def load():
     try:
@@ -149,7 +177,7 @@ def head(title, desc, base="", canonical="", image="", og_title="", kind="websit
 <html lang="en-SG">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_TAG}<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{{if(sessionStorage.getItem("bpt")){{sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}}}catch(e){{}}</script>
 {base}<title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
