@@ -237,3 +237,42 @@
     });
   }
 })();
+
+/* ==========================================================================
+   Google Analytics 4 (Dec 2026)
+   - GA_ID is the property's Measurement ID ("G-…"). While it is empty nothing loads.
+   - Runs on the live domain only, so previews and local copies never reach the reports.
+   - Google's script waits for the page to finish loading, so it does not slow the first view.
+   - Events: whatsapp_click, phone_click, email_click, and enquiry_form (a completed
+     enquiry form, which opens the visitor's email app; whether they then send it is not visible).
+   ========================================================================== */
+(function () {
+  var GA_ID = '';
+  if (!GA_ID || !/^(www\.)?astera\.com\.sg$/.test(location.hostname)) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  var url = new URL(location.href);
+  url.searchParams.delete('from');   // only marks the bottle animation; would split one product into two addresses
+  gtag('js', new Date());
+  gtag('config', GA_ID, { page_location: url.href, allow_google_signals: false, allow_ad_personalization_signals: false });
+
+  function load() {
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var name = /^https:\/\/wa\.me\//.test(a.href) ? 'whatsapp_click' : /^tel:/.test(a.href) ? 'phone_click' : /^mailto:/.test(a.href) ? 'email_click' : '';
+    if (name) gtag('event', name, { link_location: a.closest('.foot') ? 'footer' : a.classList.contains('wa') ? 'floating_button' : 'page' });
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (f.id !== 'enq' || !f.elements.name.value || !f.elements.email.value) return;
+    gtag('event', 'enquiry_form', { product_interest: f.elements.product.value });
+  }, true);
+})();
