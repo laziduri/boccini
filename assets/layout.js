@@ -9,19 +9,27 @@
     address:'2 Jurong East Street 21, #04-13A, IMM Building, Singapore 609601',
     waText: ZH?'您好，我想咨询 Boccini 产品与护理方案。':'Hi, I would like to enquire about Boccini.' };
   C.waUrl=`https://wa.me/${C.wa}?text=${encodeURIComponent(C.waText)}`;
+  // social profiles, shown in the footer (also listed as sameAs in the Organization structured data of each page)
+  const SOCIAL=[
+    ['Facebook','https://www.facebook.com/profile.php?id=61597844224717','M18.2 28V17.3h3.6l.6-4.2h-4.2v-2.7c0-1.2.4-2 2.1-2h2.2V4.7c-.4-.1-1.7-.2-3.2-.2-3.2 0-5.4 1.9-5.4 5.5v3.1h-3.6v4.2h3.6V28Z'],
+    ['Instagram','https://www.instagram.com/boccini_sg/','M10.7 4h10.6A6.7 6.7 0 0 1 28 10.7v10.6a6.7 6.7 0 0 1-6.7 6.7H10.7A6.7 6.7 0 0 1 4 21.3V10.7A6.7 6.7 0 0 1 10.7 4Zm0 2.4a4.3 4.3 0 0 0-4.3 4.3v10.6a4.3 4.3 0 0 0 4.3 4.3h10.6a4.3 4.3 0 0 0 4.3-4.3V10.7a4.3 4.3 0 0 0-4.3-4.3ZM16 9.8a6.2 6.2 0 1 1 0 12.4 6.2 6.2 0 0 1 0-12.4Zm0 2.4a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm6.5-4.1a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z'],
+    ['Google','https://share.google/FstBS5yBo41Itw8ri','M27.5 16.3c0-.9-.1-1.6-.2-2.4H16v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8ZM16 28c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.8-2.1-6.7-5H5.3v3.1A12 12 0 0 0 16 28ZM9.3 18.3a7.2 7.2 0 0 1 0-4.6v-3.1H5.3a12 12 0 0 0 0 10.8ZM16 8.7c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 5.3 10.6l4 3.1c.9-2.9 3.6-5 6.7-5Z']
+  ];
   const on=k=>page===k?' on':'';
   const t=ZH?{
     products:'产品', about:'关于我们', blog:'博客', blogNote:'英文', enquire:'咨询',
     tagline:'一瓶之选。精准护肤，用在对的护理时刻。',
     dewy:'Dewy Peel', more:'更多产品', all:'全部产品', brand:'Boccini', home:'首页',
     copy:'© 2026 Boccini. 版权所有。', wa:'通过 WhatsApp 联系我们',
-    supply:'专业护肤经销', needle:'无针美容护理', homebased:'居家美容供货'
+    supply:'专业护肤经销', needle:'无针美容护理', homebased:'居家美容供货',
+    social:'社交媒体', onSocial:n=>`Boccini ${n} 主页`
   }:{
     products:'Products', about:'About us', blog:'Blog', blogNote:'', enquire:'Enquire',
     tagline:'A bottle of choice. Precision skincare, designed for the right moment.',
     dewy:'Dewy Peel', more:'More products', all:'All products', brand:'Boccini', home:'Home',
     copy:'© 2026 Boccini. All rights reserved.', wa:'Chat with us on WhatsApp',
-    supply:'For clinics & salons', needle:'Needle-less treatments', homebased:'Home-based beauty'
+    supply:'For clinics & salons', needle:'Needle-less treatments', homebased:'Home-based beauty',
+    social:'Follow us', onSocial:n=>`Boccini on ${n}`
   };
   const blogHref='/blog';
   const blogLabel=ZH?`${t.blog} <small class="en-note">${t.blogNote}</small>`:t.blog;
@@ -39,6 +47,7 @@
   <div class="foot-cols">
     <div class="foot-brand"><a class="brand" href="${home}">BOCCIN<i>I</i></a><p>${t.tagline}</p>
       <address class="foot-contact"><a href="tel:${C.tel}">${C.phone}</a><a href="mailto:${C.email}">${C.email}</a><span>${C.address}</span></address>
+      <ul class="foot-social" aria-label="${t.social}">${SOCIAL.map(([name,url,d])=>`<li><a href="${url}" target="_blank" rel="noopener" aria-label="${t.onSocial(name)}"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg></a></li>`).join('')}</ul>
       <a class="btn" href="${href('contact')}">${t.enquire} <span>→</span></a></div>
     <div><h4>${t.dewy}</h4><ul>${P.filter(p=>p.shelf).map(link).join('')}</ul></div>
     <div><h4>${t.more}</h4><ul>${P.filter(p=>!p.shelf).map(link).join('')}<li><a href="${href('products')}#range">${t.all}</a></li></ul></div>
