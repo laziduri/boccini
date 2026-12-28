@@ -3,6 +3,32 @@
 <html lang="en-SG" style="--accent:#3f6fb0">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5JLJQE5Y1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5JLJQE5Y1F');
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    var el = e.target, a = el && el.closest && el.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ev = '';
+    if (a.classList.contains('wa') || /wa\.me|api\.whatsapp\.com/i.test(h)) ev = 'whatsapp_click';
+    else if (/^tel:/i.test(h)) ev = 'phone_click';
+    else if (/^mailto:/i.test(h)) ev = 'email_click';
+    if (ev) gtag('event', ev, { link_url: a.href, transport_type: 'beacon' });
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.id !== 'enq') return;
+    var name = f.elements.name, email = f.elements.email;
+    if (name && email && name.value.trim() && email.value.trim()) gtag('event', 'generate_lead', { method: 'enquiry_form', transport_type: 'beacon' });
+  });
+</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
@@ -30,10 +56,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=118">
-<link rel="preload" as="style" href="/assets/cms-fonts.css?v=118" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/cms-fonts.css?v=118"></noscript>
-<script defer src="/assets/cms-media.js?v=118"></script>
+<link rel="stylesheet" href="/assets/site.css?v=120">
+<link rel="preload" as="style" href="/assets/cms-fonts.css?v=120" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/cms-fonts.css?v=120"></noscript>
+<script defer src="/assets/cms-media.js?v=120"></script>
 <script type="application/ld+json" id="org-ld">
 {
  "@context": "https://schema.org",
@@ -67,6 +93,11 @@
    "areaServed": [
     "SG",
     "MY"
+   ],
+   "sameAs": [
+    "https://www.facebook.com/profile.php?id=61597844224717",
+    "https://www.instagram.com/boccini_sg/",
+    "https://www.google.com/search?kgmid=/g/11_2k6r5b6"
    ],
    "brand": {
     "@id": "https://www.astera.com.sg/#brand"
@@ -236,8 +267,8 @@
 
 <div id="footer"></div>
 
-<script src="/assets/products.js?v=118"></script>
-<script src="/assets/layout.js?v=118"></script>
+<script src="/assets/products.js?v=120"></script>
+<script src="/assets/layout.js?v=120"></script>
 <script>
 /* the page arrives finished; this only adds the gentle movement of the bottle and photos on larger screens */
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width: 860px)').matches;

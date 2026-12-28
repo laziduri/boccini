@@ -2,6 +2,32 @@
 <html lang="en-SG">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5JLJQE5Y1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5JLJQE5Y1F');
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    var el = e.target, a = el && el.closest && el.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ev = '';
+    if (a.classList.contains('wa') || /wa\.me|api\.whatsapp\.com/i.test(h)) ev = 'whatsapp_click';
+    else if (/^tel:/i.test(h)) ev = 'phone_click';
+    else if (/^mailto:/i.test(h)) ev = 'email_click';
+    if (ev) gtag('event', ev, { link_url: a.href, transport_type: 'beacon' });
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.id !== 'enq') return;
+    var name = f.elements.name, email = f.elements.email;
+    if (name && email && name.value.trim() && email.value.trim()) gtag('event', 'generate_lead', { method: 'enquiry_form', transport_type: 'beacon' });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(sessionStorage.getItem("bpt")){sessionStorage.removeItem("bpt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 <base href="../">
@@ -25,10 +51,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0&family=DM+Sans:opsz,wght@9..40,300..600&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=118">
-<link rel="preload" as="style" href="assets/cms-fonts.css?v=118" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="assets/cms-fonts.css?v=118"></noscript>
-<script defer src="assets/cms-media.js?v=118"></script>
+<link rel="stylesheet" href="assets/site.css?v=120">
+<link rel="preload" as="style" href="assets/cms-fonts.css?v=120" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="assets/cms-fonts.css?v=120"></noscript>
+<script defer src="assets/cms-media.js?v=120"></script>
 <script type="application/ld+json" id="org-ld">
 {
  "@context": "https://schema.org",
@@ -62,6 +88,11 @@
    "areaServed": [
     "SG",
     "MY"
+   ],
+   "sameAs": [
+    "https://www.facebook.com/profile.php?id=61597844224717",
+    "https://www.instagram.com/boccini_sg/",
+    "https://www.google.com/search?kgmid=/g/11_2k6r5b6"
    ],
    "brand": {
     "@id": "https://www.astera.com.sg/#brand"
@@ -134,14 +165,14 @@
     <p>Tell us about your clinic and the treatments you run. We will come back with protocols, pricing and samples.</p>
     <a class="btn solid" href="contact">Enquire <span>→</span></a>
   </aside>
-  <a class="post__next" href="blog/what-is-pdrn"><span>Next post</span><b>What is PDRN? A plain guide for clinics</b></a>
+  <a class="post__next" href="blog/mts-vs-electroporation-skin-booster"><span>Next post</span><b>MTS vs electroporation skin boosters: a guide for salons</b></a>
 </article>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.astera.com.sg/blog/lifting-facial-guide#article", "headline": "Lifting facial: does it work, and what are the options?", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "description": "What a lifting facial really does, how massage, microcurrent, RF and HIFU compare, and where a professional booster fits in the treatment.", "image": "https://www.astera.com.sg/assets/campaign/pdrn.webp", "inLanguage": "en-SG", "author": {"@id": "https://www.astera.com.sg/#organization"}, "publisher": {"@id": "https://www.astera.com.sg/#organization"}, "mainEntityOfPage": "https://www.astera.com.sg/blog/lifting-facial-guide"}, {"@type": "FAQPage", "@id": "https://www.astera.com.sg/blog/lifting-facial-guide#faq", "url": "https://www.astera.com.sg/blog/lifting-facial-guide", "inLanguage": "en-SG", "mainEntity": [{"@type": "Question", "name": "What is a lifting facial?", "acceptedAnswer": {"@type": "Answer", "text": "A facial that aims for a firmer, more defined look using massage, microcurrent, radiofrequency or focused ultrasound, supported by a serum and mask."}}, {"@type": "Question", "name": "Does a lifting facial really work?", "acceptedAnswer": {"@type": "Answer", "text": "Massage gives a real but temporary effect. Focused ultrasound has the stronger evidence: a 2023 review of 16 studies found it tightens mild to moderate facial laxity. No facial matches surgery."}}, {"@type": "Question", "name": "How long does a lifting facial last?", "acceptedAnswer": {"@type": "Answer", "text": "A massage-based lift is short-lived, from hours to a few days. Heat-based devices build over weeks and are repeated as the provider advises."}}, {"@type": "Question", "name": "Can a serum or cream lift the face?", "acceptedAnswer": {"@type": "Answer", "text": "No. A serum can hydrate, smooth and support the skin, which makes it look fresher. The lift itself comes from massage, a device or a medical procedure."}}, {"@type": "Question", "name": "Is a lifting facial the same as HIFU?", "acceptedAnswer": {"@type": "Answer", "text": "No. HIFU is one device used for lifting. A lifting facial can also mean massage, microcurrent or radiofrequency."}}, {"@type": "Question", "name": "Where can salons and clinics buy the products in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Astera Skin Ventures is the official Boccini distributor for Singapore and Malaysia, and supplies salons and clinics with protocols, pricing, samples and hands-on training. Enquire, or WhatsApp +65 8877 8133."}}]}]}</script>
 
 <div id="footer"></div>
 
-<script src="assets/products.js?v=118"></script>
-<script src="assets/layout.js?v=118"></script>
+<script src="assets/products.js?v=120"></script>
+<script src="assets/layout.js?v=120"></script>
 <script>BOCCINI.reveal();</script>
 </body>
 </html>
