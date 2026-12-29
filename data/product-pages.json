@@ -16,7 +16,7 @@
    ["How many sessions does oily skin need?", "The Dewy Peel protocol suggests 4 to 6 sessions, 4 weeks apart, for oily skin, then a maintenance session every 4 weeks. It is a no-downtime peel, so clients carry on as normal after each one."],
    ["Who should not have a salicylic acid peel?", "Do not use SB Pro during pregnancy or breastfeeding, or on anyone allergic to salicylates. Patch test on the first visit."]
   ],
-  "links": [["All Dewy Peels compared", "/chemical-peels"]]
+  "links": [["All Dewy Peels compared", "/chemical-peels"], ["Acne facial: steps and which peel to use", "/blog/acne-facial-guide"]]
  },
  "el": {
   "kind": "Lactic acid peel for fine lines",
@@ -25,7 +25,7 @@
    ["How does EL Pro fit an anti aging facial?", "In an anti aging facial, apply AM Pro as the base layer, then EL Pro over the full face. Neutralise with Dewy Neu Gel, infuse Lumina PDRN and finish with a mask. The protocol suggests 4 to 6 sessions, 4 weeks apart."],
    ["Is there downtime after a lactic acid peel like this?", "No. EL Pro exfoliates gradually and keeps skin hydrated, so clients carry on as normal afterwards."]
   ],
-  "links": [["All Dewy Peels compared", "/chemical-peels"]]
+  "links": [["All Dewy Peels compared", "/chemical-peels"], ["Anti aging facial: what works", "/blog/anti-aging-facial-guide"]]
  },
  "or": {
   "kind": "Chemical peel for pigmentation",
@@ -34,7 +34,7 @@
    ["How is OR Pro applied to pigmented areas?", "Layer AM Pro and EL Pro first, then brush OR Pro over all zones and again on the pigmented areas. Leave for 7 to 10 minutes and neutralise with Dewy Neu Gel."],
    ["How many sessions does pigmentation need?", "The Dewy Peel protocol suggests 6 sessions, 4 weeks apart, then maintenance every 4 weeks. Tone evens out gradually over the course. It is a no-downtime peel, so clients carry on as normal after each session."]
   ],
-  "links": [["All Dewy Peels compared", "/chemical-peels"]]
+  "links": [["All Dewy Peels compared", "/chemical-peels"], ["Brightening facial: steps and sessions", "/blog/brightening-facial-guide"]]
  },
  "neugel": {
   "kind": "Chemical peel neutralizer gel",
@@ -54,7 +54,7 @@
    ["Can you use it in a lifting facial?", "A lifting facial works through massage or a device, and a serum does not lift the skin by itself. Lumina PDRN can be the booster step in that facial. It supports collagen activity and may be used with beauty equipment to aid absorption."],
    ["How much PDRN does it contain?", "10,000 ppm, which is 1%, together with Lactobacillus and Bifida ferment lysate and a complex of 7 peptides."]
   ],
-  "links": [["All Lumina skin boosters", "/skin-boosters"], ["What is PDRN?", "/blog/what-is-pdrn"], ["PDRN after peels, MTS and laser", "/blog/pdrn-serum-for-clinics"]]
+  "links": [["All Lumina skin boosters", "/skin-boosters"], ["What is PDRN?", "/blog/what-is-pdrn"], ["PDRN after peels, MTS and laser", "/blog/pdrn-serum-for-clinics"], ["Lifting facial: what really works", "/blog/lifting-facial-guide"]]
  },
  "hydrating": {
   "kind": "Hydrating skin booster with beta-glucan",
@@ -63,7 +63,7 @@
    ["How do you use it in a hydrating facial?", "Cleanse, tone, then spread it evenly over the face and finish with the Hyocean Aquaring Mask or the Bifida Peptide Hydro Mask. For dry or sensitive skin, a Dewy Peel AM Pro step can come first."],
    ["When should clients start before MTS, peels or laser?", "One week before, used consistently, to prepare the skin. It is for professional use and retail, so clients can carry on with it at home."]
   ],
-  "links": [["All Lumina skin boosters", "/skin-boosters"]]
+  "links": [["All Lumina skin boosters", "/skin-boosters"], ["Hydrating facial: how it works", "/blog/hydrating-facial-guide"]]
  },
  "radiance": {
   "kind": "Brightening serum for pigmentation",
@@ -72,7 +72,7 @@
    ["How does it fit a brightening facial?", "In a brightening facial, peel with Dewy Peel OR Pro, neutralise, tone, then apply Lumina Radiance Brightening evenly and finish with a mask. Both formulas are made for pigmentation, uneven tone and dullness."],
    ["Can it be used with MTS?", "Yes. It is suitable for use alongside MTS treatments. It is a topical concentrate and is not an injectable."]
   ],
-  "links": [["All Lumina skin boosters", "/skin-boosters"]]
+  "links": [["All Lumina skin boosters", "/skin-boosters"], ["Brightening facial: steps and sessions", "/blog/brightening-facial-guide"]]
  },
  "spirulina": {
   "kind": "Spirulina face mask for treatment rooms",
@@ -90,7 +90,7 @@
    ["How is the Hyocean mask used?", "Mix the powder with water at 1 : 1.2, apply a thick, even layer over the whole face and remove after 15 minutes. Use it after a peel or booster."],
    ["Hyocean or Spirulina: which mask should you choose?", "Choose Hyocean for dehydrated or dry skin that needs lasting moisture, for example in a hydrating facial. Choose the Spirulina Powder Mask to calm heat-stressed skin."]
   ],
-  "links": [["All professional masks", "/facial-masks"]]
+  "links": [["All professional masks", "/facial-masks"], ["Hydrating facial: how it works", "/blog/hydrating-facial-guide"]]
  },
  "hydromask": {
   "kind": "Post-laser sheet mask",
@@ -109,7 +109,7 @@
    ["When is it used in a facial?", "First. Cleanse with it before any facial or Dewy Peel, then tone with Marine Soft Skin."],
    ["Where can clinics and salons buy products for facial treatment in Singapore?", "Astera Skin Ventures is the official Boccini distributor for Singapore and Malaysia. It supplies the cleanser, toner, peels, boosters and masks for a full facial treatment. Enquire for protocols, pricing and samples, or WhatsApp +65 8877 8133."]
   ],
-  "links": [["All treatment essentials", "/treatment-essentials"]]
+  "links": [["All treatment essentials", "/treatment-essentials"], ["Facial treatment in Singapore: types and prices", "/blog/facial-treatment-singapore-guide"]]
  },
  "marine": {
   "kind": "Marine toner for sensitive skin",
